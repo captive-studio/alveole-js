@@ -42,3 +42,13 @@ it('annonce une saisie sans resultat', async () => {
 
   expect(await screen.findByText('Aucun résultat')).toBeTruthy();
 });
+
+// Le Popover pose ses props sur le declencheur (`asChild`) : sans elles, il s'ouvre sans position.
+it('laisse le Popover piloter le champ ferme', async () => {
+  renderOnDesktop(<Recherche onSelect={jest.fn()} />);
+
+  fireEvent.keyDown(window, { key: 'k', metaKey: true });
+  await screen.findByPlaceholderText('Rechercher un projet');
+
+  expect(screen.getByRole('search').getAttribute('aria-haspopup')).toBe('dialog');
+});

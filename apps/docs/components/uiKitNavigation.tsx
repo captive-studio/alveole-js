@@ -1,3 +1,4 @@
+import { QuickSearch, type QuickSearchResult } from '@alveole/components';
 import * as Stories from '@alveole/components/stories';
 import {
   DocFooter,
@@ -15,7 +16,7 @@ import {
   type UIKitTopBarItem,
 } from '@alveole/storybook';
 import * as ThemeConstants from '@alveole/theme';
-import { usePathname } from 'expo-router';
+import { router, usePathname } from 'expo-router';
 import React from 'react';
 import { Image } from 'react-native';
 
@@ -88,6 +89,56 @@ const buildColumnGroups = (rubrique: string | undefined): UIKitColumnGroup[] => 
   return [];
 };
 
+// Chaque rubrique et son icone dans la Recherche : ce que la colonne liste, la Recherche le retrouve.
+const RUBRIQUES_CHERCHEES: { rubrique: string; libelle: string; icon: QuickSearchResult['icon'] }[] = [
+  { rubrique: 'components', libelle: 'Composant', icon: 'Component' },
+  { rubrique: 'guides', libelle: 'Guide', icon: 'BookOpen' },
+  { rubrique: 'theme', libelle: 'Thème', icon: 'Palette' },
+  { rubrique: 'constants', libelle: 'Constante', icon: 'Braces' },
+];
+
+type PageCherchee = QuickSearchResult & { href: UIKitColumnItem['href'] };
+
+const PAGES_CHERCHEES: PageCherchee[] = RUBRIQUES_CHERCHEES.flatMap(({ rubrique, libelle, icon }) =>
+  buildColumnGroups(rubrique).flatMap(group =>
+    group.items.map(item => ({
+      key: `${rubrique}-${item.key}`,
+      title: item.title,
+      description: libelle,
+      icon,
+      href: item.href,
+    })),
+  ),
+);
+
+const normaliser = (texte: string) =>
+  texte
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+/** Les pages dont le titre contient la saisie, sans tenir compte des accents ni de la casse. */
+const pagesCherchees = (saisie: string): PageCherchee[] => {
+  const q = normaliser(saisie.trim());
+  return q === '' ? [] : PAGES_CHERCHEES.filter(page => normaliser(page.title).includes(q)).slice(0, 8);
+};
+
+const RechercheDuCatalogue = () => {
+  const [saisie, setSaisie] = React.useState('');
+
+  return (
+    <QuickSearch
+      value={saisie}
+      onChangeText={setSaisie}
+      placeholder="Rechercher un composant, une page"
+      results={pagesCherchees(saisie)}
+      onSelect={page => router.push(page.href)}
+      // Hors d'une Sidebar, le champ ferme n'a pas les marges d'un SidebarItem.
+      style={{ marginLeft: 0, marginRight: 0, marginBottom: 0 }}
+    />
+  );
+};
+
 const useCurrentRubrique = () => {
   const pathname = usePathname();
   const key = findCurrentRubriqueKey(RUBRIQUES, pathname);
@@ -104,6 +155,7 @@ export const useUIKitTopBar = () => {
       activeKey={key ?? ''}
       items={RUBRIQUES}
       columnGroups={groups}
+      search={<RechercheDuCatalogue />}
       logo={
         <Image
           source={require('../assets/images/logo.png')}

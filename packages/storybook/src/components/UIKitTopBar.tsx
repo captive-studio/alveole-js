@@ -23,6 +23,8 @@ export type UIKitTopBarProps = {
    * seule commande de navigation. Voir docs/adr/0007.
    */
   columnGroups?: UIKitColumnGroup[];
+  /** Rendue avant les rubriques sur desktop, en tete du menu sur mobile. */
+  search?: React.ReactNode;
 };
 
 type NavItemProps = Omit<UIKitTopBarItem, 'key'> & {
@@ -94,8 +96,9 @@ const NavItem = ({ label, href, current, block = false }: NavItemProps) => {
   );
 };
 
-const MobileMenuItems = ({ activeKey, items, columnGroups }: Required<Omit<UIKitTopBarProps, 'logo'>>) => (
+const MobileMenuItems = ({ activeKey, items, columnGroups, search }: Required<Omit<UIKitTopBarProps, 'logo'>>) => (
   <>
+    {search}
     {items.map(({ key, ...item }) => (
       <NavItem key={key} {...item} current={activeKey === key} block />
     ))}
@@ -111,7 +114,7 @@ const MobileMenuItems = ({ activeKey, items, columnGroups }: Required<Omit<UIKit
 );
 
 /** La barre mobile garde sa commande visible et fait défiler le menu sous celle-ci. */
-const BarreMobile = ({ activeKey, items, columnGroups, logo }: Required<UIKitTopBarProps>) => {
+const BarreMobile = ({ activeKey, items, columnGroups, logo, search }: Required<UIKitTopBarProps>) => {
   const { color, spacingValue } = useTheme();
   const { height } = useWindowDimensions();
   const { top, bottom } = useSafeAreaInsets();
@@ -165,7 +168,7 @@ const BarreMobile = ({ activeKey, items, columnGroups, logo }: Required<UIKitTop
             contentContainerStyle={{ padding: spacingValue('2W'), gap: spacingValue('1W') }}
             keyboardShouldPersistTaps="handled"
           >
-            <MobileMenuItems activeKey={activeKey} items={items} columnGroups={columnGroups} />
+            <MobileMenuItems activeKey={activeKey} items={items} columnGroups={columnGroups} search={search} />
           </ScrollView>
         </Box>
       )}
@@ -173,17 +176,27 @@ const BarreMobile = ({ activeKey, items, columnGroups, logo }: Required<UIKitTop
   );
 };
 
-export const UIKitTopBar = ({ activeKey, items, columnGroups = [], logo = null }: UIKitTopBarProps) => {
+export const UIKitTopBar = ({ activeKey, items, columnGroups = [], logo = null, search = null }: UIKitTopBarProps) => {
   const { isVariant } = useTheme();
   const pathname = usePathname();
 
   if (isVariant('mobile')) {
     // Toute nouvelle fiche repart avec un menu fermé, y compris dans la même rubrique.
-    return <BarreMobile key={pathname} activeKey={activeKey} items={items} columnGroups={columnGroups} logo={logo} />;
+    return (
+      <BarreMobile
+        key={pathname}
+        activeKey={activeKey}
+        items={items}
+        columnGroups={columnGroups}
+        logo={logo}
+        search={search}
+      />
+    );
   }
 
   const right = (
-    <Box display="flex" flexDirection="row" flexWrap="wrap" gap="1W">
+    <Box display="flex" flexDirection="row" flexWrap="wrap" gap="1W" style={{ alignItems: 'center' }}>
+      {search}
       {items.map(({ key, ...item }) => (
         <NavItem key={key} {...item} current={activeKey === key} />
       ))}
