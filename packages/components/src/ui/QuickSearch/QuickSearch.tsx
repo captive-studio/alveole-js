@@ -70,7 +70,7 @@ const Contenu = <R extends QuickSearchResult>(props: ContenuProps<R>) => {
  * rien : il recoit la saisie, les resultats et le callback de selection.
  */
 export const QuickSearch = <R extends QuickSearchResult>(props: QuickSearchProps<R>) => {
-  const { label = 'Rechercher', placeholder = label } = props;
+  const { label = 'Rechercher', placeholder = label, style } = props;
   const styles = useStyles();
   const { isVariant } = useTheme();
   const clavier = !(isVariant('mobile') || isVariant('tablet'));
@@ -81,7 +81,7 @@ export const QuickSearch = <R extends QuickSearchResult>(props: QuickSearchProps
   if (!clavier) {
     return (
       <>
-        <QuickSearchTrigger label={label} clavier={false} onPress={recherche.ouvrir} />
+        <QuickSearchTrigger label={label} clavier={false} onPress={recherche.ouvrir} style={style} />
         <QuickSearchModal open={recherche.open} label={label} onClose={() => recherche.changerOuverture(false)}>
           {contenu}
         </QuickSearchModal>
@@ -95,7 +95,7 @@ export const QuickSearch = <R extends QuickSearchResult>(props: QuickSearchProps
       open={recherche.open}
       setOpen={recherche.changerOuverture}
       maxH={480}
-      renderTrigger={() => <QuickSearchTrigger label={label} clavier />}
+      renderTrigger={() => <QuickSearchTrigger label={label} clavier style={style} />}
     >
       <View style={[styles.panel, { width: largeur }]}>{contenu}</View>
     </Popover>
