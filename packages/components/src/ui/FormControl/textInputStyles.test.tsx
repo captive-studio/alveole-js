@@ -45,15 +45,12 @@ it('garde la bordure a 1 px au focus, sans contour ni ombre autour du cadre', as
   }).toEqual({ epaisseur: 1, autour: [] });
 });
 
-// `endAdornment` pose `paddingRight: 0` sur le cadre, qui porte deja `padding: 0` : le
-// retrait reel vit sur le texte, que l'ornement ne touche pas. Ce test fige l'apparence
-// reelle, pas l'intention : la corriger deplacerait le texte de tous les champs a
-// ornement de toutes les applications, et releve du design.
-it('laisse le retrait du texte inchange quand un ornement est present', async () => {
-  const texte = async (endAdornment?: string) =>
-    StyleSheet.flatten((await renderHook(() => inputTextStyle(useStyles(), { endAdornment }))).result.current);
+// Un champ de recherche porte une loupe et un raccourci : ses deux ornements ne doivent pas
+// centrer la saisie. Seul le champ nombre, encadre de ses pas, la centre, et il le fait lui-meme.
+it('laisse la saisie alignee a gauche entre deux ornements', async () => {
+  const texte = StyleSheet.flatten((await renderHook(() => inputTextStyle(useStyles(), {}))).result.current);
 
-  expect((await texte('ornement'))?.paddingRight).toBe((await texte())?.paddingRight);
+  expect(texte?.textAlign).toBeUndefined();
 });
 
 it('garde la bordure de repos hors focus et hors validation', async () => {

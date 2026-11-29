@@ -35,17 +35,9 @@ export const inputFrameStyle = (styles: Styles, state: InputFrameState) => ({
   ...(state.startAdornment ? { paddingLeft: 0 } : {}),
 });
 
-/** Centrer le texte n'a de sens qu'encadre des deux cotes, sinon il fuit vers l'ornement. */
-export const inputTextStyle = (
-  styles: Styles,
-  {
-    startAdornment,
-    endAdornment,
-    resize,
-  }: Pick<InputFrameState, 'startAdornment' | 'endAdornment'> & Pick<TextInputProps, 'resize'>,
-) =>
+/** Le texte reste aligne a gauche : seul le champ nombre, encadre de ses pas, le centre lui-meme. */
+export const inputTextStyle = (styles: Styles, { resize }: Pick<TextInputProps, 'resize'>) =>
   versStyleNatif<StyleProp<TextStyle>>({
     ...styles.input,
-    ...(startAdornment && endAdornment ? { textAlign: 'center' as const } : {}),
     ...(resize ? { resize } : {}),
   });

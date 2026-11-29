@@ -9,3 +9,10 @@ it('augmente la valeur d un pas au bouton plus', async () => {
 
   expect(onChange).toHaveBeenCalledWith(5);
 });
+
+// Le centrage a quitte le TextInput commun : le champ nombre encadre de ses pas le garde.
+it('centre la valeur entre ses boutons de pas', async () => {
+  await renderNative(<NumberInput value={3} controlButton />);
+
+  expect(screen.getByDisplayValue('3').props.textAlign).toBe('center');
+});
