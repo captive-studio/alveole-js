@@ -29,7 +29,7 @@ export const QuickSearchTrigger = React.forwardRef<QuickSearchTriggerElement, Qu
         ref={ref}
         {...pressableProps}
         style={[styles.trigger, !clavier && styles.triggerMobile, style]}
-        accessibilityRole="search"
+        accessibilityRole="button"
         accessibilityLabel={label}
       >
         <LucideIcon name="Search" size={clavier ? 'sm' : 'md'} />

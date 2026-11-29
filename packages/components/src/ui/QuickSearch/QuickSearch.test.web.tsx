@@ -50,5 +50,5 @@ it('laisse le Popover piloter le champ ferme', async () => {
   fireEvent.keyDown(window, { key: 'k', metaKey: true });
   await screen.findByPlaceholderText('Rechercher un projet');
 
-  expect(screen.getByRole('search').getAttribute('aria-haspopup')).toBe('dialog');
+  expect(screen.getByRole('button', { name: 'Rechercher' }).getAttribute('aria-haspopup')).toBe('dialog');
 });
