@@ -80,7 +80,7 @@ module.exports = {
       statements: 88,
       branches: 72,
       functions: 87,
-      lines: 87,
+      lines: 89,
     },
   },
   collectCoverageFrom: [
