@@ -2,3 +2,8 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
 }
+
+/* Le fond de page suit le mode de couleur (le thème n'écrit pas sur body, ADR 0008). */
+body {
+  background-color: var(--background-default-grey) !important;
+}

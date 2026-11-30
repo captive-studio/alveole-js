@@ -91,7 +91,13 @@ export function useThemeBuilder(params: CustomBuilder): Theme & { isReady: boole
     isVariant: useCallback(match => variant === match, [variant]),
 
     // Colors
-    color: { _constants: Colors, _rawLight: rawMergedPalette.light, alpha, ...enCouleursDuTheme(mergedPalette) },
+    color: {
+      _constants: Colors,
+      _rawLight: rawMergedPalette.light,
+      _rawDark: rawMergedPalette.dark,
+      alpha,
+      ...enCouleursDuTheme(mergedPalette),
+    },
 
     // Shadows
     shadows: elevationStyle,

@@ -4,6 +4,7 @@ import '@alveole/theme/dist/default.css';
 import { Stack } from 'expo-router';
 import { Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { BasculeProvider, useDocsColorMode } from '../components/ThemeToggle';
 import { useUIKitColumn, useUIKitTopBar } from '../components/uiKitNavigation';
 import { tamaguiConfig } from '../tamagui.config';
 import './global.css';
@@ -38,9 +39,13 @@ function UIKitChrome() {
 }
 
 export default function RootLayout() {
+  const { colorMode, bascule } = useDocsColorMode();
+
   return (
-    <AlveoleProvider tamaguiConfig={tamaguiConfig} loader={false} staticCSS>
-      <UIKitChrome />
+    <AlveoleProvider tamaguiConfig={tamaguiConfig} loader={false} staticCSS colorMode={colorMode}>
+      <BasculeProvider value={bascule}>
+        <UIKitChrome />
+      </BasculeProvider>
     </AlveoleProvider>
   );
 }
