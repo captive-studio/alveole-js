@@ -17,7 +17,7 @@ const retraitDuContenu = (spacingValue: Theme['spacingValue']) =>
 const coque = ({ color, spacing, spacingValue, isVariant }: Theme) =>
   ({
     sidebar: {
-      backgroundColor: '#FFFFFF',
+      backgroundColor: color.light.background['default-grey'],
       borderRightWidth: 1,
       borderColor: color.light.border['default-grey'],
       display: 'flex',
@@ -43,7 +43,7 @@ const coque = ({ color, spacing, spacingValue, isVariant }: Theme) =>
       flex: 1,
       paddingTop: spacing('2W'),
       zIndex: 1000,
-      backgroundColor: '#FFFFFF',
+      backgroundColor: color.light.background['default-grey'],
     },
     // La version reste en bas quand les items ne remplissent pas la hauteur.
     scrollContent: { flexGrow: 1, justifyContent: 'space-between' },
