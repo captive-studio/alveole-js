@@ -102,7 +102,6 @@ export const CustomPalette = {
 
   /** Équivalents sombres des tokens light : mêmes clés, nuances inversées sur l'échelle. */
   dark: {
-    /** @deprecated Ancienne variable issue du DSFR */
     artwork: {
       'major-primary': Colors['BleuCaptive']['850'],
       'decorative-primary': Colors['BleuCaptive']['100'],
