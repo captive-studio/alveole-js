@@ -22,7 +22,7 @@ const ETAPES_DE_BASE: readonly EtapeDInstallation[] = [
   {
     titre: '1. Prérequis',
     paragraphes: [
-      'Alveole s’installe dans une application Expo (Expo Router) qui utilise Tamagui 1.x. Les composants sont rendus sur iOS, Android et web.',
+      'Alveole s’installe dans une application Expo (Expo Router) qui utilise Tamagui 3. Les composants sont rendus sur iOS, Android et web.',
       'Les dépendances natives requises par @alveole/components (expo-router, expo-web-browser, react-native-svg, react-native-safe-area-context, tamagui et les paquets @tamagui/*…) sont déclarées en peerDependencies : les installer avec `npx expo install` pour obtenir les versions compatibles avec le SDK Expo.',
     ],
   },
@@ -38,23 +38,23 @@ const ETAPES_DE_BASE: readonly EtapeDInstallation[] = [
       {
         langage: 'bash',
         source:
-          'npm install --save-exact @alveole/components@1.10.0 @alveole/core@1.10.0 @alveole/storybook@1.10.0 @alveole/theme@1.10.0\nnpm install --save-dev --save-exact @alveole/eslint-config@1.10.0',
+          'npm install --save-exact @alveole/components@2.0.0-alpha.39 @alveole/core@2.0.0-alpha.39 @alveole/storybook@2.0.0-alpha.39 @alveole/theme@2.0.0-alpha.39\nnpm install --save-dev --save-exact @alveole/eslint-config@2.0.0-alpha.39',
       },
       {
         langage: 'json',
         fichier: 'package.json',
         source: `{
   "dependencies": {
-    "@alveole/components": "1.10.0",
-    "@alveole/core": "1.10.0",
-    "@alveole/storybook": "1.10.0",
-    "@alveole/theme": "1.10.0"
+    "@alveole/components": "2.0.0-alpha.39",
+    "@alveole/core": "2.0.0-alpha.39",
+    "@alveole/storybook": "2.0.0-alpha.39",
+    "@alveole/theme": "2.0.0-alpha.39"
   },
   "devDependencies": {
-    "@alveole/eslint-config": "1.10.0"
+    "@alveole/eslint-config": "2.0.0-alpha.39"
   },
   "allowScripts": {
-    "@alveole/components@1.10.0": true
+    "@alveole/components@2.0.0-alpha.39": true
   }
 }`,
       },
@@ -93,16 +93,21 @@ module.exports = defineConfig([
   {
     titre: '4. Configurer Tamagui',
     paragraphes: [
-      'Les composants Alveole reposent sur Tamagui 1.x. L’application déclare sa configuration Tamagui, la référence dans package.json et active le plugin Babel, qui extrait le CSS en production.',
+      'Les composants Alveole reposent sur Tamagui 3. L’application déclare sa configuration Tamagui à partir de @tamagui/config/v5 et y branche le pilote d’animation d’Alveole : il porte les durées et courbes du thème, choisit le pilote CSS sur le web et Animated sur natif, et coupe les animations quand le système demande de les réduire.',
+      'Tamagui 3 n’a plus de plugin Babel : ne pas en déclarer.',
     ],
     extraits: [
       {
         langage: 'typescript',
         fichier: 'tamagui.config.ts',
-        source: `import { defaultConfig } from '@tamagui/config/v4';
+        source: `import { animationsAlveole } from '@alveole/components/animations';
+import { defaultConfig } from '@tamagui/config/v5';
 import { createTamagui } from 'tamagui';
 
-const config = createTamagui(defaultConfig);
+const config = createTamagui({
+  ...defaultConfig,
+  animations: animationsAlveole,
+});
 
 export type Conf = typeof config;
 
@@ -111,39 +116,6 @@ declare module 'tamagui' {
 }
 
 export default config;`,
-      },
-      {
-        langage: 'typescript',
-        fichier: 'babel.config.js',
-        source: `module.exports = function (api) {
-  api.cache(() => process.env.NODE_ENV);
-  const isDev = process.env.NODE_ENV !== 'production';
-
-  return {
-    presets: ['babel-preset-expo'],
-    plugins: [
-      [
-        '@tamagui/babel-plugin',
-        {
-          components: ['tamagui'],
-          config: './tamagui.config.ts',
-          disableDebugAttr: isDev,
-          disableServerOptimization: isDev,
-          ...(isDev ? {} : { cssPath: './.tamagui/app.css', emitSingleCSSFile: true }),
-        },
-      ],
-    ],
-  };
-};`,
-      },
-      {
-        langage: 'json',
-        fichier: 'package.json',
-        source: `{
-  "tamagui": {
-    "config": "./tamagui.config.ts"
-  }
-}`,
       },
     ],
   },

@@ -13,6 +13,7 @@
       "@alveole/theme": ["../../packages/theme/src/index.ts"],
       "@alveole/components": ["../../packages/components/src/index.ts"],
       "@alveole/components/stories": ["../../packages/components/src/stories/index.ts"],
+      "@alveole/components/animations": ["../../packages/components/src/core/animation/animationsAlveole.ts"],
       "@alveole/storybook": ["../../packages/storybook/src/index.ts"]
     },
     "types": ["node"],

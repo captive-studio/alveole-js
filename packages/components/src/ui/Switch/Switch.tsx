@@ -3,7 +3,7 @@ import React, { CSSProperties, useId } from 'react';
 import { Platform, Pressable } from 'react-native';
 import { TamaguiElement, Switch as TamaguiSwitch, SwitchProps as TamaguiSwitchProps } from 'tamagui';
 import { Label } from 'tamagui/unstyled';
-import { animer } from '../../core/animation/animer';
+import { useAnimer } from '../../core/animation/animer';
 import { Box } from '../../core/Box';
 import { Typography } from '../../core/Typography';
 import { FormControlCaption } from '../FormControl';
@@ -103,7 +103,7 @@ export const Switch = React.forwardRef<SwitchElement, SwitchProps>(function Swit
       {...focusRingProps()}
       {...switchProps}
     >
-      <TamaguiSwitch.Thumb {...animer('quicker')} width={pouceTaille} height={pouceTaille} style={pouce} />
+      <TamaguiSwitch.Thumb {...useAnimer()('fast')} width={pouceTaille} height={pouceTaille} style={pouce} />
     </TamaguiSwitch>
   );
 

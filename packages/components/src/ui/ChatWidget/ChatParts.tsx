@@ -1,6 +1,6 @@
 import { focusRingProps } from '@alveole/theme';
 import { ScrollView } from 'react-native';
-import { animer } from '../../core/animation/animer';
+import { useAnimer } from '../../core/animation/animer';
 import { Box } from '../../core/Box';
 import { Typography } from '../../core/Typography';
 import { Badge } from '../Badge';
@@ -43,7 +43,7 @@ export function ChatHeader({
   return (
     <Box
       style={styles.header}
-      {...animer('medium', 200)}
+      {...useAnimer()('slow', 200)}
       opacity={{ default: 1, enter: 0 }}
       y={{ default: 0, enter: 14 }}
     >
@@ -82,7 +82,7 @@ export function ChatHome({ onNew, onShowMessages }: { onNew: () => void; onShowM
     <ScrollView style={styles.messages} contentContainerStyle={styles.homeScroll}>
       <Box
         style={styles.home}
-        {...animer('medium', 300)}
+        {...useAnimer()('slow', 300)}
         opacity={{ default: 1, enter: 0 }}
         y={{ default: 0, enter: 14 }}
       >

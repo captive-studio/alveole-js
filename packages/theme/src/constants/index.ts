@@ -7,6 +7,7 @@ export * from './Font';
 export * from './Grille';
 export * from './Link';
 export * from './LinkProps';
+export * from './Motion';
 export * from './Palette';
 export * from './Radius';
 export * from './Sizes';

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Animated, Easing } from 'react-native';
+import { useMouvementReduit } from '../../core/animation/useMouvementReduit';
 import { Box, BoxProps } from '../../core/Box';
 import { useStyles } from './Skeleton.styles';
 
@@ -11,8 +12,11 @@ export const Skeleton = (props: SkeletonProps) => {
   const { width = '100%', height = 16, borderRadius = 'sm', style, ...rest } = props;
   const styles = useStyles();
   const [opacity] = React.useState(() => new Animated.Value(0.5));
+  const reduit = useMouvementReduit();
 
   React.useEffect(() => {
+    // Mouvement réduit : la pulsation est décorative, le squelette reste fixe.
+    if (reduit) return;
     const anim = Animated.loop(
       Animated.sequence([
         Animated.timing(opacity, { toValue: 1, duration: PULSE_DURATION, easing: Easing.ease, useNativeDriver: true }),
@@ -26,7 +30,7 @@ export const Skeleton = (props: SkeletonProps) => {
     );
     anim.start();
     return () => anim.stop();
-  }, [opacity]);
+  }, [opacity, reduit]);
 
   return (
     <Box

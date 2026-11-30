@@ -1,10 +1,10 @@
+import { animationsAlveole } from '@alveole/components/animations';
 import { defaultConfig } from '@tamagui/config/v5';
-import { animations } from '@tamagui/config/v5-css';
 import { createTamagui } from 'tamagui';
 
 export const tamaguiConfig = createTamagui({
   ...defaultConfig,
-  animations,
+  animations: animationsAlveole,
   settings: {
     mediaQueryDefaultActive: defaultConfig.settings.mediaQueryDefaultActive,
     defaultFont: 'body',

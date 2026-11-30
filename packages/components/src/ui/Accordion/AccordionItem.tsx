@@ -1,7 +1,7 @@
 import { focusRingProps } from '@alveole/theme';
 import React from 'react';
 import { Square, Accordion as TamaguiAccordion } from 'tamagui';
-import { animer } from '../../core/animation/animer';
+import { useAnimer } from '../../core/animation/animer';
 import { Box } from '../../core/Box';
 import { Typography } from '../../core/Typography';
 import { Leading, LeadingSlot } from '../Leading';
@@ -23,6 +23,7 @@ export const AccordionItem = (props: AccordionItemProps) => {
   const { children, label, labelChildren, leading, variant, noPadding, afterLabel, ...itemProps } = props;
 
   const styles = useStyles();
+  const animer = useAnimer();
 
   const headerStyle = (open: boolean) => ({
     ...(variant === 'alt'
@@ -50,7 +51,7 @@ export const AccordionItem = (props: AccordionItemProps) => {
                 </Box>
               )}
               <Square
-                {...animer('quickest')}
+                {...animer('instant')}
                 rotate={open ? '180deg' : '0deg'}
                 style={{ marginTop: 'auto', marginBottom: 'auto' }}
               >
@@ -68,9 +69,9 @@ export const AccordionItem = (props: AccordionItemProps) => {
           </Box>
         )}
       </TamaguiAccordion.Trigger>
-      <TamaguiAccordion.HeightAnimator {...animer('quicker')} style={{ overflow: 'hidden', position: 'relative' }}>
+      <TamaguiAccordion.HeightAnimator {...animer('fast')} style={{ overflow: 'hidden', position: 'relative' }}>
         <TamaguiAccordion.Content
-          {...animer('quickest')}
+          {...animer('instant')}
           style={{ ...styles.accordionItemContent, padding: noPadding ? 0 : undefined }}
         >
           {children}

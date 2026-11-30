@@ -1,4 +1,4 @@
-import { makeStyles, StyleValue, useTheme } from '@alveole/theme';
+import { makeStyles, motionTransition, StyleValue, useTheme } from '@alveole/theme';
 
 type Theme = ReturnType<typeof useTheme>;
 
@@ -32,9 +32,7 @@ const commun = ({ spacing, radius }: Theme) =>
       justifyContent: 'center',
       alignItems: 'center',
       gap: spacing('1W'),
-      transitionProperty: 'all',
-      transitionDuration: '150ms',
-      transitionTimingFunction: 'ease',
+      ...motionTransition(['background-color', 'border-color', 'color']),
     },
     title: {
       cursor: 'pointer',

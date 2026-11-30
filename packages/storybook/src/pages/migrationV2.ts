@@ -716,7 +716,8 @@ Changements de rendu, invisibles au typecheck et en jsdom :
 Les peer dependencies Tamagui d'Alveole sont en \`^3.0.0\` seul.
 
 - **config** : \`@tamagui/config/v3\` et \`/v4\` n'existent plus ; passer à \`@tamagui/config/v5\` avec
-  les animations de \`@tamagui/config/v5-css\` ;
+  \`animations: animationsAlveole\` (\`@alveole/components/animations\`). Les composants n'utilisent
+  plus que ses presets (\`none\`, \`instant\`, \`fast\`, \`base\`, \`slow\`, \`enter\`, \`exit\`) ;
 - **\`SafeAreaProvider\`** enveloppe \`TamaguiProvider\`, tests compris ;
 - **\`@tamagui/babel-plugin\`** n'a pas de version 3 : le retirer de \`package.json\` et de
   \`babel.config.js\` ;
