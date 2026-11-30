@@ -56,6 +56,8 @@ export interface Theme {
     _constants: typeof Colors;
     /** Palette light avec valeurs hex brutes, utilisée par injectVariableCSS */
     _rawLight: PaletteSource['light'];
+    /** Palette dark avec valeurs hex brutes, utilisée par injectVariableCSS pour le mode sombre */
+    _rawDark: PaletteSource['dark'];
   } & Palette & {
       alpha: typeof alpha;
     };

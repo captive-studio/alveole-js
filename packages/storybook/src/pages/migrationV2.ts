@@ -668,9 +668,8 @@ git grep -nE "(backgroundColor|borderColor):\\s*['\"](#fff|#ffffff|white)['\"]" 
 | \`backgroundColor: '#FFFFFF'\` (ou \`'white'\`, \`'#fff'\`)     | \`backgroundColor: color.light.background['default-grey']\` ; même chose pour \`borderColor\`                 |
 | \`color.dark.*\` : trois jetons, marqués \`@deprecated\`      | palette complète, utilisable                                                                               |
 
-Alveole ne bascule pas seul en sombre : les composants lisent les jetons \`light\` en variables CSS.
-Sur le web, redéfinir ces variables avec \`CustomPalette.dark\` (voir Installation, section 6). Le
-natif n'a pas encore de mode sombre.
+Le mode se choisit avec la prop \`colorMode\` d'\`AlveoleProvider\` (\`light\` par défaut, \`dark\`,
+\`system\`). Web uniquement : le natif n'a pas encore de mode sombre.
 
 Piège : la règle ESLint \`no-restricted-syntax\` de \`@alveole/eslint-config\` refuse désormais un
 blanc en dur sur \`backgroundColor\` / \`borderColor\`. Un blanc voulu (fond d'export, contenu

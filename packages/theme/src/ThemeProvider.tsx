@@ -1,5 +1,6 @@
 import * as SystemUI from 'expo-system-ui';
 import React, { createContext, useContext, type PropsWithChildren } from 'react';
+import { Platform } from 'react-native';
 import { CustomBuilder, useThemeBuilder } from './helpers/useThemeBuilder';
 import { ThemeProviderLoader } from './ThemeProviderLoader';
 import type { Theme } from './type';
@@ -13,11 +14,18 @@ export type ThemeProviderProps = PropsWithChildren<
     loader?: boolean;
     onReady?: () => void;
     staticCSS?: boolean;
+    /**
+     * Mode de couleur, web uniquement. `light` par défaut ; `system` suit le réglage de
+     * l'appareil ; `dark` et `light` le forcent.
+     */
+    colorMode?: ColorMode;
   }
 >;
 
+export type ColorMode = 'light' | 'dark' | 'system';
+
 export const ThemeProvider = (props: ThemeProviderProps) => {
-  const { loader = true, onReady, staticCSS = false, ...builder } = props;
+  const { loader = true, onReady, staticCSS = false, colorMode = 'light', ...builder } = props;
   const theme = useThemeBuilder(builder);
 
   const [showLoader, setShowLoader] = React.useState(true);
@@ -30,6 +38,11 @@ export const ThemeProvider = (props: ThemeProviderProps) => {
   React.useEffect(() => {
     void SystemUI.setBackgroundColorAsync('white');
   }, []);
+
+  React.useEffect(() => {
+    // Le CSS du thème redéfinit les jetons selon cet attribut (voir generateCSSVariables).
+    if (Platform.OS === 'web') document.documentElement.dataset.colorMode = colorMode;
+  }, [colorMode]);
 
   React.useEffect(() => {
     if (onReady && theme.isReady) onReady();

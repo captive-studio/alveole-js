@@ -1,23 +1,14 @@
 import { ButtonIcon } from '@alveole/components';
-import { CustomPalette } from '@alveole/theme';
+import type { ColorMode } from '@alveole/theme';
 import React from 'react';
 import { Platform } from 'react-native';
 
-type Mode = 'light' | 'dark';
+type ModeForce = Exclude<ColorMode, 'system'>;
 
 const CLE = 'alveole-docs-color-mode';
-const STYLE_ID = 'alveole-docs-dark';
-
-// Les composants lisent les tokens light en `var(--categorie-token)` : redéfinir ces variables suffit.
-export const cssSombre = () => {
-  const lignes = Object.entries(CustomPalette.dark).flatMap(([categorie, jetons]) =>
-    Object.entries(jetons).map(([jeton, valeur]) => `--${categorie}-${jeton}: ${valeur};`),
-  );
-  return `:root { ${lignes.join(' ')} color-scheme: dark; } body { background-color: ${CustomPalette.dark.background['default-grey']} !important; }`;
-};
 
 /** Mode forcé au clic, sinon `null` : la doc suit alors le système. */
-const lireModeForce = (): Mode | null => {
+const lireModeForce = (): ModeForce | null => {
   try {
     const mode = localStorage.getItem(CLE);
     return mode === 'light' || mode === 'dark' ? mode : null;
@@ -26,54 +17,59 @@ const lireModeForce = (): Mode | null => {
   }
 };
 
-const appliquer = (sombre: boolean) => {
-  document.getElementById(STYLE_ID)?.remove();
-  if (!sombre) return;
-  const style = document.createElement('style');
-  style.id = STYLE_ID;
-  style.textContent = cssSombre();
-  document.head.appendChild(style);
-};
+type Bascule = { sombre: boolean; basculer: () => void };
 
-/** Bascule clair/sombre de la doc. Suit le système tant qu'on n'a pas cliqué. Web uniquement. */
-export const ThemeToggle = () => {
-  const [force, setForce] = React.useState<Mode | null>(() => (Platform.OS === 'web' ? lireModeForce() : null));
+const BasculeContext = React.createContext<Bascule | null>(null);
+
+/**
+ * Mode de couleur de la doc, à passer à `AlveoleProvider colorMode`. Suit le système tant
+ * qu'on n'a pas cliqué sur la bascule ; le choix est retenu dans le navigateur. Web uniquement.
+ */
+export const useDocsColorMode = () => {
+  const web = Platform.OS === 'web';
+  const [force, setForce] = React.useState<ModeForce | null>(() => (web ? lireModeForce() : null));
   const [systemeSombre, setSystemeSombre] = React.useState(
-    () => Platform.OS === 'web' && window.matchMedia('(prefers-color-scheme: dark)').matches,
+    () => web && window.matchMedia('(prefers-color-scheme: dark)').matches,
   );
 
   React.useEffect(() => {
-    if (Platform.OS !== 'web') return;
+    if (!web) return;
     const requete = window.matchMedia('(prefers-color-scheme: dark)');
     const maj = () => setSystemeSombre(requete.matches);
     requete.addEventListener('change', maj);
     return () => requete.removeEventListener('change', maj);
-  }, []);
+  }, [web]);
 
   const sombre = force ? force === 'dark' : systemeSombre;
-
-  React.useEffect(() => {
-    if (Platform.OS === 'web') appliquer(sombre);
-  }, [sombre]);
-
-  if (Platform.OS !== 'web') return null;
-
-  const basculer = () => {
-    const nouveau: Mode = sombre ? 'light' : 'dark';
+  const basculer = React.useCallback(() => {
+    const nouveau: ModeForce = sombre ? 'light' : 'dark';
     setForce(nouveau);
     try {
       localStorage.setItem(CLE, nouveau);
     } catch {
       // Stockage indisponible (navigation privée) : le choix vaut pour la session.
     }
-  };
+  }, [sombre]);
+
+  const bascule = React.useMemo(() => ({ sombre, basculer }), [sombre, basculer]);
+  const colorMode: ColorMode = force ?? 'system';
+
+  return { colorMode, bascule };
+};
+
+export const BasculeProvider = BasculeContext.Provider;
+
+/** Bouton Soleil/Lune : l'icône montre le mode vers lequel on bascule. */
+export const ThemeToggle = () => {
+  const bascule = React.useContext(BasculeContext);
+  if (Platform.OS !== 'web' || !bascule) return null;
 
   return (
     <ButtonIcon
       variant="tertiary"
-      icon={sombre ? 'Sun' : 'Moon'}
-      accessibilityLabel={sombre ? 'Passer en mode clair' : 'Passer en mode sombre'}
-      onPress={basculer}
+      icon={bascule.sombre ? 'Sun' : 'Moon'}
+      accessibilityLabel={bascule.sombre ? 'Passer en mode clair' : 'Passer en mode sombre'}
+      onPress={bascule.basculer}
     />
   );
 };

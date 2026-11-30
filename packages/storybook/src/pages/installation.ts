@@ -181,7 +181,7 @@ export default function RootLayout() {
       'Les couleurs se surchargent dans un fichier alveole.config.ts à la racine du projet, importé par le layout et passé à AlveoleProvider via la prop palette.',
       'La palette est partielle : seules les clés fournies remplacent celles d’Alveole. Les valeurs viennent de préférence des nuanciers exportés par @alveole/theme (Colors.RougeGroseille, Colors.BleuCaptive…) ; la rubrique Thème › Couleurs liste les clés disponibles.',
       'La clé light cible les jetons sémantiques du thème clair (artwork, background, border, text) ; les clés de premier niveau (primary, background.button, stepper…) ciblent les couleurs propres aux composants.',
-      'La clé dark porte les mêmes jetons pour le mode sombre. Alveole ne bascule pas seul : les composants lisent les jetons light sous forme de variables CSS (--background-default-grey, --text-title-grey…). Pour passer en sombre sur le web, redéfinir ces variables avec les valeurs de dark, comme le fait le bouton Soleil/Lune de cette documentation. Le natif n’a pas encore de mode sombre.',
+      'La clé dark porte les mêmes jetons pour le mode sombre. La prop colorMode d’AlveoleProvider choisit le mode : light (défaut), dark, ou system pour suivre l’appareil. Web uniquement : le natif n’a pas encore de mode sombre. Voir la story AlveoleProvider.',
       "Ne pas écrire de blanc en dur (#fff, #ffffff, white) sur backgroundColor ou borderColor : il ne suit pas le mode de couleur. Passer par un jeton, par exemple color.light.background['default-grey']. La règle ESLint de @alveole/eslint-config le signale.",
     ],
     extraits: [
@@ -226,25 +226,11 @@ const palette: DeepPartial<Palette> = {
 export default { palette };`,
       },
       {
-        langage: 'typescript',
-        fichier: 'modeSombre.ts',
-        source: `import { CustomPalette } from '@alveole/theme';
-
-// Web : redéfinit les variables des jetons light avec les valeurs du mode sombre.
-export const appliquerModeSombre = (sombre: boolean) => {
-  document.getElementById('mode-sombre')?.remove();
-  if (!sombre) return;
-
-  const variables = Object.entries(CustomPalette.dark).flatMap(([categorie, jetons]) =>
-    Object.entries(jetons).map(([jeton, valeur]) => \`--\${categorie}-\${jeton}: \${valeur};\`),
-  );
-  const style = document.createElement('style');
-  style.id = 'mode-sombre';
-  style.textContent = \`:root { \${variables.join(' ')} color-scheme: dark; }\`;
-  document.head.appendChild(style);
-};
-
-appliquerModeSombre(window.matchMedia('(prefers-color-scheme: dark)').matches);`,
+        langage: 'tsx',
+        fichier: 'app/_layout.tsx',
+        source: `<AlveoleProvider tamaguiConfig={tamaguiConfig} palette={config.palette} colorMode="system">
+  <Stack />
+</AlveoleProvider>`,
       },
     ],
   },

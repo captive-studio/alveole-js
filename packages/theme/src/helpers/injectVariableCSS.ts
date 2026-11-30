@@ -10,7 +10,9 @@ import { sanitizeCSSKey } from './sanitizeCSSKey';
 import { typographyVariableLines } from './typographyVariables';
 
 /** Ce que la generation du CSS lit du theme : le theme par defaut n'a besoin de rien d'autre. */
-type SourceDuCSS = { color: Pick<Theme['color'], '_constants' | '_rawLight'> };
+type SourceDuCSS = {
+  color: Pick<Theme['color'], '_constants' | '_rawLight'> & Partial<Pick<Theme['color'], '_rawDark'>>;
+};
 
 const buildColorVarMap = (constants: Theme['color']['_constants']): Map<string, string> => {
   const map = new Map<string, string>();
@@ -71,15 +73,29 @@ export const generateCSSVariables = (theme: SourceDuCSS): string => {
   // Semantic tokens typographiques (--typography-{...}-font-size, etc.)
   lines.push(...typographyVariableLines(CustomTypography, fontReverseMap));
 
+  const semanticLines = (palette: object) =>
+    Object.entries(palette).flatMap(([category, tokens]) =>
+      typeof tokens === 'object' && tokens !== null ? generateSemanticTokenLines(category, tokens, colorVarMap) : [],
+    );
+
   // Semantic tokens light (--{category}-{token}: var(--color-...))
-  Object.entries(theme.color._rawLight).forEach(([category, tokens]) => {
-    if (typeof tokens !== 'object' || tokens === null) return;
-    lines.push(...generateSemanticTokenLines(category, tokens, colorVarMap));
-  });
+  const lightLines = semanticLines(theme.color._rawLight);
+  lines.push(...lightLines);
 
   const rootBlock = `:root {\n${lines.join('\n')}\n}`;
+  if (!theme.color._rawDark) return rootBlock;
 
-  return rootBlock;
+  // Mode de couleur : ThemeProvider pose data-color-mode sur <html>. Les variables héritant,
+  // l'attribut posé sur un élément change aussi le mode de son seul sous-arbre.
+  const lightBody = `${lightLines.join('\n')}\n  color-scheme: light;`;
+  const darkBody = `${semanticLines(theme.color._rawDark).join('\n')}\n  color-scheme: dark;`;
+
+  return [
+    rootBlock,
+    `[data-color-mode='light'] {\n${lightBody}\n}`,
+    `[data-color-mode='dark'] {\n${darkBody}\n}`,
+    `@media (prefers-color-scheme: dark) {\n  [data-color-mode='system'] {\n${darkBody}\n  }\n}`,
+  ].join('\n');
 };
 
 export const injectVariableCSS = (theme: SourceDuCSS) => {
@@ -114,6 +130,7 @@ const DefaultTheme: SourceDuCSS = {
   color: {
     _constants: Colors,
     _rawLight: CustomPalette.light,
+    _rawDark: CustomPalette.dark,
   },
 };
 

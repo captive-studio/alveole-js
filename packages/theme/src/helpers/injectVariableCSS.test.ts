@@ -15,6 +15,15 @@ describe('generateThemeCSSParts', () => {
     expect(parts.some(part => part.includes(':root {'))).toBe(true);
   });
 
+  // ThemeProvider pose data-color-mode : le mode sombre ne tient qu'à ces deux sélecteurs.
+  it('redéfinit les jetons en sombre quand le mode est forcé ou suit le système', () => {
+    const css = generateThemeCSSParts().join('\n');
+    const forced = css.slice(css.indexOf("[data-color-mode='dark']"));
+
+    expect(forced).toMatch(/^\[data-color-mode='dark'\] \{[^}]*--background-default-grey: var\(--color-Neutre-50\);/);
+    expect(css).toMatch(/@media \(prefers-color-scheme: dark\) \{\s*\[data-color-mode='system'\]/);
+  });
+
   // La frontiere du paquet, cf. docs/adr/0008 : il expose des variables, charge les polices,
   // et ne peint que ce qui lui appartient. Un morceau qui ciblerait `body`, `a` ou `button`
   // imposerait un rendu a l'application cliente au lieu de le lui laisser.
