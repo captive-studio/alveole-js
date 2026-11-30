@@ -1,21 +1,12 @@
-import { ActionMenu, Button } from '@alveole/components';
+import { ButtonIcon } from '@alveole/components';
 import { CustomPalette } from '@alveole/theme';
 import React from 'react';
 import { Platform } from 'react-native';
 
-type Mode = 'light' | 'dark' | 'system';
-
-const MODES: { mode: Mode; titre: string; icone: 'Sun' | 'Moon' | 'Monitor' }[] = [
-  { mode: 'light', titre: 'Clair', icone: 'Sun' },
-  { mode: 'dark', titre: 'Sombre', icone: 'Moon' },
-  { mode: 'system', titre: 'Système', icone: 'Monitor' },
-];
+type Mode = 'light' | 'dark';
 
 const CLE = 'alveole-docs-color-mode';
 const STYLE_ID = 'alveole-docs-dark';
-
-export const estSombre = (mode: Mode, navigateurSombre: boolean) =>
-  mode === 'dark' || (mode === 'system' && navigateurSombre);
 
 // Les composants lisent les tokens light en `var(--categorie-token)` : redéfinir ces variables suffit.
 export const cssSombre = () => {
@@ -25,12 +16,13 @@ export const cssSombre = () => {
   return `:root { ${lignes.join(' ')} color-scheme: dark; } body { background-color: ${CustomPalette.dark.background['default-grey']} !important; }`;
 };
 
-const lireMode = (): Mode => {
+/** Mode forcé au clic, sinon `null` : la doc suit alors le système. */
+const lireModeForce = (): Mode | null => {
   try {
     const mode = localStorage.getItem(CLE);
-    return mode === 'light' || mode === 'dark' ? mode : 'system';
+    return mode === 'light' || mode === 'dark' ? mode : null;
   } catch {
-    return 'system';
+    return null;
   }
 };
 
@@ -43,25 +35,32 @@ const appliquer = (sombre: boolean) => {
   document.head.appendChild(style);
 };
 
-/** Choix du mode de couleur de la doc, retenu dans le navigateur. Web uniquement. */
-export const ThemeMenu = () => {
-  const [mode, setMode] = React.useState<Mode>(() => (Platform.OS === 'web' ? lireMode() : 'light'));
-  const [open, setOpen] = React.useState(false);
+/** Bascule clair/sombre de la doc. Suit le système tant qu'on n'a pas cliqué. Web uniquement. */
+export const ThemeToggle = () => {
+  const [force, setForce] = React.useState<Mode | null>(() => (Platform.OS === 'web' ? lireModeForce() : null));
+  const [systemeSombre, setSystemeSombre] = React.useState(
+    () => Platform.OS === 'web' && window.matchMedia('(prefers-color-scheme: dark)').matches,
+  );
 
   React.useEffect(() => {
     if (Platform.OS !== 'web') return;
     const requete = window.matchMedia('(prefers-color-scheme: dark)');
-    const maj = () => appliquer(estSombre(mode, requete.matches));
-    maj();
+    const maj = () => setSystemeSombre(requete.matches);
     requete.addEventListener('change', maj);
     return () => requete.removeEventListener('change', maj);
-  }, [mode]);
+  }, []);
+
+  const sombre = force ? force === 'dark' : systemeSombre;
+
+  React.useEffect(() => {
+    if (Platform.OS === 'web') appliquer(sombre);
+  }, [sombre]);
 
   if (Platform.OS !== 'web') return null;
 
-  const choisir = (nouveau: Mode) => {
-    setMode(nouveau);
-    setOpen(false);
+  const basculer = () => {
+    const nouveau: Mode = sombre ? 'light' : 'dark';
+    setForce(nouveau);
     try {
       localStorage.setItem(CLE, nouveau);
     } catch {
@@ -69,23 +68,12 @@ export const ThemeMenu = () => {
     }
   };
 
-  const courant = MODES.find(m => m.mode === mode) ?? MODES[2];
-
   return (
-    <ActionMenu
-      open={open}
-      setOpen={setOpen}
-      renderTrigger={() => <Button variant="tertiary" title="Apparence" leading={courant.icone} />}
-    >
-      {MODES.map(m => (
-        <ActionMenu.Item
-          key={m.mode}
-          title={m.titre}
-          leading={m.icone}
-          selected={m.mode === mode}
-          onPress={() => choisir(m.mode)}
-        />
-      ))}
-    </ActionMenu>
+    <ButtonIcon
+      variant="tertiary"
+      icon={sombre ? 'Sun' : 'Moon'}
+      accessibilityLabel={sombre ? 'Passer en mode clair' : 'Passer en mode sombre'}
+      onPress={basculer}
+    />
   );
 };
