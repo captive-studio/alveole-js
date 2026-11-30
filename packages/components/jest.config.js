@@ -135,8 +135,8 @@ module.exports = {
   // les baisser demande une raison explicite.
   coverageThreshold: {
     global: {
-      statements: 75,
-      branches: 70,
+      statements: 77,
+      branches: 72,
       functions: 74,
       lines: 77,
     },
