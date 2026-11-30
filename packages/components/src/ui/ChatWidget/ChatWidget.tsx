@@ -62,6 +62,18 @@ function ChatMessagesPanel({ props, state }: { props: ChatWidgetProps; state: Ch
   );
 }
 
+function ChatAurora() {
+  return (
+    <Box
+      className="alveole-chat-aurora"
+      pointerEvents="none"
+      opacity={{ default: 0.7, enter: 0 }}
+      {...animer('medium', 150)}
+      y={{ default: 0, enter: -30 }}
+    />
+  );
+}
+
 function ChatPanel({
   props,
   state,
@@ -88,13 +100,7 @@ function ChatPanel({
       aria-label={`Discussion avec ${title}`}
       style={[styles.panel, { height: Math.min(640, dimensions.height - 120) }]}
     >
-      <Box
-        className="alveole-chat-aurora"
-        pointerEvents="none"
-        opacity={{ default: 0.7, enter: 0 }}
-        {...animer('medium', 150)}
-        y={{ default: 0, enter: -30 }}
-      />
+      <ChatAurora />
       <ChatHeader
         title={inMessages && active === 'new' ? 'Nouvelle conversation' : title}
         onBack={inMessages && active !== 'list' ? () => setActive('list') : undefined}
