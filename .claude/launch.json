@@ -4,28 +4,9 @@
     {
       "name": "docs",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": [
-        "--filter",
-        "@alveole/docs",
-        "run",
-        "start"
-      ],
+      "runtimeArgs": ["--filter", "@alveole/docs", "run", "start"],
       "port": 8081,
       "url": "http://localhost:8081"
-    },
-    {
-      "name": "docs-dark-tokens",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": [
-        "-C",
-        "../alveole-js-dark-tokens/apps/docs",
-        "exec",
-        "sh",
-        "-c",
-        "pnpm --filter @alveole/storybook run generate:sources && pnpm --filter @alveole/components run generate:sources; node ./scripts/sync-pdfjs-web-assets.mjs && ALVEOLE_LIVE=1 npx expo start --web --port 8082"
-      ],
-      "port": 8082,
-      "url": "http://localhost:8082"
     }
   ]
 }
