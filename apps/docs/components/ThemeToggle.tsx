@@ -1,7 +1,7 @@
 import { ButtonIcon } from '@alveole/components';
 import type { ColorMode } from '@alveole/theme';
 import React from 'react';
-import { Platform } from 'react-native';
+import { Platform, useColorScheme } from 'react-native';
 
 type ModeForce = Exclude<ColorMode, 'system'>;
 
@@ -27,17 +27,14 @@ const BasculeContext = React.createContext<Bascule | null>(null);
  */
 export const useDocsColorMode = () => {
   const web = Platform.OS === 'web';
-  const [force, setForce] = React.useState<ModeForce | null>(() => (web ? lireModeForce() : null));
-  const [systemeSombre, setSystemeSombre] = React.useState(
-    () => web && window.matchMedia('(prefers-color-scheme: dark)').matches,
-  );
+  // Le mode de l'appareil vient de React Native ; sans DOM (export statique), il vaut `light`.
+  const systemeSombre = useColorScheme() === 'dark';
+  // `localStorage` n'existe pas pendant l'export statique : on le lit après le montage, ce qui
+  // garde aussi le premier rendu client identique au HTML généré.
+  const [force, setForce] = React.useState<ModeForce | null>(null);
 
   React.useEffect(() => {
-    if (!web) return;
-    const requete = window.matchMedia('(prefers-color-scheme: dark)');
-    const maj = () => setSystemeSombre(requete.matches);
-    requete.addEventListener('change', maj);
-    return () => requete.removeEventListener('change', maj);
+    if (web) setForce(lireModeForce());
   }, [web]);
 
   const sombre = force ? force === 'dark' : systemeSombre;
