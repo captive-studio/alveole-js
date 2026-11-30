@@ -1,3 +1,4 @@
+import { Colors } from '@alveole/theme';
 import { useFocusEffect } from 'expo-router';
 import * as SystemUI from 'expo-system-ui';
 import React from 'react';
@@ -6,8 +7,8 @@ import { PageStatusBarProps } from './Page.types';
 
 const DEFAULT_STATUS_BAR: Required<PageStatusBarProps> = {
   barStyle: 'dark-content',
-  // eslint-disable-next-line no-restricted-syntax -- Valeur passée à l'API système de la barre de statut, qui ne lit pas les variables CSS.
-  backgroundColor: 'white',
+  // Blanc voulu : valeur passée à l'API système de la barre de statut, qui ne lit pas les variables CSS.
+  backgroundColor: Colors.Neutre['1000'],
 };
 
 // Pas de `StatusBar.setBackgroundColor` : sans effet en edge-to-edge, mode par défaut des apps

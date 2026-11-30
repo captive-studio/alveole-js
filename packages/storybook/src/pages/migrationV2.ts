@@ -673,8 +673,8 @@ Le mode se choisit avec la prop \`colorMode\` d'\`AlveoleProvider\` (\`light\` p
 
 Piège : la règle ESLint \`no-restricted-syntax\` de \`@alveole/eslint-config\` refuse désormais un
 blanc en dur sur \`backgroundColor\` / \`borderColor\`. Un blanc voulu (fond d'export, contenu
-tiers toujours clair) garde une exception commentée :
-\`// eslint-disable-next-line no-restricted-syntax -- raison\`.`,
+tiers toujours clair) passe par la constante \`Colors.Neutre['1000']\`, avec un commentaire qui dit
+pourquoi : le dépôt n'admet pas de directive \`eslint-disable\`.`,
   },
   {
     titre: '8. Tamagui v2',

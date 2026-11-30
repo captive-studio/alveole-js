@@ -120,6 +120,22 @@ const MobileMenuItems = ({
   </>
 );
 
+const BoutonMenu = ({ open, onPress }: { open: boolean; onPress: () => void }) => {
+  const { color } = useTheme();
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+      accessibilityState={{ expanded: open }}
+      onPress={onPress}
+      style={{ padding: 8 }}
+    >
+      <LucideIcon name={open ? 'X' : 'Menu'} size="md" color={color.light.text['title-grey']} />
+    </Pressable>
+  );
+};
+
 /** La barre mobile garde sa commande visible et fait défiler le menu sous celle-ci. */
 const BarreMobile = ({ activeKey, items, columnGroups, logo, search, actions }: Required<UIKitTopBarProps>) => {
   const { color, spacingValue } = useTheme();
@@ -137,15 +153,7 @@ const BarreMobile = ({ activeKey, items, columnGroups, logo, search, actions }: 
       right={
         <Box style={{ flexDirection: 'row', alignItems: 'center' }}>
           {actions}
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-            accessibilityState={{ expanded: menuOpen }}
-            onPress={toggleMenu}
-            style={{ padding: 8 }}
-          >
-            <LucideIcon name={menuOpen ? 'X' : 'Menu'} size="md" color={color.light.text['title-grey']} />
-          </Pressable>
+          <BoutonMenu open={menuOpen} onPress={toggleMenu} />
         </Box>
       }
     />
