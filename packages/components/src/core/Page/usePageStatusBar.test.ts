@@ -21,7 +21,7 @@ test('applique le style de barre demandé', () => {
 test('applique la couleur de fond système', () => {
   jest.spyOn(StatusBar, 'setBarStyle').mockImplementation(() => {});
 
-  applyStatusBar({ barStyle: 'dark-content', backgroundColor: 'white' });
+  applyStatusBar({ barStyle: 'dark-content', backgroundColor: 'black' });
 
-  expect(SystemUI.setBackgroundColorAsync).toHaveBeenCalledWith('white');
+  expect(SystemUI.setBackgroundColorAsync).toHaveBeenCalledWith('black');
 });

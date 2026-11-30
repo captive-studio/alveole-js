@@ -1,9 +1,11 @@
+const blancEnDur = require('./blanc-en-dur');
 /** @type {import('eslint').Linter.Config} */
 const config = {
   files: ['**/*.styles.ts'],
   rules: {
     'no-restricted-syntax': [
       'error',
+      blancEnDur,
       {
         selector: "Property[key.name='transition'], Property[key.value='transition']",
         message:

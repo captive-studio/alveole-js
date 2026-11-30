@@ -6,6 +6,7 @@ import { PageStatusBarProps } from './Page.types';
 
 const DEFAULT_STATUS_BAR: Required<PageStatusBarProps> = {
   barStyle: 'dark-content',
+  // eslint-disable-next-line no-restricted-syntax -- Valeur passée à l'API système de la barre de statut, qui ne lit pas les variables CSS.
   backgroundColor: 'white',
 };
 

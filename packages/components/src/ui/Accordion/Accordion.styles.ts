@@ -14,6 +14,7 @@ const coque = ({ color, radius }: Theme) =>
       borderBottomWidth: 1,
     },
     accordionLight: {
+      // eslint-disable-next-line no-restricted-syntax -- Variante prévue pour un fond sombre : le blanc y est voulu.
       borderColor: 'white',
     },
     accordionDefault: {
