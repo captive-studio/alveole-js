@@ -654,6 +654,30 @@ Les clés de spacing dépréciées existent toujours pour \`theme.spacing()\` (n
 usages sont à migrer vers l'échelle V/W quand on y passe. \`Box\` les refuse (section 8 ter).`,
   },
   {
+    titre: '7 bis. Mode sombre',
+    markdown: `Non cassant. La palette \`dark\` de \`@alveole/theme\`, dépréciée en 1.x et limitée à trois jetons,
+reprend désormais toutes les clés de \`light\` (\`artwork\`, \`background\`, \`border\`, \`text\`,
+\`system\`, \`illustration\`). Les trois valeurs existantes (utilisées par \`Avatar\`) ne changent pas.
+
+\`\`\`bash
+git grep -nE "(backgroundColor|borderColor):\\s*['\"](#fff|#ffffff|white)['\"]" -i
+\`\`\`
+
+| Avant                                                     | Après                                                                                                      |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| \`backgroundColor: '#FFFFFF'\` (ou \`'white'\`, \`'#fff'\`)     | \`backgroundColor: color.light.background['default-grey']\` ; même chose pour \`borderColor\`                 |
+| \`color.dark.*\` : trois jetons, marqués \`@deprecated\`      | palette complète, utilisable                                                                               |
+
+Alveole ne bascule pas seul en sombre : les composants lisent les jetons \`light\` en variables CSS.
+Sur le web, redéfinir ces variables avec \`CustomPalette.dark\` (voir Installation, section 6). Le
+natif n'a pas encore de mode sombre.
+
+Piège : la règle ESLint \`no-restricted-syntax\` de \`@alveole/eslint-config\` refuse désormais un
+blanc en dur sur \`backgroundColor\` / \`borderColor\`. Un blanc voulu (fond d'export, contenu
+tiers toujours clair) garde une exception commentée :
+\`// eslint-disable-next-line no-restricted-syntax -- raison\`.`,
+  },
+  {
     titre: '8. Tamagui v2',
     markdown: `Détail, changements de rendu et relevé par application : [tamagui-v2.md](https://github.com/captive-studio/alveole-js/blob/main/docs/migrations/tamagui-v2.md).
 
