@@ -7,14 +7,34 @@ type ModeForce = Exclude<ColorMode, 'system'>;
 
 const CLE = 'alveole-docs-color-mode';
 
+// Repli quand le stockage est indisponible (navigation privée) : le choix vaut pour la session.
+let modeEnMemoire: ModeForce | null = null;
+const abonnes = new Set<() => void>();
+const sAbonner = (abonne: () => void) => {
+  abonnes.add(abonne);
+  return () => {
+    abonnes.delete(abonne);
+  };
+};
+
 /** Mode forcé au clic, sinon `null` : la doc suit alors le système. */
 const lireModeForce = (): ModeForce | null => {
   try {
     const mode = localStorage.getItem(CLE);
-    return mode === 'light' || mode === 'dark' ? mode : null;
+    return mode === 'light' || mode === 'dark' ? mode : modeEnMemoire;
   } catch {
-    return null;
+    return modeEnMemoire;
   }
+};
+
+const ecrireModeForce = (mode: ModeForce) => {
+  modeEnMemoire = mode;
+  try {
+    localStorage.setItem(CLE, mode);
+  } catch {
+    // Stockage indisponible : le repli en mémoire suffit.
+  }
+  abonnes.forEach(abonne => abonne());
 };
 
 type Bascule = { sombre: boolean; basculer: () => void };
@@ -26,27 +46,14 @@ const BasculeContext = React.createContext<Bascule | null>(null);
  * qu'on n'a pas cliqué sur la bascule ; le choix est retenu dans le navigateur. Web uniquement.
  */
 export const useDocsColorMode = () => {
-  const web = Platform.OS === 'web';
   // Le mode de l'appareil vient de React Native ; sans DOM (export statique), il vaut `light`.
   const systemeSombre = useColorScheme() === 'dark';
-  // `localStorage` n'existe pas pendant l'export statique : on le lit après le montage, ce qui
-  // garde aussi le premier rendu client identique au HTML généré.
-  const [force, setForce] = React.useState<ModeForce | null>(null);
-
-  React.useEffect(() => {
-    if (web) setForce(lireModeForce());
-  }, [web]);
+  // Sans DOM, `localStorage` n'existe pas : l'instantané serveur vaut `null`, et React relit le
+  // stockage après l'hydratation sans désaccord avec le HTML généré.
+  const force = React.useSyncExternalStore(sAbonner, lireModeForce, () => null);
 
   const sombre = force ? force === 'dark' : systemeSombre;
-  const basculer = React.useCallback(() => {
-    const nouveau: ModeForce = sombre ? 'light' : 'dark';
-    setForce(nouveau);
-    try {
-      localStorage.setItem(CLE, nouveau);
-    } catch {
-      // Stockage indisponible (navigation privée) : le choix vaut pour la session.
-    }
-  }, [sombre]);
+  const basculer = React.useCallback(() => ecrireModeForce(sombre ? 'light' : 'dark'), [sombre]);
 
   const bascule = React.useMemo(() => ({ sombre, basculer }), [sombre, basculer]);
   const colorMode: ColorMode = force ?? 'system';
