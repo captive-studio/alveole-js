@@ -8,7 +8,7 @@ type Mode = 'light' | 'dark' | 'system';
 const MODES: { mode: Mode; titre: string; icone: 'Sun' | 'Moon' | 'Monitor' }[] = [
   { mode: 'light', titre: 'Clair', icone: 'Sun' },
   { mode: 'dark', titre: 'Sombre', icone: 'Moon' },
-  { mode: 'system', titre: 'Comme le navigateur', icone: 'Monitor' },
+  { mode: 'system', titre: 'Système', icone: 'Monitor' },
 ];
 
 const CLE = 'alveole-docs-color-mode';
