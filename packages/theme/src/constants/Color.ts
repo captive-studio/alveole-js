@@ -94,6 +94,7 @@ export const Colors = {
     625: '#F96B24',
     'main-525': '#D64D00',
     425: '#BC4401',
+    100: '#2E1C12',
   },
   RougeErreur: {
     975: '#FEF5F4',
@@ -102,6 +103,7 @@ export const Colors = {
     850: '#FAC0BB',
     'main-525': '#E62C1C',
     425: '#C62416',
+    100: '#2E1715',
   },
   RougeGroseille: {
     75: '#2A070C',
