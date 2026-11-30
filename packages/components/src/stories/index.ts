@@ -1,5 +1,6 @@
 // Core
 export * as AStory from '../core/A/A.stories';
+export * as AlveoleProviderStory from '../core/AlveoleProvider/AlveoleProvider.stories';
 export * as AnchorHeadingStory from '../core/AnchorHeading/AnchorHeading.stories';
 export * as AppUpdateProviderStories from '../core/AppUpdateProvider/AppUpdateProvider.stories';
 export * as BoxStory from '../core/Box/Box.stories';
