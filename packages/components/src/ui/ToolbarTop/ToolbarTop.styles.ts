@@ -12,7 +12,7 @@ type Table = Record<string, StyleValue>;
 const barre = ({ color, spacing }: Theme) =>
   ({
     toolbarContainer: {
-      backgroundColor: 'white',
+      backgroundColor: color.light.background['default-grey'],
       display: 'flex',
       flexDirection: 'row',
       alignItems: 'center',

@@ -6,10 +6,10 @@ export const useStyles = makeStyles(({ spacing, text, color }) => ({
     marginBottom: spacing('3W'),
   },
   sheetBackground: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: color.light.background['default-grey'],
   },
   content: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: color.light.background['default-grey'],
     marginTop: spacing('2W'),
   },
   contentFull: {

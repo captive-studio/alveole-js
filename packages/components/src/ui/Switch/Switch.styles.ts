@@ -38,7 +38,7 @@ export const useStyles = makeStyles(({ text, color, spacing }) => ({
   switchThumbDisabled: {
     backgroundColor: color.background['disabled-grey'],
     cursor: 'not-allowed',
-    borderColor: '#FFFFFF',
+    borderColor: color.light.background['default-grey'],
   },
   switchLabel: {
     cursor: 'pointer',

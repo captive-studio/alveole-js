@@ -19,7 +19,7 @@ export const useStyles = makeStyles(({ color, text, radius, spacing }) => ({
     borderRadius: radius('md'),
   },
   itemsWithWhiteBackground: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: color.light.background['default-grey'],
   },
   withBorder: {
     borderWidth: 1,
