@@ -8,6 +8,7 @@ export const useStyles = makeStyles(({ color, text, radius }) => ({
   },
   pen: {
     color: color.light.text['default-grey'],
+    // eslint-disable-next-line no-restricted-syntax -- La signature exportée garde un fond blanc.
     backgroundColor: '#FFFFFF',
   },
   signatureWeb: {

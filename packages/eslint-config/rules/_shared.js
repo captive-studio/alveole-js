@@ -1,3 +1,4 @@
+const blancEnDur = require('./blanc-en-dur');
 const flashListPlugin = {
   rules: {
     'prefer-flash-list': {
@@ -124,6 +125,7 @@ const config = {
   rules: {
     'no-restricted-syntax': [
       'error',
+      blancEnDur,
       {
         selector:
           'JSXAttribute[name.name=/^(justifyContent|justifyItems|justifySelf|alignItems|alignContent|alignSelf)$/]',
