@@ -24,7 +24,13 @@ function UIKitChrome() {
       <Box style={{ display: 'flex', flexDirection: 'row', flex: 1 }}>
         {column}
         <Box flex={1}>
-          <Stack screenOptions={{ headerShown: false }} />
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              // Sans fond explicite, react-navigation pose un gris clair codé en dur sous chaque écran.
+              contentStyle: { backgroundColor: 'var(--background-default-grey)' },
+            }}
+          />
         </Box>
       </Box>
     </Box>
