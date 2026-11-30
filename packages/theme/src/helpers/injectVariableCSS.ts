@@ -6,6 +6,7 @@ import { CustomTypography } from '../constants/Typography';
 import { Theme } from '../type';
 import { generateFocusRingCSS } from './focusRingCSS';
 import { generateLinkCSS } from './linkCSS';
+import { generateMotionCSS } from './motionCSS';
 import { sanitizeCSSKey } from './sanitizeCSSKey';
 import { typographyVariableLines } from './typographyVariables';
 
@@ -145,4 +146,5 @@ export const generateThemeCSSParts = (theme: SourceDuCSS = DefaultTheme): string
   generateCSSVariables(theme),
   generateFocusRingCSS(),
   generateLinkCSS(),
+  generateMotionCSS(),
 ];

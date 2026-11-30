@@ -1,4 +1,4 @@
-import { makeStyles, StyleValue, useTheme } from '@alveole/theme';
+import { makeStyles, motionTransition, StyleValue, useTheme } from '@alveole/theme';
 import { flexDuWeb } from '../../core/styleTamagui/flexDuWeb';
 import { sansEstompage } from '../../core/styleTamagui/sansEstompage';
 
@@ -75,9 +75,7 @@ const onglet = ({ color, spacing, radius }: Theme) =>
       display: 'flex',
       flexDirection: 'row',
       alignItems: 'center',
-      transitionProperty: 'all',
-      transitionDuration: '0.1s',
-      transitionTimingFunction: 'ease-in-out',
+      ...motionTransition(['background-color']),
       gap: spacing('1W'),
       // Meme gabarit qu'un bouton tertiaire md (`control('md')` : hauteur 32, paddingInline 12).
       // A '025'/'050', l'onglet inactif tombait sur la hauteur sm (28) : a cote d'un bouton md

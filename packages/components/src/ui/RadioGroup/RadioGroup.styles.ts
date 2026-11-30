@@ -1,4 +1,4 @@
-import { makeStyles, StyleValue, useTheme } from '@alveole/theme';
+import { makeStyles, motionTransition, StyleValue, useTheme } from '@alveole/theme';
 import { Platform } from 'react-native';
 
 type Theme = ReturnType<typeof useTheme>;
@@ -79,8 +79,7 @@ const carte = ({ text, color, spacing, radius }: Theme) =>
       cursor: 'pointer',
       // Pose au repos : sans fond ni bordure, il ne se voit qu'au survol.
       borderRadius: radius('md'),
-      transitionDuration: '0.1s',
-      transitionTimingFunction: 'ease-in-out',
+      ...motionTransition(['background-color', 'border-color']),
     },
     itemCardHover: {
       backgroundColor: color.background['default-hover'],

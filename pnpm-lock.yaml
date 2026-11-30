@@ -392,6 +392,9 @@ importers:
       '@tamagui/animations-css':
         specifier: ^3.0.0
         version: 3.2.4(77f338c0cf6086cc704df9de06045975)
+      '@tamagui/animations-react-native':
+        specifier: ^3.0.0
+        version: 3.2.4(77f338c0cf6086cc704df9de06045975)
       '@tamagui/avatar':
         specifier: ^3.0.0
         version: 3.2.2(77f338c0cf6086cc704df9de06045975)

@@ -1,4 +1,4 @@
-import { makeStyles, StyleValue, useTheme } from '@alveole/theme';
+import { makeStyles, motionTransition, StyleValue, useTheme } from '@alveole/theme';
 
 type Theme = ReturnType<typeof useTheme>;
 
@@ -108,10 +108,7 @@ const apercuImage = () =>
     viewerImageZoomLayer: {
       width: '100%',
       height: '100%',
-      transitionProperty: 'transform',
-      transitionDuration: '120ms',
-      transitionTimingFunction: 'ease-out',
-      transitionDelay: '0ms',
+      ...motionTransition(['transform'], 'instant', 'enter'),
     },
   }) satisfies Table;
 
@@ -140,10 +137,7 @@ const apercuPdf = ({ text, color }: Theme) =>
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
-      transitionProperty: 'transform',
-      transitionDuration: '120ms',
-      transitionTimingFunction: 'ease-out',
-      transitionDelay: '0ms',
+      ...motionTransition(['transform'], 'instant', 'enter'),
     },
     viewerPdfCanvas: {
       display: 'block',

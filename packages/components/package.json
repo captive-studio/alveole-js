@@ -18,6 +18,10 @@
       "types": "./dist/stories/index.d.ts",
       "default": "./dist/stories/index.js"
     },
+    "./animations": {
+      "types": "./dist/core/animation/animationsAlveole.d.ts",
+      "default": "./dist/core/animation/animationsAlveole.js"
+    },
     "./package.json": "./package.json",
     "./sync-pdfjs-web-assets": "./dist/scripts/sync-pdfjs-web-assets.mjs"
   },
@@ -90,6 +94,7 @@
     "@shopify/flash-list": ">=2",
     "@tamagui/accordion": "^3.0.0",
     "@tamagui/animations-css": "^3.0.0",
+    "@tamagui/animations-react-native": "^3.0.0",
     "@tamagui/avatar": "^3.0.0",
     "@tamagui/config": "^3.0.0",
     "@tamagui/core": "^3.0.0",

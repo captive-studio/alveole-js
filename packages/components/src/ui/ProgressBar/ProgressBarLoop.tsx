@@ -1,5 +1,5 @@
 import React from 'react';
-import { Animated, Easing } from 'react-native';
+import { Animated, Easing, Platform } from 'react-native';
 import { Box, BoxProps } from '../../core/Box';
 import { PROGRESS_BAR_GAP, PROGRESS_BAR_HEIGHT, PROGRESS_DURATION } from './ProgressBar.constants';
 import { useStyles } from './ProgressBar.styles';
@@ -20,22 +20,16 @@ export const ProgressBarLoop = (props: ProgressBarLoopProps) => {
 
   const loopProgressWidth = React.useMemo(() => Math.max(width - PROGRESS_BAR_GAP, 0), [width]);
 
-  const loopFillWidth = React.useMemo(
-    () =>
-      progress.interpolate({
-        inputRange: [0, 1],
-        outputRange: [0, loopProgressWidth],
-      }),
+  // Les deux barres gardent une largeur fixe et glissent : `transform` tourne sur le pilote
+  // natif, là où animer `width`/`left` recalculait la mise en page à chaque image sur le fil JS.
+  const fillTranslate = React.useMemo(
+    () => progress.interpolate({ inputRange: [0, 1], outputRange: [-loopProgressWidth, 0] }),
     [loopProgressWidth, progress],
   );
 
-  const loopRemainingLeft = React.useMemo(
-    () =>
-      progress.interpolate({
-        inputRange: [0, 1],
-        outputRange: [Math.min(PROGRESS_BAR_GAP, width), width],
-      }),
-    [progress, width],
+  const remainingTranslate = React.useMemo(
+    () => progress.interpolate({ inputRange: [0, 1], outputRange: [0, loopProgressWidth] }),
+    [loopProgressWidth, progress],
   );
 
   React.useEffect(() => {
@@ -44,7 +38,7 @@ export const ProgressBarLoop = (props: ProgressBarLoopProps) => {
         toValue: 1,
         duration: PROGRESS_DURATION,
         easing: Easing.linear,
-        useNativeDriver: false,
+        useNativeDriver: Platform.OS !== 'web',
       }),
     );
 
@@ -64,8 +58,20 @@ export const ProgressBarLoop = (props: ProgressBarLoopProps) => {
 
   return (
     <Box style={[styles.progressTrack, { height: PROGRESS_BAR_HEIGHT }, style]} onLayout={handleLayout} {...boxProps}>
-      <Animated.View style={[styles.progressedAbsolute, radiusStyle, { width: loopFillWidth }]} />
-      <Animated.View style={[styles.remainingAbsolute, radiusStyle, { left: loopRemainingLeft }]} />
+      <Animated.View
+        style={[
+          styles.progressedAbsolute,
+          radiusStyle,
+          { width: loopProgressWidth, transform: [{ translateX: fillTranslate }] },
+        ]}
+      />
+      <Animated.View
+        style={[
+          styles.remainingAbsolute,
+          radiusStyle,
+          { width: loopProgressWidth, transform: [{ translateX: remainingTranslate }] },
+        ]}
+      />
     </Box>
   );
 };

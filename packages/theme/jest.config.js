@@ -25,10 +25,10 @@ module.exports = {
   coverageReporters: ['text', 'json-summary'],
   coverageThreshold: {
     global: {
-      statements: 77,
+      statements: 79,
       branches: 64,
-      functions: 70,
-      lines: 79,
+      functions: 72,
+      lines: 81,
     },
   },
   collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/**/*.test.{ts,tsx}', '!src/**/index.ts'],

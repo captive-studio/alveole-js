@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { useWindowDimensions } from 'react-native';
-import { animer } from '../../core/animation/animer';
+import { useAnimer } from '../../core/animation/animer';
 import { Box } from '../../core/Box';
 import { ButtonIcon } from '../Button';
 import { ChatConversation } from './ChatConversation';
@@ -68,7 +68,7 @@ function ChatAurora() {
       className="alveole-chat-aurora"
       pointerEvents="none"
       opacity={{ default: 0.7, enter: 0 }}
-      {...animer('medium', 150)}
+      {...useAnimer()('slow', 150)}
       y={{ default: 0, enter: -30 }}
     />
   );
@@ -93,7 +93,7 @@ function ChatPanel({
   return (
     <Box
       className="alveole-chat-panel"
-      {...animer('medium')}
+      {...useAnimer()('slow')}
       opacity={{ default: 1, enter: 0 }}
       scale={{ default: 1, enter: 0.92 }}
       y={{ default: 0, enter: 24 }}

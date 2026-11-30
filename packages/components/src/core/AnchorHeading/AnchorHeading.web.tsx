@@ -1,4 +1,4 @@
-import { FOCUS_ATTRIBUTE, useTheme } from '@alveole/theme';
+import { FOCUS_ATTRIBUTE, MotionDuration, MotionEasing, useTheme } from '@alveole/theme';
 import { useState } from 'react';
 import { LucideIcon } from '../../ui/LucideIcon';
 import { Heading } from '../Heading';
@@ -47,7 +47,7 @@ export const AnchorHeading = ({ children, style, color: couleur, as, scrollMargi
         {...{ [FOCUS_ATTRIBUTE]: 'ring' }}
         style={{
           opacity: hovered || focused ? 1 : 0,
-          transition: 'opacity 0.15s',
+          transition: `opacity var(--motion-fast, ${MotionDuration.fast}ms) ${MotionEasing.standard}`,
           display: 'flex',
           alignItems: 'center',
         }}

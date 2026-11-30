@@ -1,4 +1,4 @@
-import { makeStyles } from '@alveole/theme';
+import { makeStyles, motionTransition } from '@alveole/theme';
 
 export const useStyles = makeStyles(() => ({
   container: {},
@@ -8,9 +8,7 @@ export const useStyles = makeStyles(() => ({
   pressable: {
     cursor: 'pointer',
     color: 'inherit',
-    transitionProperty: 'all',
-    transitionDuration: '0.1s',
-    transitionTimingFunction: 'ease-in-out',
+    ...motionTransition(['color', 'background-color', 'border-color', 'opacity']),
   },
   // Dans une `Grid.Column`, le lien remplit la cellule, pour que la carte qu'il porte aussi.
   fill: {
