@@ -48,4 +48,11 @@ export const Carre = () => (
   </Box>
 );
 
+export const RepliTeinte = () => (
+  <Box style={styleContainer}>
+    <Avatar size="md" carre fallbackText="Ada" />
+    <Avatar size="md" carre fallbackText="Ada" fallbackVariant="tinted" />
+  </Box>
+);
+
 export * as Sources from './Avatar.stories.sources';

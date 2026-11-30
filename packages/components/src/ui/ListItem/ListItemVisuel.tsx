@@ -18,7 +18,14 @@ const AuMilieu = ({ children }: React.PropsWithChildren) => (
  * Ce qui precede le titre. La vignette est exclusive du reste : une ligne qui montre un apercu
  * ne montre ni choix, ni icone, ni avatar, meme si les props sont fournies.
  */
-export const ListItemVisuel = ({ title, preview_url, RadioProps, IconProps, AvatarProps }: VisuelDeLaLigne) => {
+export const ListItemVisuel = ({
+  title,
+  preview_url,
+  RadioProps,
+  IconProps,
+  AvatarProps,
+  leading,
+}: VisuelDeLaLigne) => {
   const styles = useStyles();
 
   if (preview_url) {
@@ -41,12 +48,13 @@ export const ListItemVisuel = ({ title, preview_url, RadioProps, IconProps, Avat
   return (
     <Box display="flex" flexDirection="row" gap={'3V'}>
       {RadioProps && <ListItemChoix title={title} choix={RadioProps} />}
-      {IconProps && (
+      {leading != null && <AuMilieu>{leading}</AuMilieu>}
+      {leading == null && IconProps && (
         <AuMilieu>
           <LucideIcon size="sm" color={styles.defaultIcon.color} {...IconProps} />
         </AuMilieu>
       )}
-      {AvatarProps && (
+      {leading == null && AvatarProps && (
         <AuMilieu>
           <Avatar size="xs" {...AvatarProps} />
         </AuMilieu>

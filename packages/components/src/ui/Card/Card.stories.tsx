@@ -244,4 +244,10 @@ export const cardActions = () => {
   );
 };
 
+export const Lien = () => (
+  <Card.Link href="/components/Avatar" chevron>
+    <Card.Header titre="Avatar" sousTitre="Voir les exemples du composant" />
+  </Card.Link>
+);
+
 export * as Sources from './Card.stories.sources';

@@ -9,6 +9,8 @@ export const useStyles = makeStyles(({ color, text, radius }) => ({
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
   },
+  tintedFallback: { backgroundColor: color.light.background['action-low-primary'] },
+  tintedText: { color: color.light.text['title-primary'] },
   fallbackText: {
     ...text['Corps de texte'].MD.Medium,
     color: color.dark.text['default-grey'],
