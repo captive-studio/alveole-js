@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { Typography } from '../../core/Typography';
 import { Story } from '../../type/Story';
+import { Avatar } from '../Avatar';
 import { ButtonIcon } from '../Button';
 import { ListItem } from './ListItem';
 import { useStyles } from './ListItem.styles';
@@ -160,5 +162,14 @@ export const ItemRadioWithIcon = () => {
 
 /** Sans prop `onPress`, l’effet de hover n’apparaît pas. */
 export const withoutHover = () => <ListItem title="Titre" description="Description" />;
+
+export const AvecVisuelEnTete = () => (
+  <ListItem
+    title="Déploiement réussi"
+    description="Production"
+    leading={<Avatar size="xs" fallbackText="Production" fallbackVariant="tinted" />}
+    trailing={() => <Typography>09:30</Typography>}
+  />
+);
 
 export * as Sources from './ListItem.stories.sources';

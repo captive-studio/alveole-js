@@ -19,6 +19,9 @@ export const useStyles = makeStyles(({ spacing, color, radius }) => ({
   },
   // Le contenu occupe la hauteur de la carte : quand elle est étirée, les actions
   // descendent en bas plutôt que de rester sous le texte.
+  linkHover: { backgroundColor: color.light.background['default-grey-hover'] },
+  linkRow: { flexDirection: 'row', alignItems: 'center', gap: spacing('1W') },
+  linkContent: { flex: 1, minWidth: 0, gap: spacing('3V') },
   content: {
     flexGrow: 1,
     display: 'flex',

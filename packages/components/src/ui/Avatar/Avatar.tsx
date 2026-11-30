@@ -7,6 +7,7 @@ import { useStyles } from './Avatar.styles';
 export type AvatarProps = {
   size: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   fallbackText?: string;
+  fallbackVariant?: 'default' | 'tinted';
   style?: CSSProperties;
   src?: AvatarImageProps['src'];
   carre?: boolean;
@@ -20,8 +21,9 @@ const getInitials = (name: string) => {
 };
 
 export const Avatar = (props: AvatarProps) => {
-  const { style, fallbackText, src, size, carre, ...avatarProps } = props;
+  const { style, fallbackText, fallbackVariant = 'default', src, size, carre, ...avatarProps } = props;
 
+  const tinted = fallbackVariant === 'tinted';
   const initials = getInitials(fallbackText ?? '');
 
   const { spacingValue } = useTheme();
@@ -68,8 +70,8 @@ export const Avatar = (props: AvatarProps) => {
         opacity={chargee ? 1 : 0}
         onLoadingStatusChange={status => setChargee(status === 'loaded')}
       />
-      <TamaguiAvatar.Fallback style={styles.fallback}>
-        <Typography style={styles.fallbackText}>{initials}</Typography>
+      <TamaguiAvatar.Fallback style={{ ...styles.fallback, ...(tinted ? styles.tintedFallback : {}) }}>
+        <Typography style={[styles.fallbackText, tinted && styles.tintedText]}>{initials}</Typography>
       </TamaguiAvatar.Fallback>
     </TamaguiAvatar>
   );

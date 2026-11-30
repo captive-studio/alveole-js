@@ -14,6 +14,8 @@ export type ListItemProps = BoxProps & {
   AvatarProps?: Pick<AvatarProps, 'fallbackText' | 'src'>;
   RadioProps?: ChoixDeLaLigne;
   preview_url?: string;
+  /** Visuel personnalisé à la place de l’icône et de l’avatar. La vignette garde la priorité. */
+  leading?: React.ReactNode;
   trailing?: () => React.ReactNode;
   loading?: boolean;
   showSeparateur?: boolean;
@@ -23,6 +25,6 @@ export type ListItemProps = BoxProps & {
  * Ce qui precede le titre : soit une vignette, soit la rangee choix / icone / avatar. Les deux
  * sont exclusifs, et `ListItemVisuel` est seul a trancher entre eux.
  */
-export type VisuelDeLaLigne = Pick<ListItemProps, 'title' | 'preview_url' | 'IconProps' | 'AvatarProps'> & {
+export type VisuelDeLaLigne = Pick<ListItemProps, 'title' | 'preview_url' | 'IconProps' | 'AvatarProps' | 'leading'> & {
   RadioProps?: ChoixDeLaLigne;
 };

@@ -10,6 +10,15 @@ export * from './ListItem.types';
 
 type EvenementDePression = Parameters<NonNullable<BoxProps['onPress']>>[0];
 
+function IndicateurChargement() {
+  const styles = useStyles();
+  return (
+    <Box style={styles.loading}>
+      <Spinner size="sm" />
+    </Box>
+  );
+}
+
 export const ListItem = (props: ListItemProps) => {
   const {
     children,
@@ -20,6 +29,7 @@ export const ListItem = (props: ListItemProps) => {
     IconProps,
     RadioProps,
     preview_url,
+    leading,
     trailing,
     loading = false,
     showSeparateur = true,
@@ -52,6 +62,7 @@ export const ListItem = (props: ListItemProps) => {
           title={title}
           preview_url={preview_url}
           RadioProps={RadioProps}
+          leading={leading}
           IconProps={IconProps}
           AvatarProps={AvatarProps}
         />
@@ -66,11 +77,7 @@ export const ListItem = (props: ListItemProps) => {
           {trailing && trailing()}
         </Box>
 
-        {loading && (
-          <Box style={styles.loading}>
-            <Spinner size="sm" />
-          </Box>
-        )}
+        {loading && <IndicateurChargement />}
       </Box>
 
       {children}

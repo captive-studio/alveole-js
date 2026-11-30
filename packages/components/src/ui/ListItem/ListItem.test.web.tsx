@@ -165,3 +165,17 @@ test("pose le fond de survol d'une ligne cliquable en classe Tamagui", () => {
 
   expect(container.querySelector('resource-item')?.className).toMatch(/_b-/);
 });
+
+test('utilise le visuel personnalisé sans retirer le choix de la ligne', () => {
+  renderWeb(
+    <ListItem
+      title="Ada"
+      leading={<span>Visuel personnalisé</span>}
+      AvatarProps={{ fallbackText: 'Camille' }}
+      RadioProps={{ value: 'ada', checked: false }}
+    />,
+  );
+  expect(screen.getByText('Visuel personnalisé')).toBeTruthy();
+  expect(screen.queryByText('C')).toBeNull();
+  expect(screen.getByRole('radio', { name: 'Ada' })).toBeTruthy();
+});
