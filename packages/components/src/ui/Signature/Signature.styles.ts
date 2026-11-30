@@ -1,4 +1,4 @@
-import { makeStyles } from '@alveole/theme';
+import { Colors, makeStyles } from '@alveole/theme';
 
 export const useStyles = makeStyles(({ color, text, radius }) => ({
   container: {
@@ -8,8 +8,8 @@ export const useStyles = makeStyles(({ color, text, radius }) => ({
   },
   pen: {
     color: color.light.text['default-grey'],
-    // eslint-disable-next-line no-restricted-syntax -- La signature exportée garde un fond blanc.
-    backgroundColor: '#FFFFFF',
+    // Blanc voulu : la signature exportée garde un fond blanc.
+    backgroundColor: Colors.Neutre['1000'],
   },
   signatureWeb: {
     borderColor: color.light.border['default-grey'],

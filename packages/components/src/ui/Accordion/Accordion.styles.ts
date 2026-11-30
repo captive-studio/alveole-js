@@ -1,4 +1,4 @@
-import { makeStyles, StyleValue, useTheme } from '@alveole/theme';
+import { Colors, makeStyles, StyleValue, useTheme } from '@alveole/theme';
 
 type Theme = ReturnType<typeof useTheme>;
 
@@ -14,8 +14,8 @@ const coque = ({ color, radius }: Theme) =>
       borderBottomWidth: 1,
     },
     accordionLight: {
-      // eslint-disable-next-line no-restricted-syntax -- Variante prévue pour un fond sombre : le blanc y est voulu.
-      borderColor: 'white',
+      // Blanc voulu : variante prévue pour un fond sombre.
+      borderColor: Colors.Neutre['1000'],
     },
     accordionDefault: {
       borderColor: color.border['default-grey'],

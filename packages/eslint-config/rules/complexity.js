@@ -9,6 +9,8 @@
 /** @type {import('eslint').Linter.Config} */
 const config = {
   files: ['**/*.{ts,tsx}'],
+  // Un fichier généré grandit avec ses données (un jeton par ligne) : sa taille n'est pas une complexité.
+  ignores: ['**/*.generated.ts'],
   rules: {
     // 10 est le seuil SonarQube par défaut : au-delà, le nombre de chemins d'exécution
     // d'une fonction dépasse ce qu'un test unitaire couvre raisonnablement.
