@@ -1,13 +1,14 @@
 import { useId, useState } from 'react';
 import { useWindowDimensions } from 'react-native';
+import { animer } from '../../core/animation/animer';
 import { Box } from '../../core/Box';
 import { ButtonIcon } from '../Button';
 import { ChatConversation } from './ChatConversation';
 import { ChatConversationList } from './ChatConversationList';
+import { useChatMotion } from './chatMotion';
 import { ChatHeader, ChatHome, ChatNavigation, ChatUnreadBadge } from './ChatParts';
 import { useStyles } from './ChatWidget.styles';
 import type { ChatActiveConversation, ChatSection, ChatWidgetProps } from './ChatWidget.types';
-import { useChatMotion } from './chatMotion';
 
 export * from './ChatWidget.types';
 
@@ -80,10 +81,20 @@ function ChatPanel({
   return (
     <Box
       className="alveole-chat-panel"
+      {...animer('medium')}
+      opacity={{ default: 1, enter: 0 }}
+      scale={{ default: 1, enter: 0.92 }}
+      y={{ default: 0, enter: 24 }}
       aria-label={`Discussion avec ${title}`}
       style={[styles.panel, { height: Math.min(640, dimensions.height - 120) }]}
     >
-      <Box className="alveole-chat-aurora" pointerEvents="none" />
+      <Box
+        className="alveole-chat-aurora"
+        pointerEvents="none"
+        opacity={{ default: 0.7, enter: 0 }}
+        {...animer('medium', 150)}
+        y={{ default: 0, enter: -30 }}
+      />
       <ChatHeader
         title={inMessages && active === 'new' ? 'Nouvelle conversation' : title}
         onBack={inMessages && active !== 'list' ? () => setActive('list') : undefined}
@@ -130,7 +141,7 @@ export function ChatWidget(props: ChatWidgetProps) {
   return (
     <Box style={[styles.anchor, props.inline && styles.inline, { maxWidth: dimensions.width - 32 }]}>
       {open && <ChatPanel props={props} state={state} title={title} unreadCount={unreadCount} />}
-      <Box className={`alveole-chat-launcher${open ? ' alveole-chat-launcher-open' : ''}`} style={styles.badgeAnchor}>
+      <Box style={styles.badgeAnchor}>
         <ButtonIcon
           variant="primary"
           size="lg"

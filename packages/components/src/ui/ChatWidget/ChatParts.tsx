@@ -1,5 +1,6 @@
 import { focusRingProps } from '@alveole/theme';
 import { ScrollView } from 'react-native';
+import { animer } from '../../core/animation/animer';
 import { Box } from '../../core/Box';
 import { Typography } from '../../core/Typography';
 import { Badge } from '../Badge';
@@ -40,7 +41,12 @@ export function ChatHeader({
 }) {
   const styles = useStyles();
   return (
-    <Box className="alveole-chat-header" style={styles.header}>
+    <Box
+      style={styles.header}
+      {...animer('medium', 200)}
+      opacity={{ default: 1, enter: 0 }}
+      y={{ default: 0, enter: 14 }}
+    >
       <Box style={styles.row}>
         <Box style={styles.headerAction}>
           {onBack ? (
@@ -74,7 +80,12 @@ export function ChatHome({ onNew, onShowMessages }: { onNew: () => void; onShowM
   const styles = useStyles();
   return (
     <ScrollView style={styles.messages} contentContainerStyle={styles.homeScroll}>
-      <Box className="alveole-chat-cascade" style={styles.home}>
+      <Box
+        style={styles.home}
+        {...animer('medium', 300)}
+        opacity={{ default: 1, enter: 0 }}
+        y={{ default: 0, enter: 14 }}
+      >
         <Typography style={styles.welcome}>Bonjour 👋</Typography>
         <Typography style={styles.title}>Comment pouvons-nous vous aider ?</Typography>
         <Card
