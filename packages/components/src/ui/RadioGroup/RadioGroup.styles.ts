@@ -41,7 +41,7 @@ const groupe = ({ text, color, spacing, radius }: Theme) =>
 const ligne = ({ color, spacingValue }: Theme) =>
   ({
     itemContainer: {
-      backgroundColor: '#FFFFFF',
+      backgroundColor: color.light.background['default-grey'],
       borderColor: color.light.border['action-high-primary'],
     },
     itemContainerSm: {

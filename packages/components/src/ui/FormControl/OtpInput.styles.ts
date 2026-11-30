@@ -10,7 +10,7 @@ export const useStyles = makeStyles(({ text, color, spacing, spacingValue, radiu
     borderRadius: radius('md'),
     borderWidth: 1,
     borderColor: color.border['default-grey'],
-    backgroundColor: '#FFFFFF',
+    backgroundColor: color.light.background['default-grey'],
     overflow: 'hidden',
     height: spacingValue('6W'),
     width: spacingValue('6W'),

@@ -77,7 +77,7 @@ const champ = ({ text, color, spacing, control, radius }: Theme) => {
       borderRadius: radius('md'),
       borderWidth: EPAISSEUR_DE_BORDURE,
       borderColor: color.border['default-grey'],
-      backgroundColor: '#FFFFFF',
+      backgroundColor: color.light.background['default-grey'],
       overflow: 'hidden',
       width: '100%',
       // Meme hauteur que le bouton md (`control('md').height`) : les deux partagent la
@@ -152,7 +152,7 @@ const panneau = ({ text, color, spacing, radius }: Theme) =>
     },
     modalContent: {
       flex: 1,
-      backgroundColor: '#FFFFFF',
+      backgroundColor: color.light.background['default-grey'],
       borderTopLeftRadius: radius('lg'),
       borderTopRightRadius: radius('lg'),
       padding: spacing('3W'),
@@ -183,7 +183,7 @@ const panneau = ({ text, color, spacing, radius }: Theme) =>
       borderRadius: radius('md'),
       borderWidth: 1,
       borderColor: color.border['default-grey'],
-      backgroundColor: '#FFFFFF',
+      backgroundColor: color.light.background['default-grey'],
       minHeight: 200,
     },
     modalInput: {
