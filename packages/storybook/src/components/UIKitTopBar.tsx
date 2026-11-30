@@ -25,6 +25,8 @@ export type UIKitTopBarProps = {
   columnGroups?: UIKitColumnGroup[];
   /** Rendue avant les rubriques sur desktop, en tete du menu sur mobile. */
   search?: React.ReactNode;
+  /** Rendues après les rubriques sur desktop, à côté du bouton de menu sur mobile. */
+  actions?: React.ReactNode;
 };
 
 type NavItemProps = Omit<UIKitTopBarItem, 'key'> & {
@@ -96,7 +98,12 @@ const NavItem = ({ label, href, current, block = false }: NavItemProps) => {
   );
 };
 
-const MobileMenuItems = ({ activeKey, items, columnGroups, search }: Required<Omit<UIKitTopBarProps, 'logo'>>) => (
+const MobileMenuItems = ({
+  activeKey,
+  items,
+  columnGroups,
+  search,
+}: Required<Omit<UIKitTopBarProps, 'logo' | 'actions'>>) => (
   <>
     {search}
     {items.map(({ key, ...item }) => (
@@ -114,7 +121,7 @@ const MobileMenuItems = ({ activeKey, items, columnGroups, search }: Required<Om
 );
 
 /** La barre mobile garde sa commande visible et fait défiler le menu sous celle-ci. */
-const BarreMobile = ({ activeKey, items, columnGroups, logo, search }: Required<UIKitTopBarProps>) => {
+const BarreMobile = ({ activeKey, items, columnGroups, logo, search, actions }: Required<UIKitTopBarProps>) => {
   const { color, spacingValue } = useTheme();
   const { height } = useWindowDimensions();
   const { top, bottom } = useSafeAreaInsets();
@@ -128,15 +135,18 @@ const BarreMobile = ({ activeKey, items, columnGroups, logo, search }: Required<
     <Header
       logo={logo}
       right={
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-          accessibilityState={{ expanded: menuOpen }}
-          onPress={toggleMenu}
-          style={{ padding: 8 }}
-        >
-          <LucideIcon name={menuOpen ? 'X' : 'Menu'} size="md" color={color.light.text['title-grey']} />
-        </Pressable>
+        <Box style={{ flexDirection: 'row', alignItems: 'center' }}>
+          {actions}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            accessibilityState={{ expanded: menuOpen }}
+            onPress={toggleMenu}
+            style={{ padding: 8 }}
+          >
+            <LucideIcon name={menuOpen ? 'X' : 'Menu'} size="md" color={color.light.text['title-grey']} />
+          </Pressable>
+        </Box>
       }
     />
   );
@@ -176,7 +186,14 @@ const BarreMobile = ({ activeKey, items, columnGroups, logo, search }: Required<
   );
 };
 
-export const UIKitTopBar = ({ activeKey, items, columnGroups = [], logo = null, search = null }: UIKitTopBarProps) => {
+export const UIKitTopBar = ({
+  activeKey,
+  items,
+  columnGroups = [],
+  logo = null,
+  search = null,
+  actions = null,
+}: UIKitTopBarProps) => {
   const { isVariant } = useTheme();
   const pathname = usePathname();
 
@@ -190,6 +207,7 @@ export const UIKitTopBar = ({ activeKey, items, columnGroups = [], logo = null, 
         columnGroups={columnGroups}
         logo={logo}
         search={search}
+        actions={actions}
       />
     );
   }
@@ -200,6 +218,7 @@ export const UIKitTopBar = ({ activeKey, items, columnGroups = [], logo = null, 
       {items.map(({ key, ...item }) => (
         <NavItem key={key} {...item} current={activeKey === key} />
       ))}
+      {actions}
     </Box>
   );
 

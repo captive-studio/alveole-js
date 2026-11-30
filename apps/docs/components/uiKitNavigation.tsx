@@ -1,4 +1,4 @@
-import { Box, QuickSearch, type QuickSearchResult } from '@alveole/components';
+import { QuickSearch, type QuickSearchResult } from '@alveole/components';
 import * as Stories from '@alveole/components/stories';
 import {
   DocFooter,
@@ -20,7 +20,7 @@ import { Spacings, useTheme } from '@alveole/theme';
 import { router, usePathname } from 'expo-router';
 import React from 'react';
 import { Image } from 'react-native';
-import { ThemeMenu } from './ThemeMenu';
+import { ThemeToggle } from './ThemeToggle';
 
 export { DocFooter };
 export const storyList = toStoryModules(Stories);
@@ -164,12 +164,8 @@ export const useUIKitTopBar = () => {
       activeKey={key ?? ''}
       items={RUBRIQUES}
       columnGroups={groups}
-      search={
-        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: Spacings['1W'] }}>
-          <RechercheDuCatalogue />
-          <ThemeMenu />
-        </Box>
-      }
+      search={<RechercheDuCatalogue />}
+      actions={<ThemeToggle />}
       logo={
         <Image
           source={require('../assets/images/logo.png')}
