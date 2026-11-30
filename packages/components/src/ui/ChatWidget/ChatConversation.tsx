@@ -177,6 +177,7 @@ function ConversationMessages({
   return (
     <ScrollView
       ref={scroll}
+      tabIndex={0}
       style={styles.messages}
       contentContainerStyle={[styles.list, { paddingBottom: bottomPadding }]}
       onContentSizeChange={() => scroll.current?.scrollToEnd({ animated: true })}

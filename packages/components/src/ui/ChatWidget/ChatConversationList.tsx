@@ -77,6 +77,7 @@ export function ChatConversationList({
   return (
     <Box style={styles.conversation}>
       <ScrollView
+        tabIndex={0}
         style={styles.messages}
         contentContainerStyle={[styles.list, hasConversations && styles.listWithAction]}
       >
