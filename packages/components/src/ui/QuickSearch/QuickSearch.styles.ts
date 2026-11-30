@@ -23,6 +23,8 @@ export const useStyles = makeStyles(({ color, spacing, radius, text }) => ({
     borderWidth: 1,
     borderRadius: radius('lg'),
     borderColor: color.light.border['default-grey'],
+    // Comme un TextInput, le champ ferme reste blanc sur un fond teinte (barre, Sidebar).
+    backgroundColor: color.light.background['default-grey'],
     cursor: 'pointer',
   },
   // Sur mobile, un SidebarItem prend toute la largeur, sur 56 px, icone de 24 px a 16 px du bord.
@@ -33,7 +35,12 @@ export const useStyles = makeStyles(({ color, spacing, radius, text }) => ({
     paddingHorizontal: 15,
     borderRadius: 10,
   },
-  placeholder: { ...text['Corps de texte'].SM.Regular, flex: 1, color: color.light.text['mention-grey'] },
+  placeholder: {
+    ...text['Corps de texte'].SM.Regular,
+    flex: 1,
+    textAlign: 'left',
+    color: color.light.text['mention-grey'],
+  },
   placeholderMobile: { ...text['Corps de texte'].MD.Regular },
   pleinEcran: {
     flex: 1,

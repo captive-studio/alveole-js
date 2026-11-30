@@ -16,6 +16,7 @@ import {
   type UIKitTopBarItem,
 } from '@alveole/storybook';
 import * as ThemeConstants from '@alveole/theme';
+import { Spacings, useTheme } from '@alveole/theme';
 import { router, usePathname } from 'expo-router';
 import React from 'react';
 import { Image } from 'react-native';
@@ -125,6 +126,7 @@ const pagesCherchees = (saisie: string): PageCherchee[] => {
 
 const RechercheDuCatalogue = () => {
   const [saisie, setSaisie] = React.useState('');
+  const { isVariant } = useTheme();
 
   return (
     <QuickSearch
@@ -133,8 +135,14 @@ const RechercheDuCatalogue = () => {
       placeholder="Rechercher un composant, une page"
       results={pagesCherchees(saisie)}
       onSelect={page => router.push(page.href)}
-      // Hors d'une Sidebar, le champ ferme n'a pas les marges d'un SidebarItem.
-      style={{ marginLeft: 0, marginRight: 0, marginBottom: 0 }}
+      // Hors d'une Sidebar, le champ ferme n'a pas les marges d'un SidebarItem. Dans la barre
+      // desktop, il prend la largeur d'un vrai champ ; dans le menu mobile, toute la largeur.
+      style={{
+        marginLeft: 0,
+        marginRight: 0,
+        marginBottom: 0,
+        ...(isVariant('mobile') ? {} : { width: Spacings['15W'] * 2 }),
+      }}
     />
   );
 };
