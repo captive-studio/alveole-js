@@ -9,6 +9,7 @@ import {
   getConstantEntries,
   groupStoriesByTag,
   groupTitleForTag,
+  pagesCherchees,
   sortStoriesByTitle,
   toStoryModules,
   type UIKitColumnGroup,
@@ -113,18 +114,6 @@ const PAGES_CHERCHEES: PageCherchee[] = RUBRIQUES_CHERCHEES.flatMap(({ rubrique,
   ),
 );
 
-const normaliser = (texte: string) =>
-  texte
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
-
-/** Les pages dont le titre contient la saisie, sans tenir compte des accents ni de la casse. */
-const pagesCherchees = (saisie: string): PageCherchee[] => {
-  const q = normaliser(saisie.trim());
-  return q === '' ? [] : PAGES_CHERCHEES.filter(page => normaliser(page.title).includes(q)).slice(0, 8);
-};
-
 const RechercheDuCatalogue = () => {
   const [saisie, setSaisie] = React.useState('');
   const { isVariant } = useTheme();
@@ -134,7 +123,7 @@ const RechercheDuCatalogue = () => {
       value={saisie}
       onChangeText={setSaisie}
       placeholder="Rechercher un composant, une page"
-      results={pagesCherchees(saisie)}
+      results={pagesCherchees(PAGES_CHERCHEES, saisie)}
       onSelect={page => router.push(page.href)}
       // Hors d'une Sidebar, le champ ferme n'a pas les marges d'un SidebarItem. Dans la barre
       // desktop, il prend la largeur d'un vrai champ ; dans le menu mobile, toute la largeur.
