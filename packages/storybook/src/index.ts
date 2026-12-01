@@ -11,6 +11,7 @@ export * from './pages/PhilosophyPage';
 export * from './pages/UIKitHomePage';
 export * from './pages/UIKitPage';
 export * from './pages/UIKitThemePage';
+export * from './recherche';
 export { resumeDeLaFiche } from './screens/sourcesDExemples';
 export * from './screens/StoriesScreen';
 export * from './screens/StoryDetailScreen';
