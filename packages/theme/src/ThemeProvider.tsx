@@ -1,12 +1,14 @@
 import * as SystemUI from 'expo-system-ui';
 import React, { createContext, useContext, type PropsWithChildren } from 'react';
-import { Platform } from 'react-native';
+import { Platform, useColorScheme } from 'react-native';
+import { resoudreMode, type ColorMode } from './helpers/resoudreMode';
 import { CustomBuilder, useThemeBuilder } from './helpers/useThemeBuilder';
 import { ThemeProviderLoader } from './ThemeProviderLoader';
 import type { Theme } from './type';
 import { WebThemeStyles } from './WebThemeStyles';
 
 const ThemeContext = createContext<Theme | null>(null);
+const ColorModeContext = createContext<'light' | 'dark'>('light');
 const MIN_LOADING_DELAY = 0;
 
 export type ThemeProviderProps = PropsWithChildren<
@@ -22,11 +24,12 @@ export type ThemeProviderProps = PropsWithChildren<
   }
 >;
 
-export type ColorMode = 'light' | 'dark' | 'system';
+export type { ColorMode };
 
 export const ThemeProvider = (props: ThemeProviderProps) => {
   const { loader = true, onReady, staticCSS = false, colorMode = 'light', ...builder } = props;
   const theme = useThemeBuilder(builder);
+  const modeEffectif = resoudreMode(colorMode, useColorScheme());
 
   const [showLoader, setShowLoader] = React.useState(true);
 
@@ -59,8 +62,10 @@ export const ThemeProvider = (props: ThemeProviderProps) => {
 
   return (
     <ThemeContext.Provider value={theme}>
-      {!staticCSS && <WebThemeStyles theme={theme} />}
-      {props.children}
+      <ColorModeContext.Provider value={modeEffectif}>
+        {!staticCSS && <WebThemeStyles theme={theme} />}
+        {props.children}
+      </ColorModeContext.Provider>
     </ThemeContext.Provider>
   );
 };
@@ -70,3 +75,9 @@ export const useTheme = (): Theme => {
   if (!ctx) throw new Error('useTheme must be used inside ThemeProvider');
   return ctx;
 };
+
+/**
+ * Le mode de couleur effectivement affiché, `system` résolu. Pour ce qui ne passe pas par les
+ * variables CSS des jetons, comme une couleur calculée. Toujours `light` en natif.
+ */
+export const useColorMode = (): 'light' | 'dark' => useContext(ColorModeContext);
