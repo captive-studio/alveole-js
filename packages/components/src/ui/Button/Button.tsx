@@ -1,11 +1,13 @@
 import { focusRingProps } from '@alveole/theme';
 import React, { useRef, useState } from 'react';
-import { Pressable, PressableInstance } from 'react-native';
+import { PressableInstance } from 'react-native';
 import { EtatDuPointeur } from '../pointeur';
 import { useStyles } from './Button.styles';
 import { ButtonProps, etatDuBouton } from './Button.types';
 import { ButtonContent } from './ButtonContent';
 import { styleDuPressable } from './buttonStyling';
+import { HAUTEUR_PAR_TAILLE } from './buttonVariants';
+import { RacineDuBouton } from './RacineDuBouton';
 
 export * from './Button.types';
 
@@ -54,8 +56,9 @@ export const Button = React.forwardRef<ButtonElement, ButtonProps>(function Butt
   } = buttonProps;
 
   return (
-    <Pressable
+    <RacineDuBouton
       ref={ref}
+      hauteur={styles[HAUTEUR_PAR_TAILLE[etat.taille]].height}
       // `inerte` plutot que `disabled` seul, et il n'entre pas dans `etat` : le Pressable se
       // ferme aux clics et pose `aria-disabled`, mais l'apparence reste celle du repos. C'est
       // le choix de Primer, qui pose `aria-disabled` et retire son `onClick` sans griser le
@@ -84,6 +87,6 @@ export const Button = React.forwardRef<ButtonElement, ButtonProps>(function Butt
           props={props}
         />
       )}
-    </Pressable>
+    </RacineDuBouton>
   );
 });
