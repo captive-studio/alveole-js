@@ -1,6 +1,7 @@
+import { Colors, CustomPalette } from '../constants';
 import { FOCUS_ATTRIBUTE } from '../constants/Focus';
 import { LINK_ATTRIBUTE } from '../constants/Link';
-import { generateThemeCSSParts } from './injectVariableCSS';
+import { generateThemeCSSParts, injectVariableCSS } from './injectVariableCSS';
 import { generateLinkCSS } from './linkCSS';
 
 jest.mock('react-native', () => ({ Platform: { OS: 'web', select: (obj: Record<string, unknown>) => obj.web } }));
@@ -74,5 +75,33 @@ describe('variables de typographie', () => {
 describe('bague de focus', () => {
   it('emet la regle de focus avec le reste du CSS du paquet', () => {
     expect(generateThemeCSSParts().some(part => part.includes(':focus-visible'))).toBe(true);
+  });
+});
+
+describe('injectVariableCSS', () => {
+  afterEach(() => {
+    Reflect.deleteProperty(globalThis, 'document');
+  });
+
+  it('ne fait rien sans DOM', () => {
+    expect(() => injectVariableCSS({ color: { _constants: Colors, _rawLight: CustomPalette.light } })).not.toThrow();
+  });
+
+  // Une seule balise : la réinjection remplace la précédente au lieu de les empiler.
+  it('remplace la balise de style déjà injectée', () => {
+    const ancienne = { remove: jest.fn() };
+    const balise: { id?: string; innerHTML?: string } = {};
+    const appendChild = jest.fn();
+    Object.defineProperty(globalThis, 'document', {
+      configurable: true,
+      value: { getElementById: () => ancienne, createElement: () => balise, head: { appendChild } },
+    });
+
+    injectVariableCSS({ color: { _constants: Colors, _rawLight: CustomPalette.light, _rawDark: CustomPalette.dark } });
+
+    expect(ancienne.remove).toHaveBeenCalled();
+    expect(balise.id).toBe('theme-css-variables');
+    expect(balise.innerHTML).toContain("[data-color-mode='dark']");
+    expect(appendChild).toHaveBeenCalledWith(balise);
   });
 });

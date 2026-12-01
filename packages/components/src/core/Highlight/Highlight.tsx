@@ -2,9 +2,9 @@ import React, { CSSProperties, ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, TextStyle, View } from 'react-native';
 // Le type est importé en `import type` : il est effacé à l'exécution, donc l'index du
 // paquet, qui charge aussi toute la moitié highlight.js, n'est jamais évalué.
-import { CustomPalette, focusRingProps } from '@alveole/theme';
+import { CustomPalette, focusRingProps, useColorMode } from '@alveole/theme';
 import type { SyntaxHighlighterProps } from 'react-syntax-highlighter';
-import { ghcolors } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { ghcolors, oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { useStyles } from './Highlight.styles';
 import Prism from './Highlight.syntax';
 import { feuilleDeColoration, styleDeLaSurface, styleDuTexteDeBase, styleNatif } from './Highlight.theme';
@@ -29,8 +29,12 @@ export const Highlight = ({ children, language, style, variant = 'standalone' }:
 
   // La valeur, pas la variable CSS que le thème rend sur le web : le calcul de contraste a
   // besoin d'une couleur lisible, et `useTheme` renvoie ici `var(--background-alt-grey)`.
-  const fondDuBloc = CustomPalette.light.background['alt-grey'];
-  const stylesheet = React.useMemo(() => feuilleDeColoration(ghcolors, fondDuBloc), [fondDuBloc]);
+  const sombre = useColorMode() === 'dark';
+  const fondDuBloc = CustomPalette[sombre ? 'dark' : 'light'].background['alt-grey'];
+  const stylesheet = React.useMemo(
+    () => feuilleDeColoration(sombre ? oneDark : ghcolors, fondDuBloc),
+    [sombre, fondDuBloc],
+  );
   const customStyle = React.useMemo(() => styleNatif(style), [style]);
   const baseTextStyle = styleDuTexteDeBase(stylesheet);
 
