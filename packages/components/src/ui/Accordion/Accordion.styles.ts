@@ -18,12 +18,12 @@ const coque = ({ color, radius }: Theme) =>
       borderColor: Colors.Neutre['1000'],
     },
     accordionDefault: {
-      borderColor: color.border['default-grey'],
+      borderColor: color.light.border['default-grey'],
     },
     accordionRounded: {
       borderRadius: radius('lg'),
       borderWidth: 1,
-      borderColor: color.border['default-grey'],
+      borderColor: color.light.border['default-grey'],
       overflow: 'hidden',
     },
   }) satisfies Table;
@@ -55,17 +55,17 @@ const entete = ({ spacing, color }: Theme) => {
     },
     accordionItemHeaderAlt: {
       ...enTete,
-      backgroundColor: color.background['alt-grey'],
+      backgroundColor: color.light.background['alt-grey'],
     },
     accordionItemHeaderOutline: {
       ...enTete,
       backgroundColor: color.light.background['default-grey'],
       outlineWidth: 1,
-      outlineColor: color.border['default-grey'],
+      outlineColor: color.light.border['default-grey'],
       outlineStyle: 'solid',
     },
     accordionItemHeaderOpen: {
-      backgroundColor: color.background['default-active'],
+      backgroundColor: color.light.background['default-grey-hover'],
     },
   } satisfies Table;
 };
@@ -78,7 +78,7 @@ const libelle = ({ color, text }: Theme) =>
     accordionAfterLabel: {
       width: '100%',
       borderBottomWidth: 1,
-      borderColor: color.border['default-grey'],
+      borderColor: color.light.border['default-grey'],
     },
   }) satisfies Table;
 

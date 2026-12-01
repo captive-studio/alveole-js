@@ -24,10 +24,10 @@ const coque = ({ text, color, spacing }: Theme) =>
     },
     label: {
       ...text['Corps de texte'].SM.Medium,
-      color: color.text['default-grey'],
+      color: color.light.text['default-grey'],
     },
     labelDisabled: {
-      color: color.text['disabled-grey'],
+      color: color.light.text['disabled-grey'],
     },
     // Hint
     hintContainer: {
@@ -40,7 +40,7 @@ const coque = ({ text, color, spacing }: Theme) =>
       color: color.text.mention,
     },
     hintDisabled: {
-      color: color.text['disabled-grey'],
+      color: color.light.text['disabled-grey'],
     },
     requiredMarker: {
       ...text['Corps de texte'].SM.Medium,
@@ -76,7 +76,7 @@ const champ = ({ text, color, spacing, control, radius }: Theme) => {
       padding: 0,
       borderRadius: radius('md'),
       borderWidth: EPAISSEUR_DE_BORDURE,
-      borderColor: color.border['default-grey'],
+      borderColor: color.light.border['default-grey'],
       backgroundColor: color.light.background['default-grey'],
       overflow: 'hidden',
       width: '100%',
@@ -89,7 +89,7 @@ const champ = ({ text, color, spacing, control, radius }: Theme) => {
       display: 'flex',
       flexDirection: 'row',
       outline: 'none',
-      color: color.text['default-grey'],
+      color: color.light.text['default-grey'],
       fontFamily: text['Corps de texte'].SM.Regular.fontFamily,
       fontSize: text['Corps de texte'].SM.Regular.fontSize,
       marginTop: margeVerticale,
@@ -102,7 +102,7 @@ const champ = ({ text, color, spacing, control, radius }: Theme) => {
       flex: 1,
     },
     inputFileText: {
-      color: color.text['default-grey'],
+      color: color.light.text['default-grey'],
       ...text['Corps de texte'].SM.Regular,
     },
     inputWeb: {
@@ -126,16 +126,16 @@ const etatDuChamp = ({ color }: Theme) =>
     // selon la definition commune du theme (ADR 0012).
     inputFocused: focusBorder(),
     inputError: {
-      borderColor: color.border['plain-error'],
+      borderColor: color.light.border['plain-error'],
     },
     inputSuccess: {
-      borderColor: color.border['plain-success'],
+      borderColor: color.light.border['plain-success'],
     },
     inputDisabled: {
       // La bordure seule ne suffisait pas : elle ne differe de celle d'un champ actif que d'un
       // cran de la rampe de gris. C'est le fond qui dit qu'on n'ecrit pas ici.
-      backgroundColor: color.background['disabled-grey'],
-      borderColor: color.border['disabled-grey'],
+      backgroundColor: color.light.background['disabled-grey'],
+      borderColor: color.light.border['disabled-grey'],
     },
   }) satisfies Table;
 
@@ -144,7 +144,7 @@ const panneau = ({ text, color, spacing, radius }: Theme) =>
     // Modal (multiline)
     modalOverlay: {
       flex: 1,
-      backgroundColor: color.alpha(color.background['alt-grey'], 0.75),
+      backgroundColor: color.alpha(color.light.background['alt-grey'], 0.75),
     },
     modalSheet: {
       width: '100%',
@@ -182,13 +182,13 @@ const panneau = ({ text, color, spacing, radius }: Theme) =>
     modalInputContainer: {
       borderRadius: radius('md'),
       borderWidth: 1,
-      borderColor: color.border['default-grey'],
+      borderColor: color.light.border['default-grey'],
       backgroundColor: color.light.background['default-grey'],
       minHeight: 200,
     },
     modalInput: {
       ...text['Corps de texte'].SM.Regular,
-      color: color.text['default-grey'],
+      color: color.light.text['default-grey'],
       paddingLeft: spacing('2W'),
       paddingRight: spacing('2W'),
       paddingTop: spacing('2W'),

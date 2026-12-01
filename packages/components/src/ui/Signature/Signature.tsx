@@ -105,7 +105,7 @@ export const Signature = (props: SignatureProps) => {
           webStyle={feuilleDeStyleCanvas({
             height,
             rayon: spacing('3V'),
-            couleurBordure: color.border['default-grey'],
+            couleurBordure: color.light.border['default-grey'],
           })}
         />
       </Box>

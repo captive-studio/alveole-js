@@ -31,7 +31,7 @@ export const CheckboxIndicator = (props: CheckboxIndicatorProps) => {
       <LucideIcon
         size={resolvedSize === 'sm' ? 'xs' : 'sm'}
         name={indeterminate ? 'Minus' : 'Check'}
-        color={disabled ? color.text['default-grey'] : '#FFFFFF'}
+        color={disabled ? color.light.text['default-grey'] : '#FFFFFF'}
         style={{ margin: 'auto' }}
       />
     </TamaguiCheckbox.Indicator>

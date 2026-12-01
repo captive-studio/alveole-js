@@ -10,7 +10,7 @@ export const useStyles = makeStyles(({ text, color, spacing }) => ({
     paddingRight: spacing('1W'),
   },
   switchButton: {
-    borderColor: color.border['default-grey'],
+    borderColor: color.light.border['default-grey'],
     backgroundColor: color.background.default,
     cursor: 'pointer',
     padding: 1,
@@ -18,17 +18,17 @@ export const useStyles = makeStyles(({ text, color, spacing }) => ({
     marginBottom: 'auto',
   },
   switchButtonChecked: {
-    backgroundColor: color.background['default-active'],
+    backgroundColor: color.light.background['default-grey-hover'],
   },
   switchButtonDisabled: {
-    backgroundColor: color.background['disabled-grey'],
+    backgroundColor: color.light.background['disabled-grey'],
     cursor: 'not-allowed',
     ...sansEstompage,
   },
   switchThumb: {
     borderWidth: 1,
-    borderColor: color.border['default-grey'],
-    backgroundColor: color.background['default-active'],
+    borderColor: color.light.border['default-grey'],
+    backgroundColor: color.light.background['default-grey-hover'],
     // Tamagui v3 ombre son pouce ; celui d'Alveole est plat.
     boxShadow: 'none',
   },
@@ -36,7 +36,7 @@ export const useStyles = makeStyles(({ text, color, spacing }) => ({
     backgroundColor: color.light.background['action-high-primary'],
   },
   switchThumbDisabled: {
-    backgroundColor: color.background['disabled-grey'],
+    backgroundColor: color.light.background['disabled-grey'],
     cursor: 'not-allowed',
     borderColor: color.light.background['default-grey'],
   },
@@ -46,7 +46,7 @@ export const useStyles = makeStyles(({ text, color, spacing }) => ({
     marginBottom: 'auto',
     marginRight: 60,
     ...text['Corps de texte'].SM.Regular,
-    color: color.text['label-grey'],
+    color: color.light.text['label-grey'],
   },
   switchLabelChecked: {},
   switchLabelDisabled: {

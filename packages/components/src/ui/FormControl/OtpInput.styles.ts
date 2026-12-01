@@ -9,7 +9,7 @@ export const useStyles = makeStyles(({ text, color, spacing, spacingValue, radiu
   pinCodeContainerStyle: {
     borderRadius: radius('md'),
     borderWidth: 1,
-    borderColor: color.border['default-grey'],
+    borderColor: color.light.border['default-grey'],
     backgroundColor: color.light.background['default-grey'],
     overflow: 'hidden',
     height: spacingValue('6W'),
@@ -18,15 +18,15 @@ export const useStyles = makeStyles(({ text, color, spacing, spacingValue, radiu
     alignItems: 'center',
   },
   pinCodeContainerStyleDisabled: {
-    backgroundColor: color.background['disabled-grey'],
+    backgroundColor: color.light.background['disabled-grey'],
   },
   // La legende sous le champ disait seule l'erreur et le succes ; les cellules les portent
   // aussi, comme le cadre des autres familles de champs.
   pinCodeContainerStyleError: {
-    borderColor: color.border['plain-error'],
+    borderColor: color.light.border['plain-error'],
   },
   pinCodeContainerStyleSuccess: {
-    borderColor: color.border['plain-success'],
+    borderColor: color.light.border['plain-success'],
   },
   /**
    * La cellule active ne recoit pas d'anneau : c'est sa propre bordure qui change de
@@ -47,7 +47,7 @@ export const useStyles = makeStyles(({ text, color, spacing, spacingValue, radiu
     maxHeight: spacing('2W'),
   },
   pinCodeTextStyle: {
-    color: color.text['default-grey'],
+    color: color.light.text['default-grey'],
     ...text['Corps de texte'].LG.Regular,
   },
 }));

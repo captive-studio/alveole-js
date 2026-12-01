@@ -38,15 +38,15 @@ const caseACocher = ({ color, spacingValue, radius }: Theme) =>
       borderRadius: radius('sm'),
     },
     checkboxDisabled: {
-      borderColor: color.border['disabled-grey'],
+      borderColor: color.light.border['disabled-grey'],
       backgroundColor: 'transparent',
       ...sansEstompage,
     },
     checkboxError: {
-      borderColor: color.border['plain-error'],
+      borderColor: color.light.border['plain-error'],
     },
     checkboxSuccess: {
-      borderColor: color.border['plain-success'],
+      borderColor: color.light.border['plain-success'],
     },
     indicator: {
       height: spacingValue('3W'),
@@ -55,7 +55,7 @@ const caseACocher = ({ color, spacingValue, radius }: Theme) =>
       borderRadius: radius('md'),
     },
     indicatorDisabled: {
-      backgroundColor: color.background['disabled-grey'],
+      backgroundColor: color.light.background['disabled-grey'],
     },
   }) satisfies Table;
 
@@ -65,20 +65,20 @@ const libelle = ({ text, color }: Theme) =>
       ...(Platform.OS === 'web' && { width: '100%' as const }),
       ...text['Corps de texte'].MD.Regular,
       cursor: 'pointer',
-      color: color.text['label-grey'],
+      color: color.light.text['label-grey'],
     },
     labelSm: {
       ...text['Corps de texte'].SM.Regular,
     },
     labelDisabled: {
       cursor: 'not-allowed',
-      color: color.text['disabled-grey'],
+      color: color.light.text['disabled-grey'],
     },
     labelError: {
-      color: color.text['default-error'],
+      color: color.light.text['default-error'],
     },
     labelSuccess: {
-      color: color.text['default-success'],
+      color: color.light.text['default-success'],
     },
   }) satisfies Table;
 
