@@ -24,7 +24,7 @@ const groupe = ({ text, color, spacing, radius }: Theme) =>
       flexDirection: 'column',
     },
     groupCard: {
-      borderColor: color.border['default-grey'],
+      borderColor: color.light.border['default-grey'],
       borderRadius: radius('md'),
       borderWidth: 1,
       overflow: 'hidden',
@@ -33,7 +33,7 @@ const groupe = ({ text, color, spacing, radius }: Theme) =>
       gap: spacing('2W'),
     },
     label: {
-      color: color.text['title-grey'],
+      color: color.light.text['title-grey'],
       ...text['Corps de texte'].SM.Bold,
     },
   }) satisfies Table;
@@ -82,7 +82,7 @@ const carte = ({ text, color, spacing, radius }: Theme) =>
       ...motionTransition(['background-color', 'border-color']),
     },
     itemCardHover: {
-      backgroundColor: color.background['default-hover'],
+      backgroundColor: color.light.background['default-grey-hover'],
     },
     itemCardIcon: {
       display: 'flex',

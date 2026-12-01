@@ -15,7 +15,7 @@ export const useStyles = makeStyles(({ text, color, spacing }) => ({
   },
   itemLabel: {
     cursor: 'pointer',
-    color: color.text['default-grey'],
+    color: color.light.text['default-grey'],
     ...text['Corps de texte'].SM.Regular,
   },
 }));

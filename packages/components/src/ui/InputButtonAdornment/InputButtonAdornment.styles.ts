@@ -4,10 +4,10 @@ export const useStyles = makeStyles(({ color }) => ({
   textInput: {},
   controlStart: {
     borderRightWidth: 1,
-    borderColor: color.border['default-grey'],
+    borderColor: color.light.border['default-grey'],
   },
   controlEnd: {
-    borderColor: color.border['default-grey'],
+    borderColor: color.light.border['default-grey'],
     borderLeftWidth: 1,
   },
 }));
