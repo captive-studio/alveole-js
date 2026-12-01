@@ -1,12 +1,12 @@
 import { focusRingProps } from '@alveole/theme';
 import { ScrollView } from 'react-native';
-import { useAnimer } from '../../core/animation/animer';
 import { Box } from '../../core/Box';
 import { Typography } from '../../core/Typography';
 import { Badge } from '../Badge';
 import { Button, ButtonIcon } from '../Button';
 import { Card } from '../Card';
 import { LucideIcon } from '../LucideIcon';
+import { useEntreeNative } from './chatMotion';
 import { useStyles } from './ChatWidget.styles';
 import type { ChatSection } from './ChatWidget.types';
 
@@ -41,12 +41,7 @@ export function ChatHeader({
 }) {
   const styles = useStyles();
   return (
-    <Box
-      style={styles.header}
-      {...useAnimer()('slow', 200)}
-      opacity={{ default: 1, enter: 0 }}
-      y={{ default: 0, enter: 14 }}
-    >
+    <Box className="alveole-chat-header" style={styles.header} {...useEntreeNative({ delai: 200, y: 14 })}>
       <Box style={styles.row}>
         <Box style={styles.headerAction}>
           {onBack ? (
@@ -80,12 +75,7 @@ export function ChatHome({ onNew, onShowMessages }: { onNew: () => void; onShowM
   const styles = useStyles();
   return (
     <ScrollView style={styles.messages} contentContainerStyle={styles.homeScroll}>
-      <Box
-        style={styles.home}
-        {...useAnimer()('slow', 300)}
-        opacity={{ default: 1, enter: 0 }}
-        y={{ default: 0, enter: 14 }}
-      >
+      <Box className="alveole-chat-cascade" style={styles.home} {...useEntreeNative({ delai: 300, y: 14 })}>
         <Typography style={styles.welcome}>Bonjour 👋</Typography>
         <Typography style={styles.title}>Comment pouvons-nous vous aider ?</Typography>
         <Card

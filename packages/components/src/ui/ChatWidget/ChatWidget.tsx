@@ -1,11 +1,10 @@
 import { useId, useState } from 'react';
 import { useWindowDimensions } from 'react-native';
-import { useAnimer } from '../../core/animation/animer';
 import { Box } from '../../core/Box';
 import { ButtonIcon } from '../Button';
 import { ChatConversation } from './ChatConversation';
 import { ChatConversationList } from './ChatConversationList';
-import { useChatMotion } from './chatMotion';
+import { useChatMotion, useEntreeNative } from './chatMotion';
 import { ChatHeader, ChatHome, ChatNavigation, ChatUnreadBadge } from './ChatParts';
 import { useStyles } from './ChatWidget.styles';
 import type { ChatActiveConversation, ChatSection, ChatWidgetProps } from './ChatWidget.types';
@@ -67,9 +66,7 @@ function ChatAurora() {
     <Box
       className="alveole-chat-aurora"
       pointerEvents="none"
-      opacity={{ default: 0.7, enter: 0 }}
-      {...useAnimer()('slow', 150)}
-      y={{ default: 0, enter: -30 }}
+      {...useEntreeNative({ delai: 150, opacite: 0.7, y: -30 })}
     />
   );
 }
@@ -93,10 +90,7 @@ function ChatPanel({
   return (
     <Box
       className="alveole-chat-panel"
-      {...useAnimer()('slow')}
-      opacity={{ default: 1, enter: 0 }}
-      scale={{ default: 1, enter: 0.92 }}
-      y={{ default: 0, enter: 24 }}
+      {...useEntreeNative({ y: 24, echelle: 0.92 })}
       aria-label={`Discussion avec ${title}`}
       style={[styles.panel, { height: Math.min(640, dimensions.height - 120) }]}
     >
@@ -147,7 +141,7 @@ export function ChatWidget(props: ChatWidgetProps) {
   return (
     <Box style={[styles.anchor, props.inline && styles.inline, { maxWidth: dimensions.width - 32 }]}>
       {open && <ChatPanel props={props} state={state} title={title} unreadCount={unreadCount} />}
-      <Box style={styles.badgeAnchor}>
+      <Box className={`alveole-chat-launcher${open ? ' alveole-chat-launcher-open' : ''}`} style={styles.badgeAnchor}>
         <ButtonIcon
           variant="primary"
           size="lg"
