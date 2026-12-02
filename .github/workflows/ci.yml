@@ -263,7 +263,7 @@ jobs:
     permissions:
       contents: write
       id-token: write
-    uses: captive-studio/captive-ci/.github/workflows/release-npm.yml@f2889c0c41764b34c019266bdc6d4ace3ea16886 # main
+    uses: captive-studio/captive-ci/.github/workflows/release-npm.yml@10f1b1875d7d3b942bc7a9716bcc5ac11bbe7e05 # main
     with:
       # Runner GitHub obligatoire : npm refuse la provenance venant d'un runner self-hosted (422).
       runs-on: ubuntu-latest
