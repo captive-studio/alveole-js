@@ -39,18 +39,6 @@ declare const appleCore: IconNode;
 declare const arrowsUpDownSquare: IconNode;
 
 /**
- * @name astronaut-helmet
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJtMTAuNiAxMy40IDYuMyA2LjFjLjMuNS4xIDEuMS0uNCAxLjQtMS40LjctMi45IDEuMS00LjUgMS4xYTIgMiAwIDAgMS0xLjQtLjZsLTgtOEEyIDIgMCAwIDEgMiAxMmExMCAxMCAwIDAgMSAxOS40NC0zLjNjLjMuNy0uMyAxLjMtMSAxLjNIMTIiIC8+CiAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMiIgLz4KICA8cGF0aCBkPSJNMTYuMiAxOC44YzMtMS45IDQuNC01LjUgMy41LTguOCIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/astronaut-helmet
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const astronautHelmet: IconNode;
-
-/**
  * @name at-sign-circle
  * @description Lucide Lab SVG icon node.
  *
@@ -61,6 +49,18 @@ declare const astronautHelmet: IconNode;
  *
  */
 declare const atSignCircle: IconNode;
+
+/**
+ * @name astronaut-helmet
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJtMTAuNiAxMy40IDYuMyA2LjFjLjMuNS4xIDEuMS0uNCAxLjQtMS40LjctMi45IDEuMS00LjUgMS4xYTIgMiAwIDAgMS0xLjQtLjZsLTgtOEEyIDIgMCAwIDEgMiAxMmExMCAxMCAwIDAgMSAxOS40NC0zLjNjLjMuNy0uMyAxLjMtMSAxLjNIMTIiIC8+CiAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMiIgLz4KICA8cGF0aCBkPSJNMTYuMiAxOC44YzMtMS45IDQuNC01LjUgMy41LTguOCIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/astronaut-helmet
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const astronautHelmet: IconNode;
 
 /**
  * @name at-sign-square
@@ -75,18 +75,6 @@ declare const atSignCircle: IconNode;
 declare const atSignSquare: IconNode;
 
 /**
- * @name avocado
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMjIgN2E0Ljk1IDQuOTUgMCAwIDAtOC42LTMuNGMtMS41IDEuNi0xLjYgMS44LTUgMi42YTggOCAwIDEgMCA5LjQgOS41Yy43LTMuNCAxLTMuNiAyLjYtNSAxLTEgMS42LTIuMyAxLjYtMy43IiAvPgogIDxjaXJjbGUgY3g9IjEwIiBjeT0iMTQiIHI9IjMuNSIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/avocado
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const avocado: IconNode;
-
-/**
  * @name baby-pacifier
  * @description Lucide Lab SVG icon node.
  *
@@ -97,18 +85,6 @@ declare const avocado: IconNode;
  *
  */
 declare const babyPacifier: IconNode;
-
-/**
- * @name bacon
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMjIgOGMtMiA1LTUgMi03IDdzLTUgMi03IDdsLTYtNmMyLTUgNS0yIDctN3M1LTIgNy03WiIgLz4KICA8cGF0aCBkPSJNNSAxOWMyLTUgNS0yIDctN3M1LTIgNy03IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/bacon
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const bacon: IconNode;
 
 /**
  * @name bag-hand
@@ -219,18 +195,6 @@ declare const batBall: IconNode;
 declare const bat: IconNode;
 
 /**
- * @name bath-bubble
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTUgM2guMDEiIC8+CiAgPGNpcmNsZSBjeD0iMTEuNSIgY3k9IjYuNSIgcj0iLjUiIC8+CiAgPGNpcmNsZSBjeD0iMTYuNSIgY3k9IjcuNSIgcj0iLjUiIC8+CiAgPHBhdGggZD0iTTIgMTJoNiIgLz4KICA8cGF0aCBkPSJNMTMgMTVIOHYtM2MwLS42LjQtMSAxLTFoM2MuNiAwIDEgLjQgMSAxWiIgLz4KICA8cGF0aCBkPSJNMTMgMTJoOSIgLz4KICA8cGF0aCBkPSJNNCAxMnY1YTIgMiAwIDAgMCAyIDJoMTJhMiAyIDAgMCAwIDItMnYtNSIgLz4KICA8cGF0aCBkPSJNNyAxOXYyIiAvPgogIDxwYXRoIGQ9Ik0xNyAxOXYyIiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/bath-bubble
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const bathBubble: IconNode;
-
-/**
  * @name beach-ball
  * @description Lucide Lab SVG icon node.
  *
@@ -241,6 +205,18 @@ declare const bathBubble: IconNode;
  *
  */
 declare const beachBall: IconNode;
+
+/**
+ * @name bath-bubble
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTUgM2guMDEiIC8+CiAgPGNpcmNsZSBjeD0iMTEuNSIgY3k9IjYuNSIgcj0iLjUiIC8+CiAgPGNpcmNsZSBjeD0iMTYuNSIgY3k9IjcuNSIgcj0iLjUiIC8+CiAgPHBhdGggZD0iTTIgMTJoNiIgLz4KICA8cGF0aCBkPSJNMTMgMTVIOHYtM2MwLS42LjQtMSAxLTFoM2MuNiAwIDEgLjQgMSAxWiIgLz4KICA8cGF0aCBkPSJNMTMgMTJoOSIgLz4KICA8cGF0aCBkPSJNNCAxMnY1YTIgMiAwIDAgMCAyIDJoMTJhMiAyIDAgMCAwIDItMnYtNSIgLz4KICA8cGF0aCBkPSJNNyAxOXYyIiAvPgogIDxwYXRoIGQ9Ik0xNyAxOXYyIiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/bath-bubble
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const bathBubble: IconNode;
 
 /**
  * @name bear-face
@@ -315,18 +291,6 @@ declare const beetleScarab: IconNode;
 declare const bellConciergeDot: IconNode;
 
 /**
- * @name bell-concierge-off
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJtMiAyIDIwIDIwIiAvPgogIDxwYXRoIGQ9Ik0xMiA0djIuMyIgLz4KICA8cGF0aCBkPSJNMTAgNGg0IiAvPgogIDxwYXRoIGQ9Ik0xOS44IDE0LjFhOCA4IDAgMCAwLTUuOS01LjkiIC8+CiAgPHBhdGggZD0iTTguNyA4LjdDNS45IDEwIDQgMTIuOCA0IDE2IiAvPgogIDxwYXRoIGQ9Ik0xNiAxNkg0YTIgMiAwIDAgMC0yIDJ2MmgxOCIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/bell-concierge-off
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const bellConciergeOff: IconNode;
-
-/**
  * @name belt
  * @description Lucide Lab SVG icon node.
  *
@@ -337,6 +301,18 @@ declare const bellConciergeOff: IconNode;
  *
  */
 declare const belt: IconNode;
+
+/**
+ * @name bell-concierge-off
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJtMiAyIDIwIDIwIiAvPgogIDxwYXRoIGQ9Ik0xMiA0djIuMyIgLz4KICA8cGF0aCBkPSJNMTAgNGg0IiAvPgogIDxwYXRoIGQ9Ik0xOS44IDE0LjFhOCA4IDAgMCAwLTUuOS01LjkiIC8+CiAgPHBhdGggZD0iTTguNyA4LjdDNS45IDEwIDQgMTIuOCA0IDE2IiAvPgogIDxwYXRoIGQ9Ik0xNiAxNkg0YTIgMiAwIDAgMC0yIDJ2MmgxOCIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/bell-concierge-off
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const bellConciergeOff: IconNode;
 
 /**
  * @name bold-square
@@ -387,30 +363,6 @@ declare const bottleChampagne: IconNode;
 declare const bottleDispenser: IconNode;
 
 /**
- * @name bottle-plastic
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTAgNi4xVjNjMC0uNi40LTEgMS0xaDJjLjYgMCAxIC40IDEgMXYzLjEiIC8+CiAgPHBhdGggZD0iTTE3IDE0LjVjMC0xLjItLjktMi4yLTItMi40VjEyYTIgMiAwIDAgMCAyLTIgNCA0IDAgMCAwLTQtNGgtMmE0IDQgMCAwIDAtNCA0IDIgMiAwIDAgMCAyIDJ2LjFhMi41IDIuNSAwIDAgMCAwIDQuOHYuMWEyIDIgMCAwIDAtMiAydjFhMiAyIDAgMCAwIDIgMmg2YTIgMiAwIDAgMCAyLTJ2LTFhMiAyIDAgMCAwLTItMnYtLjFjMS4xLS4yIDItMS4yIDItMi40IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/bottle-plastic
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const bottlePlastic: IconNode;
-
-/**
- * @name bottle-perfume
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cmVjdCB3aWR0aD0iMTIiIGhlaWdodD0iNCIgeD0iNiIgeT0iMyIgLz4KICA8cmVjdCB3aWR0aD0iNiIgaGVpZ2h0PSI0IiB4PSI5IiB5PSI3IiAvPgogIDxyZWN0IHdpZHRoPSIxOCIgaGVpZ2h0PSIxMCIgeD0iMyIgeT0iMTEiIHJ4PSIyIiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/bottle-perfume
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const bottlePerfume: IconNode;
-
-/**
  * @name bottle-spray
  * @description Lucide Lab SVG icon node.
  *
@@ -421,6 +373,18 @@ declare const bottlePerfume: IconNode;
  *
  */
 declare const bottleSpray: IconNode;
+
+/**
+ * @name bottle-plastic
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTAgNi4xVjNjMC0uNi40LTEgMS0xaDJjLjYgMCAxIC40IDEgMXYzLjEiIC8+CiAgPHBhdGggZD0iTTE3IDE0LjVjMC0xLjItLjktMi4yLTItMi40VjEyYTIgMiAwIDAgMCAyLTIgNCA0IDAgMCAwLTQtNGgtMmE0IDQgMCAwIDAtNCA0IDIgMiAwIDAgMCAyIDJ2LjFhMi41IDIuNSAwIDAgMCAwIDQuOHYuMWEyIDIgMCAwIDAtMiAydjFhMiAyIDAgMCAwIDIgMmg2YTIgMiAwIDAgMCAyLTJ2LTFhMiAyIDAgMCAwLTItMnYtLjFjMS4xLS4yIDItMS4yIDItMi40IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/bottle-plastic
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const bottlePlastic: IconNode;
 
 /**
  * @name bottle-toothbrush-comb
@@ -481,18 +445,6 @@ declare const bowling: IconNode;
  *
  */
 declare const braSports: IconNode;
-
-/**
- * @name briefcase-plus
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNOCA3VjVhMiAyIDAgMCAxIDItMmg0YTIgMiAwIDAgMSAyIDJ2MiIgLz4KICA8cmVjdCB3aWR0aD0iMjAiIGhlaWdodD0iMTQiIHg9IjIiIHk9IjciIHJ4PSIyIiAvPgogIDxwYXRoIGQ9Ik0xNSAxNEg5IiAvPgogIDxwYXRoIGQ9Ik0xMiAxMXY2IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/briefcase-plus
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const briefcasePlus: IconNode;
 
 /**
  * @name bucket
@@ -771,18 +723,6 @@ declare const catBig: IconNode;
 declare const cauldron: IconNode;
 
 /**
- * @name cent-square
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cmVjdCB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHg9IjMiIHk9IjMiIHJ4PSIyIiAvPgogIDxwYXRoIGQ9Ik0xMiA3djEwIiAvPgogIDxwYXRoIGQ9Ik0xNS40IDEwYTQgNCAwIDEgMCAwIDQiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/cent-square
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const centSquare: IconNode;
-
-/**
  * @name cent-circle
  * @description Lucide Lab SVG icon node.
  *
@@ -793,6 +733,18 @@ declare const centSquare: IconNode;
  *
  */
 declare const centCircle: IconNode;
+
+/**
+ * @name cent-square
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cmVjdCB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHg9IjMiIHk9IjMiIHJ4PSIyIiAvPgogIDxwYXRoIGQ9Ik0xMiA3djEwIiAvPgogIDxwYXRoIGQ9Ik0xNS40IDEwYTQgNCAwIDEgMCAwIDQiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/cent-square
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const centSquare: IconNode;
 
 /**
  * @name cent
@@ -831,18 +783,6 @@ declare const chairsTableParasol: IconNode;
 declare const chairsTablePlatter: IconNode;
 
 /**
- * @name chameleon
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTEgMjJjLTUgMC05LTQuNS05LTEwUzYgMiAxMSAyYzIuMiAwIDQuMi45IDUuNyAyLjNMMTkuMyAyYzMuMSAzLjEgMy41IDcuOSAxLjMgMTEuNC0uNi45LTEuOS45LTIuNy4xbC0xLjItMS4yQzE1LjIgMTAuOSAxMy4yIDEwIDExIDEwYTYgNiAwIDAgMCAwIDEyIDQgNCAwIDAgMCAwLTggMiAyIDAgMCAwIDAgNCIgLz4KICA8cGF0aCBkPSJNMTQgN2guMDEiIC8+CiAgPGNpcmNsZSBjeD0iMTQuNSIgY3k9IjciIHI9IjMuNSIgLz4KICA8cGF0aCBkPSJNOCAxMC44IDYgMTBsMS0yIiAvPgogIDxwYXRoIGQ9Ik0yMiAyMmEyIDIgMCAwIDEtMi0ydi02LjEiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/chameleon
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const chameleon: IconNode;
-
-/**
  * @name check-x
  * @description Lucide Lab SVG icon node.
  *
@@ -855,16 +795,16 @@ declare const chameleon: IconNode;
 declare const checkX: IconNode;
 
 /**
- * @name chest
+ * @name chameleon
  * @description Lucide Lab SVG icon node.
  *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNOCAxOWEyIDIgMCAwIDAgMi0yVjlhNCA0IDAgMCAwLTggMHY4YTIgMiAwIDAgMCAyIDJoMTZhMiAyIDAgMCAwIDItMlY5YTQgNCAwIDAgMC00LTRINiIgLz4KICA8cGF0aCBkPSJNMiAxMWgyMCIgLz4KICA8cGF0aCBkPSJNMTYgMTF2MyIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/chest
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTEgMjJjLTUgMC05LTQuNS05LTEwUzYgMiAxMSAyYzIuMiAwIDQuMi45IDUuNyAyLjNMMTkuMyAyYzMuMSAzLjEgMy41IDcuOSAxLjMgMTEuNC0uNi45LTEuOS45LTIuNy4xbC0xLjItMS4yQzE1LjIgMTAuOSAxMy4yIDEwIDExIDEwYTYgNiAwIDAgMCAwIDEyIDQgNCAwIDAgMCAwLTggMiAyIDAgMCAwIDAgNCIgLz4KICA8cGF0aCBkPSJNMTQgN2guMDEiIC8+CiAgPGNpcmNsZSBjeD0iMTQuNSIgY3k9IjciIHI9IjMuNSIgLz4KICA8cGF0aCBkPSJNOCAxMC44IDYgMTBsMS0yIiAvPgogIDxwYXRoIGQ9Ik0yMiAyMmEyIDIgMCAwIDEtMi0ydi02LjEiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/chameleon
  * @see https://lucide.dev/guide/packages/lucide - Documentation
  *
  * @returns {Array}
  *
  */
-declare const chest: IconNode;
+declare const chameleon: IconNode;
 
 /**
  * @name cheese
@@ -877,6 +817,18 @@ declare const chest: IconNode;
  *
  */
 declare const cheese: IconNode;
+
+/**
+ * @name chest
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNOCAxOWEyIDIgMCAwIDAgMi0yVjlhNCA0IDAgMCAwLTggMHY4YTIgMiAwIDAgMCAyIDJoMTZhMiAyIDAgMCAwIDItMlY5YTQgNCAwIDAgMC00LTRINiIgLz4KICA8cGF0aCBkPSJNMiAxMWgyMCIgLz4KICA8cGF0aCBkPSJNMTYgMTF2MyIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/chest
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const chest: IconNode;
 
 /**
  * @name chevrons-up-down-square
@@ -901,6 +853,18 @@ declare const chevronsUpDownSquare: IconNode;
  *
  */
 declare const chineseCharacter: IconNode;
+
+/**
+ * @name circuit-resistor
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMiAxMmg0LjUiIC8+CiAgPHBhdGggZD0iTTIyIDEyaC0zLjg3NiIgLz4KICA8cmVjdCB4PSI2LjUiIHk9IjkiIHdpZHRoPSIxMS41IiBoZWlnaHQ9IjYiIHJ4PSIxIiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/circuit-resistor
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const circuitResistor: IconNode;
 
 /**
  * @name cloth
@@ -1131,18 +1095,6 @@ declare const cricketBall: IconNode;
 declare const cricketWicket: IconNode;
 
 /**
- * @name cross-square
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cmVjdCB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHg9IjIiIHk9IjIiIHJ4PSIzIiAvPgogIDxwYXRoIGQ9Ik0xNCAxMFY3YzAtLjYtLjQtMS0xLTFoLTJjLS42IDAtMSAuNC0xIDF2M0g3Yy0uNiAwLTEgLjQtMSAxdjJjMCAuNi40IDEgMSAxaDN2M2MwIC42LjQgMSAxIDFoMmMuNiAwIDEtLjQgMS0xdi0zaDNjLjYgMCAxLS40IDEtMXYtMmMwLS42LS40LTEtMS0xWiIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/cross-square
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const crossSquare: IconNode;
-
-/**
  * @name crosshair-2-dot
  * @description Lucide Lab SVG icon node.
  *
@@ -1155,16 +1107,16 @@ declare const crossSquare: IconNode;
 declare const crosshair2Dot: IconNode;
 
 /**
- * @name crosshair-plus-dot
+ * @name cross-square
  * @description Lucide Lab SVG icon node.
  *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTIgMTZ2NSIgLz4KICA8cGF0aCBkPSJNMTIgM3Y1IiAvPgogIDxwYXRoIGQ9Ik0xNiAxMmg1IiAvPgogIDxwYXRoIGQ9Ik0zIDEyaDUiIC8+CiAgPHBhdGggZD0iTTEyIDEyaC4wMSIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/crosshair-plus-dot
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cmVjdCB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHg9IjIiIHk9IjIiIHJ4PSIzIiAvPgogIDxwYXRoIGQ9Ik0xNCAxMFY3YzAtLjYtLjQtMS0xLTFoLTJjLS42IDAtMSAuNC0xIDF2M0g3Yy0uNiAwLTEgLjQtMSAxdjJjMCAuNi40IDEgMSAxaDN2M2MwIC42LjQgMSAxIDFoMmMuNiAwIDEtLjQgMS0xdi0zaDNjLjYgMCAxLS40IDEtMXYtMmMwLS42LS40LTEtMS0xWiIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/cross-square
  * @see https://lucide.dev/guide/packages/lucide - Documentation
  *
  * @returns {Array}
  *
  */
-declare const crosshairPlusDot: IconNode;
+declare const crossSquare: IconNode;
 
 /**
  * @name crosshair-2
@@ -1177,6 +1129,18 @@ declare const crosshairPlusDot: IconNode;
  *
  */
 declare const crosshair2: IconNode;
+
+/**
+ * @name crosshair-plus-dot
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTIgMTZ2NSIgLz4KICA8cGF0aCBkPSJNMTIgM3Y1IiAvPgogIDxwYXRoIGQ9Ik0xNiAxMmg1IiAvPgogIDxwYXRoIGQ9Ik0zIDEyaDUiIC8+CiAgPHBhdGggZD0iTTEyIDEyaC4wMSIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/crosshair-plus-dot
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const crosshairPlusDot: IconNode;
 
 /**
  * @name crosshair-plus
@@ -1201,6 +1165,18 @@ declare const crosshairPlus: IconNode;
  *
  */
 declare const crosshairSquare: IconNode;
+
+/**
+ * @name cup-bubble-tea
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTEgMTRoLjAxIiAvPgogIDxwYXRoIGQ9Ik0xMSAxOGguMDEiIC8+CiAgPHBhdGggZD0iTTE0IDE2aC4wMSIgLz4KICA8cGF0aCBkPSJtMTQgMi0yIDIuNSIgLz4KICA8cGF0aCBkPSJNNSAxMGgxNCIgLz4KICA8cGF0aCBkPSJtNiAxMCAxLjUgMTAuMmEyIDIgMCAwMDIgMS44aDVhMiAyIDAgMDAyLTEuOEwxOCAxMCIgLz4KICA8cGF0aCBkPSJNNi41IDEwYTEgMSAwIDAxMTEgMCIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/cup-bubble-tea
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const cupBubbleTea: IconNode;
 
 /**
  * @name cup-saucer
@@ -1431,18 +1407,6 @@ declare const fanHandheld: IconNode;
 declare const farm: IconNode;
 
 /**
- * @name faucet
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTAuMjIgNC45IDUuNCA2SDVhMiAyIDAgMCAxIDAtNGguNGw0Ljg2IDEiIC8+CiAgPGNpcmNsZSBjeD0iMTIiIGN5PSI0IiByPSIyIiAvPgogIDxwYXRoIGQ9Im0xMy43OCA0LjkgNC44IDFoLjRhMiAyIDAgMCAwIDAtNGgtLjRsLTQuOTIgMSIgLz4KICA8cGF0aCBkPSJNMTIgNnYzIiAvPgogIDxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjYiIHg9IjE4IiB5PSIxMCIgLz4KICA8cGF0aCBkPSJNMjIgOXY4IiAvPgogIDxwYXRoIGQ9Ik0xOCAxMWgtMi42YTMuODcgMy44NyAwIDAgMC02LjggMEg3Yy0yLjggMC01IDIuMi01IDV2MWg0di0xYzAtLjYuNC0xIDEtMWgxLjZhMy44NyAzLjg3IDAgMCAwIDYuOCAwSDE4IiAvPgogIDxwYXRoIGQ9Ik0zLjUgMTdTMiAxOSAyIDIwYTIgMiAwIDAgMCA0IDBjMC0xLTEuNS0zLTEuNS0zIiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/faucet
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const faucet: IconNode;
-
-/**
  * @name feather-plus
  * @description Lucide Lab SVG icon node.
  *
@@ -1453,18 +1417,6 @@ declare const faucet: IconNode;
  *
  */
 declare const featherPlus: IconNode;
-
-/**
- * @name feather-square
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTAuMyAzSDVhMiAyIDAgMCAwLTIgMnYxNGEyIDIgMCAwIDAgMiAyaDE0YTIgMiAwIDAgMCAyLTJ2LTguOCIgLz4KICA8cGF0aCBkPSJNNyAxMmw4LjUtOC41YzItMiA0LjUtMiA2LjUgMEwxNi41IDlIMTAiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/feather-square
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const featherSquare: IconNode;
 
 /**
  * @name feather-text
@@ -1479,16 +1431,28 @@ declare const featherSquare: IconNode;
 declare const featherText: IconNode;
 
 /**
- * @name floor-plan
+ * @name feather-square
  * @description Lucide Lab SVG icon node.
  *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNOSAyMUg1YTIgMiAwIDAgMS0yLTJWNWEyIDIgMCAwIDEgMi0yaDE0YTIgMiAwIDAgMSAyIDJ2MTRhMiAyIDAgMCAxLTIgMmgtNSIgLz4KICA8cGF0aCBkPSJNOSAzdjciIC8+CiAgPHBhdGggZD0iTTIxIDEwaC03IiAvPgogIDxwYXRoIGQ9Ik0zIDE1aDkiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/floor-plan
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTAuMyAzSDVhMiAyIDAgMCAwLTIgMnYxNGEyIDIgMCAwIDAgMiAyaDE0YTIgMiAwIDAgMCAyLTJ2LTguOCIgLz4KICA8cGF0aCBkPSJNNyAxMmw4LjUtOC41YzItMiA0LjUtMiA2LjUgMEwxNi41IDlIMTAiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/feather-square
  * @see https://lucide.dev/guide/packages/lucide - Documentation
  *
  * @returns {Array}
  *
  */
-declare const floorPlan: IconNode;
+declare const featherSquare: IconNode;
+
+/**
+ * @name flask-conical-titration
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTIgNHYyIiAvPgogIDxwYXRoIGQ9Ik0xNCAxMHY0YTIgMiAwIDAwLjI0NS45NmwyLjUxIDQuMDhBMiAyIDAgMDExNSAyMkg5YTIgMiAwIDAxLTEuNzU1LTIuOTZsMi41MS00LjA4QTIgMiAwIDAwMTAgMTR2LTQiIC8+CiAgPHBhdGggZD0iTTE0IDJhMiAyIDAgMDEtNCAwIiAvPgogIDxwYXRoIGQ9Ik05IDEwaDYiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/flask-conical-titration
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const flaskConicalTitration: IconNode;
 
 /**
  * @name flippers
@@ -1501,6 +1465,18 @@ declare const floorPlan: IconNode;
  *
  */
 declare const flippers: IconNode;
+
+/**
+ * @name floor-plan
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNOSAyMUg1YTIgMiAwIDAgMS0yLTJWNWEyIDIgMCAwIDEgMi0yaDE0YTIgMiAwIDAgMSAyIDJ2MTRhMiAyIDAgMCAxLTIgMmgtNSIgLz4KICA8cGF0aCBkPSJNOSAzdjciIC8+CiAgPHBhdGggZD0iTTIxIDEwaC03IiAvPgogIDxwYXRoIGQ9Ik0zIDE1aDkiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/floor-plan
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const floorPlan: IconNode;
 
 /**
  * @name floppy-disk-2
@@ -1659,18 +1635,6 @@ declare const football: IconNode;
 declare const foxFaceTail: IconNode;
 
 /**
- * @name frog-face
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNNiA3aC4wMSIgLz4KICA8Y2lyY2xlIGN4PSI2IiBjeT0iNyIgcj0iNCIgLz4KICA8cGF0aCBkPSJNMTQuNCA1LjNhMTAgMTAgMCAwIDAtNC44IDAiIC8+CiAgPGNpcmNsZSBjeD0iMTgiIGN5PSI3IiByPSI0IiAvPgogIDxwYXRoIGQ9Ik0xOCA3aC4wMSIgLz4KICA8cGF0aCBkPSJNMjIgMTMuNUMyMiAxNiAxNy41IDE4IDEyIDE4UzIgMTYgMiAxMy41IiAvPgogIDxwYXRoIGQ9Ik0xMCAxNGguMDEiIC8+CiAgPHBhdGggZD0iTTE0IDE0aC4wMSIgLz4KICA8cGF0aCBkPSJNMy4xIDkuNzVBNyA3IDAgMCAwIDIgMTMuNUMyIDE4LjIgNi41IDIyIDEyIDIyczEwLTMuOCAxMC04LjVhNyA3IDAgMCAwLTEuMS0zLjc1IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/frog-face
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const frogFace: IconNode;
-
-/**
  * @name fruit
  * @description Lucide Lab SVG icon node.
  *
@@ -1681,6 +1645,18 @@ declare const frogFace: IconNode;
  *
  */
 declare const fruit: IconNode;
+
+/**
+ * @name frog-face
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNNiA3aC4wMSIgLz4KICA8Y2lyY2xlIGN4PSI2IiBjeT0iNyIgcj0iNCIgLz4KICA8cGF0aCBkPSJNMTQuNCA1LjNhMTAgMTAgMCAwIDAtNC44IDAiIC8+CiAgPGNpcmNsZSBjeD0iMTgiIGN5PSI3IiByPSI0IiAvPgogIDxwYXRoIGQ9Ik0xOCA3aC4wMSIgLz4KICA8cGF0aCBkPSJNMjIgMTMuNUMyMiAxNiAxNy41IDE4IDEyIDE4UzIgMTYgMiAxMy41IiAvPgogIDxwYXRoIGQ9Ik0xMCAxNGguMDEiIC8+CiAgPHBhdGggZD0iTTE0IDE0aC4wMSIgLz4KICA8cGF0aCBkPSJNMy4xIDkuNzVBNyA3IDAgMCAwIDIgMTMuNUMyIDE4LjIgNi41IDIyIDEyIDIyczEwLTMuOCAxMC04LjVhNyA3IDAgMCAwLTEuMS0zLjc1IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/frog-face
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const frogFace: IconNode;
 
 /**
  * @name garlic
@@ -2019,18 +1995,6 @@ declare const hockey: IconNode;
 declare const horseHead: IconNode;
 
 /**
- * @name hot-dog
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTcuMSAzLjVhNCA0IDAgMCAwLTUuOS0uM2wtOCA4YTQgNCAwIDAgMCAuMiA1LjkiIC8+CiAgPHBhdGggZD0iTTYuOSAyMC43YTQuMDcgNC4wNyAwIDAgMCA1LjkuMWw4LThhNCA0IDAgMCAwLS4xLTUuOSIgLz4KICA8cGF0aCBkPSJNMjEuMyA2LjNhMi41IDIuNSAwIDAgMC0zLjUtMy41bC0xNSAxNWEyLjUgMi41IDAgMCAwIDMuNSAzLjVaIiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/hot-dog
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const hotDog: IconNode;
-
-/**
  * @name house-manor
  * @description Lucide Lab SVG icon node.
  *
@@ -2041,6 +2005,18 @@ declare const hotDog: IconNode;
  *
  */
 declare const houseManor: IconNode;
+
+/**
+ * @name hot-dog
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTcuMSAzLjVhNCA0IDAgMCAwLTUuOS0uM2wtOCA4YTQgNCAwIDAgMCAuMiA1LjkiIC8+CiAgPHBhdGggZD0iTTYuOSAyMC43YTQuMDcgNC4wNyAwIDAgMCA1LjkuMWw4LThhNCA0IDAgMCAwLS4xLTUuOSIgLz4KICA8cGF0aCBkPSJNMjEuMyA2LjNhMi41IDIuNSAwIDAgMC0zLjUtMy41bC0xNSAxNWEyLjUgMi41IDAgMCAwIDMuNSAzLjVaIiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/hot-dog
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const hotDog: IconNode;
 
 /**
  * @name house-off
@@ -2187,18 +2163,6 @@ declare const iron: IconNode;
 declare const ironingBoard: IconNode;
 
 /**
- * @name jacket-sports
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNOCA0YzAgMS4xIDEuOCAyIDQgMnM0LS45IDQtMlYzYzAtLjYtLjQtMS0xLTFIOWMtLjYgMC0xIC40LTEgMVoiIC8+CiAgPHBhdGggZD0iTTggNGMwIDIgNCA1IDQgMTB2OCIgLz4KICA8cGF0aCBkPSJNMTIgMTRjMC01IDQtOCA0LTEwIiAvPgogIDxwYXRoIGQ9Ik02IDE5SDNjLS42IDAtMS0uNC0xLTFWN2MwLTEuMS44LTIuMyAxLjktMi42TDggMyIgLz4KICA8cGF0aCBkPSJNMTggOXYxMmMwIC42LS40IDEtMSAxSDdjLS42IDAtMS0uNC0xLTFWOSIgLz4KICA8cGF0aCBkPSJtMTYgMyA0LjEgMS40QzIxLjIgNC43IDIyIDUuOSAyMiA3djExYzAgLjYtLjQgMS0xIDFoLTMiIC8+CiAgPHBhdGggZD0iTTIgMTVoNGwyLTIiIC8+CiAgPHBhdGggZD0iTTIyIDE1aC00bC0yLTIiIC8+CiAgPHBhdGggZD0iTTYgMThoMTIiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/jacket-sports
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const jacketSports: IconNode;
-
-/**
  * @name italic-square
  * @description Lucide Lab SVG icon node.
  *
@@ -2209,6 +2173,18 @@ declare const jacketSports: IconNode;
  *
  */
 declare const italicSquare: IconNode;
+
+/**
+ * @name jacket-sports
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNOCA0YzAgMS4xIDEuOCAyIDQgMnM0LS45IDQtMlYzYzAtLjYtLjQtMS0xLTFIOWMtLjYgMC0xIC40LTEgMVoiIC8+CiAgPHBhdGggZD0iTTggNGMwIDIgNCA1IDQgMTB2OCIgLz4KICA8cGF0aCBkPSJNMTIgMTRjMC01IDQtOCA0LTEwIiAvPgogIDxwYXRoIGQ9Ik02IDE5SDNjLS42IDAtMS0uNC0xLTFWN2MwLTEuMS44LTIuMyAxLjktMi42TDggMyIgLz4KICA8cGF0aCBkPSJNMTggOXYxMmMwIC42LS40IDEtMSAxSDdjLS42IDAtMS0uNC0xLTFWOSIgLz4KICA8cGF0aCBkPSJtMTYgMyA0LjEgMS40QzIxLjIgNC43IDIyIDUuOSAyMiA3djExYzAgLjYtLjQgMS0xIDFoLTMiIC8+CiAgPHBhdGggZD0iTTIgMTVoNGwyLTIiIC8+CiAgPHBhdGggZD0iTTIyIDE1aC00bC0yLTIiIC8+CiAgPHBhdGggZD0iTTYgMThoMTIiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/jacket-sports
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const jacketSports: IconNode;
 
 /**
  * @name jacket
@@ -2235,18 +2211,6 @@ declare const jacket: IconNode;
 declare const japaneseYenCircle: IconNode;
 
 /**
- * @name jar
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNNCAzaDE2IiAvPgogIDxwYXRoIGQ9Ik01IDN2MS42YzAgLjgtLjIgMS42LS43IDIuMmwtLjcgMUMzLjIgOC40IDMgOS4yIDMgMTB2OGMwIDEuNyAxLjMgMyAzIDNoMTJjMS43IDAgMy0xLjMgMy0zdi04YzAtLjgtLjItMS42LS43LTIuMmwtLjctMWMtLjQtLjctLjYtMS40LS42LTIuMlYzIiAvPgogIDxwYXRoIGQ9Ik0zIDEzaDQiIC8+CiAgPHJlY3Qgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIHg9IjciIHk9IjEwIiByeD0iMSIgLz4KICA8cGF0aCBkPSJNMTcgMTNoNCIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/jar
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const jar: IconNode;
-
-/**
  * @name japanese-yen-square
  * @description Lucide Lab SVG icon node.
  *
@@ -2257,6 +2221,18 @@ declare const jar: IconNode;
  *
  */
 declare const japaneseYenSquare: IconNode;
+
+/**
+ * @name jar
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNNCAzaDE2IiAvPgogIDxwYXRoIGQ9Ik01IDN2MS42YzAgLjgtLjIgMS42LS43IDIuMmwtLjcgMUMzLjIgOC40IDMgOS4yIDMgMTB2OGMwIDEuNyAxLjMgMyAzIDNoMTJjMS43IDAgMy0xLjMgMy0zdi04YzAtLjgtLjItMS42LS43LTIuMmwtLjctMWMtLjQtLjctLjYtMS40LS42LTIuMlYzIiAvPgogIDxwYXRoIGQ9Ik0zIDEzaDQiIC8+CiAgPHJlY3Qgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIHg9IjciIHk9IjEwIiByeD0iMSIgLz4KICA8cGF0aCBkPSJNMTcgMTNoNCIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/jar
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const jar: IconNode;
 
 /**
  * @name jug
@@ -2331,18 +2307,6 @@ declare const kiwi: IconNode;
 declare const layoutGridMoveHorizontal: IconNode;
 
 /**
- * @name layout-grid-plus
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cmVjdCB3aWR0aD0iNyIgaGVpZ2h0PSI3IiB4PSIzIiB5PSIzIiByeD0iMSIgLz4KICA8cmVjdCB3aWR0aD0iNyIgaGVpZ2h0PSI3IiB4PSIxNCIgeT0iMTQiIHJ4PSIxIiAvPgogIDxyZWN0IHdpZHRoPSI3IiBoZWlnaHQ9IjciIHg9IjMiIHk9IjE0IiByeD0iMSIgLz4KICA8cGF0aCBkPSJNMTcuNSAzdjciIC8+CiAgPHBhdGggZD0iTTE0IDYuNWg3IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/layout-grid-plus
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const layoutGridPlus: IconNode;
-
-/**
  * @name layout-grid-move-vertical
  * @description Lucide Lab SVG icon node.
  *
@@ -2353,6 +2317,18 @@ declare const layoutGridPlus: IconNode;
  *
  */
 declare const layoutGridMoveVertical: IconNode;
+
+/**
+ * @name layout-grid-plus
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cmVjdCB3aWR0aD0iNyIgaGVpZ2h0PSI3IiB4PSIzIiB5PSIzIiByeD0iMSIgLz4KICA8cmVjdCB3aWR0aD0iNyIgaGVpZ2h0PSI3IiB4PSIxNCIgeT0iMTQiIHJ4PSIxIiAvPgogIDxyZWN0IHdpZHRoPSI3IiBoZWlnaHQ9IjciIHg9IjMiIHk9IjE0IiByeD0iMSIgLz4KICA8cGF0aCBkPSJNMTcuNSAzdjciIC8+CiAgPHBhdGggZD0iTTE0IDYuNWg3IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/layout-grid-plus
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const layoutGridPlus: IconNode;
 
 /**
  * @name layout-list-move
@@ -2451,6 +2427,18 @@ declare const locateSquare: IconNode;
 declare const luggageCabin: IconNode;
 
 /**
+ * @name lunch-box
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNOCA3VjVhMiAyIDAgMCAxIDItMmg0YTIgMiAwIDAgMSAyIDJ2MiIgLz4KICA8cGF0aCBkPSJNOCAyMWEyIDIgMCAwIDAgMi0ydi04YTQgNCAwIDAgMC04IDB2OGEyIDIgMCAwIDAgMiAyaDE2YTIgMiAwIDAgMCAyLTJ2LThhNCA0IDAgMCAwLTQtNEg2IiAvPgogIDxwYXRoIGQ9Ik0yIDEzaDIwIiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/lunch-box
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const lunchBox: IconNode;
+
+/**
  * @name mailbox-flag
  * @description Lucide Lab SVG icon node.
  *
@@ -2463,16 +2451,16 @@ declare const luggageCabin: IconNode;
 declare const mailboxFlag: IconNode;
 
 /**
- * @name lunch-box
+ * @name map-pin-laptop
  * @description Lucide Lab SVG icon node.
  *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNOCA3VjVhMiAyIDAgMCAxIDItMmg0YTIgMiAwIDAgMSAyIDJ2MiIgLz4KICA8cGF0aCBkPSJNOCAyMWEyIDIgMCAwIDAgMi0ydi04YTQgNCAwIDAgMC04IDB2OGEyIDIgMCAwIDAgMiAyaDE2YTIgMiAwIDAgMCAyLTJ2LThhNCA0IDAgMCAwLTQtNEg2IiAvPgogIDxwYXRoIGQ9Ik0yIDEzaDIwIiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/lunch-box
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTYgMjJoNiIgLz4KICA8cGF0aCBkPSJNMTggMTBhOCA4IDAgMDAtMTYgMGMwIDQuOTkzIDUuNTM5IDEwLjE5MyA3LjM5OSAxMS43OTlhMSAxIDAgMDAxLjIwMiAwIDM4IDM4IDAgMDAuODg3LS44MyIgLz4KICA8Y2lyY2xlIGN4PSIxMCIgY3k9IjEwIiByPSIzIiAvPgogIDxyZWN0IHg9IjE2IiB5PSIxNCIgd2lkdGg9IjYiIGhlaWdodD0iNCIgcng9IjEiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/map-pin-laptop
  * @see https://lucide.dev/guide/packages/lucide - Documentation
  *
  * @returns {Array}
  *
  */
-declare const lunchBox: IconNode;
+declare const mapPinLaptop: IconNode;
 
 /**
  * @name mask-snorkel
@@ -2571,18 +2559,6 @@ declare const mustache: IconNode;
 declare const olive: IconNode;
 
 /**
- * @name owl
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8ZWxsaXBzZSBjeD0iMTIiIGN5PSI5IiByeD0iOCIgcnk9IjciIC8+CiAgPHBhdGggZD0iTTEyIDlhNCA0IDAgMSAxIDggMHYxMmgtNEM5LjQgMjEgNCAxNS42IDQgOWE0IDQgMCAxIDEgOCAwdjEiIC8+CiAgPHBhdGggZD0iTTggOWguMDEiIC8+CiAgPHBhdGggZD0iTTE2IDloLjAxIiAvPgogIDxwYXRoIGQ9Ik0yMCAyMWEzLjkgMy45IDAgMSAxIDAtNy44IiAvPgogIDxwYXRoIGQ9Ik0xMCAxOS40VjIyIiAvPgogIDxwYXRoIGQ9Ik0xNCAyMC44NVYyMiIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/owl
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const owl: IconNode;
-
-/**
  * @name onion
  * @description Lucide Lab SVG icon node.
  *
@@ -2593,6 +2569,18 @@ declare const owl: IconNode;
  *
  */
 declare const onion: IconNode;
+
+/**
+ * @name owl
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8ZWxsaXBzZSBjeD0iMTIiIGN5PSI5IiByeD0iOCIgcnk9IjciIC8+CiAgPHBhdGggZD0iTTEyIDlhNCA0IDAgMSAxIDggMHYxMmgtNEM5LjQgMjEgNCAxNS42IDQgOWE0IDQgMCAxIDEgOCAwdjEiIC8+CiAgPHBhdGggZD0iTTggOWguMDEiIC8+CiAgPHBhdGggZD0iTTE2IDloLjAxIiAvPgogIDxwYXRoIGQ9Ik0yMCAyMWEzLjkgMy45IDAgMSAxIDAtNy44IiAvPgogIDxwYXRoIGQ9Ik0xMCAxOS40VjIyIiAvPgogIDxwYXRoIGQ9Ik0xNCAyMC44NVYyMiIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/owl
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const owl: IconNode;
 
 /**
  * @name pac-man-ghost
@@ -2715,18 +2703,6 @@ declare const pepperChilli: IconNode;
 declare const pigHead: IconNode;
 
 /**
- * @name pie
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNNyAyQzUuNSA0IDguNSA1IDcgNyIgLz4KICA8cGF0aCBkPSJNMTIgMmMtMS41IDIgMS41IDMgMCA1IiAvPgogIDxwYXRoIGQ9Ik0xNyAyYy0xLjUgMiAxLjUgMyAwIDUiIC8+CiAgPHBhdGggZD0iTTIxIDE2cy0yLTUtOS01LTkgNS05IDVsMS43IDUuMWMuMi41LjcuOSAxLjMuOWgxMmMuNSAwIDEuMS0uNCAxLjMtLjlaIiAvPgogIDxwYXRoIGQ9Ik0yIDE2YzEuNyAwIDEuNiAxIDMuMyAxQzcgMTcgNyAxNiA4LjcgMTZzMS42IDEgMy4zIDFjMS43IDAgMS43LTEgMy4zLTEgMS43IDAgMS42IDEgMy4zIDEgMS43IDAgMS43LTEgMy4zLTEiIC8+CiAgPHBhdGggZD0ibTguNSAxNiAxLjUgNiIgLz4KICA8cGF0aCBkPSJNMTUuNSAxNiAxNCAyMiIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/pie
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const pie: IconNode;
-
-/**
  * @name pig
  * @description Lucide Lab SVG icon node.
  *
@@ -2737,6 +2713,18 @@ declare const pie: IconNode;
  *
  */
 declare const pig: IconNode;
+
+/**
+ * @name pie
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNNyAyQzUuNSA0IDguNSA1IDcgNyIgLz4KICA8cGF0aCBkPSJNMTIgMmMtMS41IDIgMS41IDMgMCA1IiAvPgogIDxwYXRoIGQ9Ik0xNyAyYy0xLjUgMiAxLjUgMyAwIDUiIC8+CiAgPHBhdGggZD0iTTIxIDE2cy0yLTUtOS01LTkgNS05IDVsMS43IDUuMWMuMi41LjcuOSAxLjMuOWgxMmMuNSAwIDEuMS0uNCAxLjMtLjlaIiAvPgogIDxwYXRoIGQ9Ik0yIDE2YzEuNyAwIDEuNiAxIDMuMyAxQzcgMTcgNyAxNiA4LjcgMTZzMS42IDEgMy4zIDFjMS43IDAgMS43LTEgMy4zLTEgMS43IDAgMS42IDEgMy4zIDEgMS43IDAgMS43LTEgMy4zLTEiIC8+CiAgPHBhdGggZD0ibTguNSAxNiAxLjUgNiIgLz4KICA8cGF0aCBkPSJNMTUuNSAxNiAxNCAyMiIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/pie
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const pie: IconNode;
 
 /**
  * @name pillow
@@ -2775,18 +2763,6 @@ declare const pilot: IconNode;
 declare const pinSafetyOpen: IconNode;
 
 /**
- * @name pineapple-ring
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8ZWxsaXBzZSBjeD0iMTIiIGN5PSIxMCIgcng9IjEwIiByeT0iOCIgLz4KICA8ZWxsaXBzZSBjeD0iMTIiIGN5PSIxMCIgcng9IjMiIHJ5PSIyIiAvPgogIDxwYXRoIGQ9Im02IDQgMS41IDEuNSIgLz4KICA8cGF0aCBkPSJNMTYuNyAzLjQgMTUuNSA1IiAvPgogIDxwYXRoIGQ9Ik0yIDEwdjRjMCA0LjQgNC41IDggMTAgOHMxMC0zLjYgMTAtOHYtNGgtMyIgLz4KICA8cGF0aCBkPSJtOCAxNS0xIDJ2My45IiAvPgogIDxwYXRoIGQ9Ik0xMiAxNnY2IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/pineapple-ring
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const pineappleRing: IconNode;
-
-/**
  * @name pin-safety
  * @description Lucide Lab SVG icon node.
  *
@@ -2797,6 +2773,18 @@ declare const pineappleRing: IconNode;
  *
  */
 declare const pinSafety: IconNode;
+
+/**
+ * @name pineapple-ring
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8ZWxsaXBzZSBjeD0iMTIiIGN5PSIxMCIgcng9IjEwIiByeT0iOCIgLz4KICA8ZWxsaXBzZSBjeD0iMTIiIGN5PSIxMCIgcng9IjMiIHJ5PSIyIiAvPgogIDxwYXRoIGQ9Im02IDQgMS41IDEuNSIgLz4KICA8cGF0aCBkPSJNMTYuNyAzLjQgMTUuNSA1IiAvPgogIDxwYXRoIGQ9Ik0yIDEwdjRjMCA0LjQgNC41IDggMTAgOHMxMC0zLjYgMTAtOHYtNGgtMyIgLz4KICA8cGF0aCBkPSJtOCAxNS0xIDJ2My45IiAvPgogIDxwYXRoIGQ9Ik0xMiAxNnY2IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/pineapple-ring
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const pineappleRing: IconNode;
 
 /**
  * @name planet
@@ -2883,18 +2871,6 @@ declare const pram: IconNode;
 declare const pretzel: IconNode;
 
 /**
- * @name razor-blade
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMjIgOGgtMlY2SDR2MkgydjhoMnYyaDE2di0yaDJaIiAvPgogIDxwYXRoIGQ9Ik02IDExdjIiIC8+CiAgPHBhdGggZD0iTTEwIDEySDYiIC8+CiAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMiIgLz4KICA8cGF0aCBkPSJNMTggMTJoLTQiIC8+CiAgPHBhdGggZD0iTTE4IDExdjIiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/razor-blade
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const razorBlade: IconNode;
-
-/**
  * @name pumpkin
  * @description Lucide Lab SVG icon node.
  *
@@ -2917,6 +2893,18 @@ declare const pumpkin: IconNode;
  *
  */
 declare const razor: IconNode;
+
+/**
+ * @name razor-blade
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMjIgOGgtMlY2SDR2MkgydjhoMnYyaDE2di0yaDJaIiAvPgogIDxwYXRoIGQ9Ik02IDExdjIiIC8+CiAgPHBhdGggZD0iTTEwIDEySDYiIC8+CiAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMiIgLz4KICA8cGF0aCBkPSJNMTggMTJoLTQiIC8+CiAgPHBhdGggZD0iTTE4IDExdjIiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/razor-blade
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const razorBlade: IconNode;
 
 /**
  * @name reel-thread
@@ -3015,18 +3003,6 @@ declare const sausage: IconNode;
 declare const scarf: IconNode;
 
 /**
- * @name shark
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMy42IDE1YTkuMDcgOS4wNyAwIDAgMCAxMS43IDUuM1MxOSAyMiAyMiAyMmMwIDAtMS0zLTMtNC41IDEuMS0xLjUgMS45LTMuMyAyLTUuM2wtOCA0LjZhMS45NCAxLjk0IDAgMSAxLTItMy40bDYtMy41czUtMi44IDUtNi44YzAtLjYtLjQtMS0xLTFoLTljLTEuOCAwLTMuNC41LTQuOCAxLjVDNS43IDIuNSAzLjkgMiAyIDJjMCAwIDEuNCAyLjEgMi4zIDQuNUExMC42MyAxMC42MyAwIDAgMCAzLjEgMTMiIC8+CiAgPHBhdGggZD0iTTEzLjggNyAxMyA2IiAvPgogIDxwYXRoIGQ9Ik0yMS4xMiA2aC0zLjVjLTEuMSAwLTIuOC41LTMuODIgMUw5IDkuOEMzIDExIDIgMTUgMiAxNWg0IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/shark
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const shark: IconNode;
-
-/**
  * @name scissors-hair-comb
  * @description Lucide Lab SVG icon node.
  *
@@ -3037,6 +3013,18 @@ declare const shark: IconNode;
  *
  */
 declare const scissorsHairComb: IconNode;
+
+/**
+ * @name shark
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMy42IDE1YTkuMDcgOS4wNyAwIDAgMCAxMS43IDUuM1MxOSAyMiAyMiAyMmMwIDAtMS0zLTMtNC41IDEuMS0xLjUgMS45LTMuMyAyLTUuM2wtOCA0LjZhMS45NCAxLjk0IDAgMSAxLTItMy40bDYtMy41czUtMi44IDUtNi44YzAtLjYtLjQtMS0xLTFoLTljLTEuOCAwLTMuNC41LTQuOCAxLjVDNS43IDIuNSAzLjkgMiAyIDJjMCAwIDEuNCAyLjEgMi4zIDQuNUExMC42MyAxMC42MyAwIDAgMCAzLjEgMTMiIC8+CiAgPHBhdGggZD0iTTEzLjggNyAxMyA2IiAvPgogIDxwYXRoIGQ9Ik0yMS4xMiA2aC0zLjVjLTEuMSAwLTIuOC41LTMuODIgMUw5IDkuOEMzIDExIDIgMTUgMiAxNWg0IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/shark
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const shark: IconNode;
 
 /**
  * @name shave-face
@@ -3075,18 +3063,6 @@ declare const shirtFoldedButtons: IconNode;
 declare const shirtLongSleeve: IconNode;
 
 /**
- * @name shirt-t-v-neck
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNNiAxMUgzYy0uNiAwLTEtLjQtMS0xVjZjMC0xLjEuOC0yLjMgMS45LTIuNkw4IDJjMCAyLjIgMyA1IDQgNXM0LTIuOCA0LTVsNC4xIDEuNEMyMS4yIDMuNyAyMiA0LjkgMjIgNnY0YzAgLjYtLjQgMS0xIDFoLTMiIC8+CiAgPHBhdGggZD0iTTE4IDh2MTNjMCAuNi0uNCAxLTEgMUg3Yy0uNiAwLTEtLjQtMS0xVjgiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/shirt-t-v-neck
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const shirtTVNeck: IconNode;
-
-/**
  * @name shirt-t-ruler
  * @description Lucide Lab SVG icon node.
  *
@@ -3097,6 +3073,18 @@ declare const shirtTVNeck: IconNode;
  *
  */
 declare const shirtTRuler: IconNode;
+
+/**
+ * @name shirt-t-v-neck
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNNiAxMUgzYy0uNiAwLTEtLjQtMS0xVjZjMC0xLjEuOC0yLjMgMS45LTIuNkw4IDJjMCAyLjIgMyA1IDQgNXM0LTIuOCA0LTVsNC4xIDEuNEMyMS4yIDMuNyAyMiA0LjkgMjIgNnY0YzAgLjYtLjQgMS0xIDFoLTMiIC8+CiAgPHBhdGggZD0iTTE4IDh2MTNjMCAuNi0uNCAxLTEgMUg3Yy0uNiAwLTEtLjQtMS0xVjgiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/shirt-t-v-neck
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const shirtTVNeck: IconNode;
 
 /**
  * @name shorts-boxer
@@ -3327,6 +3315,18 @@ declare const socketUsa: IconNode;
 declare const socks: IconNode;
 
 /**
+ * @name soldering-iron
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNMTEuMzU2IDkuMzU2YTEuMiAxLjIgMCAwMTAtMS43MTJsLjM1MS0uMzUxQTEgMSAwIDAxMTIuNDE0IDdoMS4xNzJhMSAxIDAgMDAuNzA3LS4yOTNsMy4zNTEtMy4zNTFhMS4yIDEuMiAwIDAxMS43MTIgMGwxLjI4OCAxLjI4OGExLjIgMS4yIDAgMDEwIDEuNzEybC0zLjM1MSAzLjM1MWExIDEgMCAwMC0uMjkzLjcwN3YxLjE3MmExIDEgMCAwMS0uMjkzLjcwN2wtLjM1MS4zNTFhMS4yIDEuMiAwIDAxLTEuNzEyIDB6IiAvPgogIDxwYXRoIGQ9Im0xMS41IDkuNS03LjI0MyA3LjI0NGEyIDIgMCAwMC0uNDA3LjU4NmwtMS43OTggMy45NTZhLjUuNSAwIDAwLjY2Mi42NjJMNi42NyAyMC4xNWEyIDIgMCAwMC41ODYtLjQwNkwxNC41IDEyLjUiIC8+CiAgPHBhdGggZD0ibTIwIDQgLjI5My0uMjkzQTIuNCAyLjQgMCAwMTIyIDMiIC8+CiAgPHBhdGggZD0iTTMgMnEyIDIuNSAwIDUgLTIgMi41IDAgNSIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/soldering-iron
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const solderingIron: IconNode;
+
+/**
  * @name spider-web
  * @description Lucide Lab SVG icon node.
  *
@@ -3351,18 +3351,6 @@ declare const spiderWeb: IconNode;
 declare const spider: IconNode;
 
 /**
- * @name stairs-arrow-down-left
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJtMTIgMi05IDkiIC8+CiAgPHBhdGggZD0iTTMgN3Y0aDQiIC8+CiAgPHBhdGggZD0iTTIgMjBoNXYtNWg1di01aDVWNWg1IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/stairs-arrow-down-left
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const stairsArrowDownLeft: IconNode;
-
-/**
  * @name stairs-arch
  * @description Lucide Lab SVG icon node.
  *
@@ -3373,6 +3361,18 @@ declare const stairsArrowDownLeft: IconNode;
  *
  */
 declare const stairsArch: IconNode;
+
+/**
+ * @name stairs-arrow-down-left
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJtMTIgMi05IDkiIC8+CiAgPHBhdGggZD0iTTMgN3Y0aDQiIC8+CiAgPHBhdGggZD0iTTIgMjBoNXYtNWg1di01aDVWNWg1IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/stairs-arrow-down-left
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const stairsArrowDownLeft: IconNode;
 
 /**
  * @name stairs-arrow-up-right
@@ -3459,18 +3459,6 @@ declare const strikethroughSquare: IconNode;
 declare const stroller: IconNode;
 
 /**
- * @name sunlounger-parasol-sun-palm-tree
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8Y2lyY2xlIGN4PSI0IiBjeT0iNCIgcj0iMiIgLz4KICA8cGF0aCBkPSJNMTYgMTRzMS0zIDEtOFY0cy0xLTItMy0yYy0xIDAtMiAuNS0yIC41IiAvPgogIDxwYXRoIGQ9Ik0xMyA4YTQgNCAwIDAgMSA4IDAiIC8+CiAgPHBhdGggZD0iTTE3IDRzMS0yIDMtMmMxIDAgMiAuNSAyIC41IiAvPgogIDxwYXRoIGQ9Im00IDE0IDMtNSA1IDNaIiAvPgogIDxwYXRoIGQ9Im04IDEzIDIgOCIgLz4KICA8cGF0aCBkPSJtMyAyMSAuNy0yLjFjLjItLjUuNy0uOSAxLjMtLjloMTJjLjUgMCAxLjMtLjQgMS42LS44TDIyIDEzIiAvPgogIDxwYXRoIGQ9Im0yMSAyMS0zLTMiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/sunlounger-parasol-sun-palm-tree
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const sunloungerParasolSunPalmTree: IconNode;
-
-/**
  * @name sunlounger-parasol-sun
  * @description Lucide Lab SVG icon node.
  *
@@ -3481,6 +3469,18 @@ declare const sunloungerParasolSunPalmTree: IconNode;
  *
  */
 declare const sunloungerParasolSun: IconNode;
+
+/**
+ * @name sunlounger-parasol-sun-palm-tree
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8Y2lyY2xlIGN4PSI0IiBjeT0iNCIgcj0iMiIgLz4KICA8cGF0aCBkPSJNMTYgMTRzMS0zIDEtOFY0cy0xLTItMy0yYy0xIDAtMiAuNS0yIC41IiAvPgogIDxwYXRoIGQ9Ik0xMyA4YTQgNCAwIDAgMSA4IDAiIC8+CiAgPHBhdGggZD0iTTE3IDRzMS0yIDMtMmMxIDAgMiAuNSAyIC41IiAvPgogIDxwYXRoIGQ9Im00IDE0IDMtNSA1IDNaIiAvPgogIDxwYXRoIGQ9Im04IDEzIDIgOCIgLz4KICA8cGF0aCBkPSJtMyAyMSAuNy0yLjFjLjItLjUuNy0uOSAxLjMtLjloMTJjLjUgMCAxLjMtLjQgMS42LS44TDIyIDEzIiAvPgogIDxwYXRoIGQ9Im0yMSAyMS0zLTMiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/sunlounger-parasol-sun-palm-tree
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const sunloungerParasolSunPalmTree: IconNode;
 
 /**
  * @name sunlounger-parasol-table
@@ -3819,18 +3819,6 @@ declare const toiletRoll: IconNode;
 declare const toolbox2: IconNode;
 
 /**
- * @name towel-folded
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNNyAxM2gxMGE0IDQgMCAwIDEgMCA4SDdhNCA0IDAgMCAxLTQtNFY3YTQgNCAwIDAgMSA0LTRoMTBhNCA0IDAgMCAxIDQgNHYxMCIgLz4KICA8cGF0aCBkPSJNMTcgMTdIN2E0IDQgMCAwIDEtNC00IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/towel-folded
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const towelFolded: IconNode;
-
-/**
  * @name top-crop
  * @description Lucide Lab SVG icon node.
  *
@@ -3841,6 +3829,18 @@ declare const towelFolded: IconNode;
  *
  */
 declare const topCrop: IconNode;
+
+/**
+ * @name towel-folded
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJNNyAxM2gxMGE0IDQgMCAwIDEgMCA4SDdhNCA0IDAgMCAxLTQtNFY3YTQgNCAwIDAgMSA0LTRoMTBhNCA0IDAgMCAxIDQgNHYxMCIgLz4KICA8cGF0aCBkPSJNMTcgMTdIN2E0IDQgMCAwIDEtNC00IiAvPgo8L3N2Zz4K) - https://lucide.dev/icons/towel-folded
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const towelFolded: IconNode;
 
 /**
  * @name tree-palm-island-sun
@@ -3939,18 +3939,6 @@ declare const ufo: IconNode;
 declare const underlineSquare: IconNode;
 
 /**
- * @name venn
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8Y2lyY2xlIGN4PSI4IiBjeT0iMTIiIHI9IjYiIC8+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxMiIgcj0iNiIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/venn
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const venn: IconNode;
-
-/**
  * @name unicorn-head
  * @description Lucide Lab SVG icon node.
  *
@@ -3961,6 +3949,18 @@ declare const venn: IconNode;
  *
  */
 declare const unicornHead: IconNode;
+
+/**
+ * @name venn
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8Y2lyY2xlIGN4PSI4IiBjeT0iMTIiIHI9IjYiIC8+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxMiIgcj0iNiIgLz4KPC9zdmc+Cg==) - https://lucide.dev/icons/venn
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const venn: IconNode;
 
 /**
  * @name vest
@@ -4011,18 +4011,6 @@ declare const wardrobe: IconNode;
 declare const watchActivity: IconNode;
 
 /**
- * @name watch-bars
- * @description Lucide Lab SVG icon node.
- *
- * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJtMTUuOCA2LS41LTIuNGMtLjItMS0xLTEuNi0yLTEuNmgtMi43YTIgMiAwIDAgMC0yIDEuNkw4LjIgNiIgLz4KICA8cmVjdCB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHg9IjYiIHk9IjYiIHJ4PSIyIiAvPgogIDxwYXRoIGQ9Im04LjIgMTggLjUgMi40Yy4yIDEgMSAxLjYgMiAxLjZoMi43YTIgMiAwIDAgMCAyLTEuNmwuNS0yLjQiIC8+CiAgPHBhdGggZD0iTTEwIDEydjIiIC8+CiAgPHBhdGggZD0iTTE0IDEwdjQiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/watch-bars
- * @see https://lucide.dev/guide/packages/lucide - Documentation
- *
- * @returns {Array}
- *
- */
-declare const watchBars: IconNode;
-
-/**
  * @name watch-alarm
  * @description Lucide Lab SVG icon node.
  *
@@ -4033,6 +4021,18 @@ declare const watchBars: IconNode;
  *
  */
 declare const watchAlarm: IconNode;
+
+/**
+ * @name watch-bars
+ * @description Lucide Lab SVG icon node.
+ *
+ * @preview ![img](data:image/svg+xml;base64,PHN2ZyAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogIHdpZHRoPSIyNCIKICBoZWlnaHQ9IjI0IgogIHZpZXdCb3g9IjAgMCAyNCAyNCIKICBmaWxsPSJub25lIgogIHN0cm9rZT0iIzAwMCIgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6ICNmZmY7IGJvcmRlci1yYWRpdXM6IDJweCIKICBzdHJva2Utd2lkdGg9IjIiCiAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogIHN0cm9rZS1saW5lam9pbj0icm91bmQiCj4KICA8cGF0aCBkPSJtMTUuOCA2LS41LTIuNGMtLjItMS0xLTEuNi0yLTEuNmgtMi43YTIgMiAwIDAgMC0yIDEuNkw4LjIgNiIgLz4KICA8cmVjdCB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHg9IjYiIHk9IjYiIHJ4PSIyIiAvPgogIDxwYXRoIGQ9Im04LjIgMTggLjUgMi40Yy4yIDEgMSAxLjYgMiAxLjZoMi43YTIgMiAwIDAgMCAyLTEuNmwuNS0yLjQiIC8+CiAgPHBhdGggZD0iTTEwIDEydjIiIC8+CiAgPHBhdGggZD0iTTE0IDEwdjQiIC8+Cjwvc3ZnPgo=) - https://lucide.dev/icons/watch-bars
+ * @see https://lucide.dev/guide/packages/lucide - Documentation
+ *
+ * @returns {Array}
+ *
+ */
+declare const watchBars: IconNode;
 
 /**
  * @name watch-charging
@@ -4286,4 +4286,4 @@ declare const yarnBall: IconNode;
  */
 declare const yinYang: IconNode;
 
-export { ampersandSquare, appleCore, arrowsUpDownSquare, astronautHelmet, atSignCircle, atSignSquare, avocado, babyPacifier, bacon, bagHand, barbecue, barberPole, barn, baseball, baselineSquare, basketball, bat, batBall, bathBubble, beachBall, bearFace, bedBunk, bee, beeHive, beetleScarab, bellConciergeDot, bellConciergeOff, belt, boldSquare, bottleBaby, bottleChampagne, bottleDispenser, bottlePerfume, bottlePlastic, bottleSpray, bottleToothbrushComb, bowlChopsticks, bowlOverflow, bowling, braSports, briefcasePlus, bucket, bullHead, burger, butterfly, cabin, cabinetFiling, cactus, candleHolder, candleHolderLit, candleTealight, candleTealightLit, candlestick, candlestickBig, candlestickBigLit, candlestickLit, cardCredit, cardSd, caseCamel, caseKebab, caseSnake, caseSnakeUpper, catBig, cauldron, cent, centCircle, centSquare, chairsTableParasol, chairsTablePlatter, chameleon, checkX, cheese, chest, chevronsUpDownSquare, chineseCharacter, cloth, coatHanger, cocktail, coconut, coffeeBean, coffeemaker, coinsExchange, coinsStack, copyCode, copyDown, copyFilePath, copyImage, copyText, copyType, cowHead, cowUdderDroplets, crab, cricketBall, cricketWicket, crossSquare, crosshair2, crosshair2Dot, crosshairPlus, crosshairPlusDot, crosshairSquare, cupSaucer, cupToGo, currencySquare, deskLamp, diaper, dishwasher, dollarSignSquare, doorbellIntercom, dress, eggCup, elephant, elephantFace, escalatorArrowDownLeft, escalatorArrowUpRight, euroCircle, euroSquare, faceAlien, fanHandheld, farm, faucet, featherPlus, featherSquare, featherText, flippers, floorPlan, floppyDisk2, floppyDiskRear, floppyDisks2, floppyDisksRear, flowerLotus, flowerPot, flowerRose, flowerRoseSingle, flowerTulip, football, footballGoal, footballHelmet, foxFaceTail, frogFace, fruit, garlic, gearbox, gearboxSquare, gemRing, glassesSquare, glassesSun, goalNet, goblet, gobletCrack, golfDriver, gridLines, gridLinesOffset, hairdryer, handGear, hatBaseball, hatBeanie, hatBowler, hatTop, headingCircle, headingSquare, hedgehog, helmetDiving, hexagons3, hexagons7, highHeel, hockey, hockeyMask, horseHead, hotDog, houseManor, houseOff, houseRoof, houseRoofOff, iceHockey, iceSkate, igloo, indianRupeeCircle, indianRupeeSquare, intercom, iron, ironOff, ironingBoard, italicSquare, jacket, jacketSports, japaneseYenCircle, japaneseYenSquare, jar, jug, kebab, kettle, kettleElectric, kiwi, layoutGridMoveHorizontal, layoutGridMoveVertical, layoutGridPlus, layoutListMove, lemon, lifeJacket, ligatureSquare, lightSwitch, lingerie, locateSquare, luggageCabin, lunchBox, mailboxFlag, maskSnorkel, mealBox, monsteraLeaf, mortarPestle, motorRacingHelmet, mugTeabag, mustache, olive, onion, owl, pacMan, pacManGhost, pancakes, peace, peaceSign, peach, pear, penguin, pepperChilli, pie, pig, pigHead, pillow, pilot, pinSafety, pinSafetyOpen, pineappleRing, planet, policeCap, pond, poundSterlingCircle, poundSterlingSquare, pram, pretzel, pumpkin, razor, razorBlade, reelThread, refrigeratorFreezer, removeFormattingSquare, rugby, russianRubleCircle, russianRubleSquare, sausage, scarf, scissorsHairComb, shark, shaveFace, shirtFoldedButtons, shirtLongSleeve, shirtTRuler, shirtTVNeck, shorts, shortsBoxer, shovelDig, shower, skirt, skis, slotCard, slotCardCredit, slotDisc, sneaker, snowboard, snowman, soapBar, soccerBall, soccerPitch, socketEu, socketUk, socketUsa, socks, spider, spiderWeb, stairs, stairsArch, stairsArrowDownLeft, stairsArrowUpRight, starNorth, steeringWheel, strawberry, strikethroughSquare, stroller, sunloungerParasolSun, sunloungerParasolSunPalmTree, sunloungerParasolTable, surfboard, sushi, sushi2, sushi3, sushiChopsticks, sweater, swissFrancCircle, swissFrancSquare, tab, tabArrowDown, tabArrowUpRight, tabDot, tabPlus, tabSlash, tabText, tabX, targetArrow, tennisBall, tennisRacket, tie, tieBow, tieBowRibbon, tire, toast, toaster, toiletRoll, toolbox2, topCrop, towelFolded, treePalmIslandSun, treesForest, triangleStripes, trousers, tuxedo, typeSquare, ufo, underlineSquare, unicornHead, venn, vest, waffle, wardrobe, watchActivity, watchAlarm, watchBars, watchCharging, watchCheck, watchLoader, watchMusic, watchSquare, watchSquareAlarm, watchText, watermelon, waveCircle, wavesBirds, wavesSharkFin, whale, whaleNarwhal, wheel, whisk, whiskForkKnife, whisks, windmill, wineGlassBottle, yarnBall, yinYang };
+export { ampersandSquare, appleCore, arrowsUpDownSquare, astronautHelmet, atSignCircle, atSignSquare, babyPacifier, bagHand, barbecue, barberPole, barn, baseball, baselineSquare, basketball, bat, batBall, bathBubble, beachBall, bearFace, bedBunk, bee, beeHive, beetleScarab, bellConciergeDot, bellConciergeOff, belt, boldSquare, bottleBaby, bottleChampagne, bottleDispenser, bottlePlastic, bottleSpray, bottleToothbrushComb, bowlChopsticks, bowlOverflow, bowling, braSports, bucket, bullHead, burger, butterfly, cabin, cabinetFiling, cactus, candleHolder, candleHolderLit, candleTealight, candleTealightLit, candlestick, candlestickBig, candlestickBigLit, candlestickLit, cardCredit, cardSd, caseCamel, caseKebab, caseSnake, caseSnakeUpper, catBig, cauldron, cent, centCircle, centSquare, chairsTableParasol, chairsTablePlatter, chameleon, checkX, cheese, chest, chevronsUpDownSquare, chineseCharacter, circuitResistor, cloth, coatHanger, cocktail, coconut, coffeeBean, coffeemaker, coinsExchange, coinsStack, copyCode, copyDown, copyFilePath, copyImage, copyText, copyType, cowHead, cowUdderDroplets, crab, cricketBall, cricketWicket, crossSquare, crosshair2, crosshair2Dot, crosshairPlus, crosshairPlusDot, crosshairSquare, cupBubbleTea, cupSaucer, cupToGo, currencySquare, deskLamp, diaper, dishwasher, dollarSignSquare, doorbellIntercom, dress, eggCup, elephant, elephantFace, escalatorArrowDownLeft, escalatorArrowUpRight, euroCircle, euroSquare, faceAlien, fanHandheld, farm, featherPlus, featherSquare, featherText, flaskConicalTitration, flippers, floorPlan, floppyDisk2, floppyDiskRear, floppyDisks2, floppyDisksRear, flowerLotus, flowerPot, flowerRose, flowerRoseSingle, flowerTulip, football, footballGoal, footballHelmet, foxFaceTail, frogFace, fruit, garlic, gearbox, gearboxSquare, gemRing, glassesSquare, glassesSun, goalNet, goblet, gobletCrack, golfDriver, gridLines, gridLinesOffset, hairdryer, handGear, hatBaseball, hatBeanie, hatBowler, hatTop, headingCircle, headingSquare, hedgehog, helmetDiving, hexagons3, hexagons7, highHeel, hockey, hockeyMask, horseHead, hotDog, houseManor, houseOff, houseRoof, houseRoofOff, iceHockey, iceSkate, igloo, indianRupeeCircle, indianRupeeSquare, intercom, iron, ironOff, ironingBoard, italicSquare, jacket, jacketSports, japaneseYenCircle, japaneseYenSquare, jar, jug, kebab, kettle, kettleElectric, kiwi, layoutGridMoveHorizontal, layoutGridMoveVertical, layoutGridPlus, layoutListMove, lemon, lifeJacket, ligatureSquare, lightSwitch, lingerie, locateSquare, luggageCabin, lunchBox, mailboxFlag, mapPinLaptop, maskSnorkel, mealBox, monsteraLeaf, mortarPestle, motorRacingHelmet, mugTeabag, mustache, olive, onion, owl, pacMan, pacManGhost, pancakes, peace, peaceSign, peach, pear, penguin, pepperChilli, pie, pig, pigHead, pillow, pilot, pinSafety, pinSafetyOpen, pineappleRing, planet, policeCap, pond, poundSterlingCircle, poundSterlingSquare, pram, pretzel, pumpkin, razor, razorBlade, reelThread, refrigeratorFreezer, removeFormattingSquare, rugby, russianRubleCircle, russianRubleSquare, sausage, scarf, scissorsHairComb, shark, shaveFace, shirtFoldedButtons, shirtLongSleeve, shirtTRuler, shirtTVNeck, shorts, shortsBoxer, shovelDig, shower, skirt, skis, slotCard, slotCardCredit, slotDisc, sneaker, snowboard, snowman, soapBar, soccerBall, soccerPitch, socketEu, socketUk, socketUsa, socks, solderingIron, spider, spiderWeb, stairs, stairsArch, stairsArrowDownLeft, stairsArrowUpRight, starNorth, steeringWheel, strawberry, strikethroughSquare, stroller, sunloungerParasolSun, sunloungerParasolSunPalmTree, sunloungerParasolTable, surfboard, sushi, sushi2, sushi3, sushiChopsticks, sweater, swissFrancCircle, swissFrancSquare, tab, tabArrowDown, tabArrowUpRight, tabDot, tabPlus, tabSlash, tabText, tabX, targetArrow, tennisBall, tennisRacket, tie, tieBow, tieBowRibbon, tire, toast, toaster, toiletRoll, toolbox2, topCrop, towelFolded, treePalmIslandSun, treesForest, triangleStripes, trousers, tuxedo, typeSquare, ufo, underlineSquare, unicornHead, venn, vest, waffle, wardrobe, watchActivity, watchAlarm, watchBars, watchCharging, watchCheck, watchLoader, watchMusic, watchSquare, watchSquareAlarm, watchText, watermelon, waveCircle, wavesBirds, wavesSharkFin, whale, whaleNarwhal, wheel, whisk, whiskForkKnife, whisks, windmill, wineGlassBottle, yarnBall, yinYang };
