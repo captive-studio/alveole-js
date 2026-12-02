@@ -1,11 +1,31 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>captive-studio/renovate-config:library"],
+  "extends": [
+    "github>captive-studio/renovate-config:library",
+    "github>captive-studio/renovate-config//preset/expo"
+  ],
   "packageRules": [
     {
       "matchFileNames": ["tools/compact-icons/**"],
       "prBodyNotes": [
         "⚠️ **Icônes `LucideIcon` à régénérer** : cette PR ne met à jour que le générateur. Sur cette branche, lancer `npm ci --prefix tools/compact-icons && npm run generate --prefix tools/compact-icons && npm run verify --prefix tools/compact-icons`, puis committer `packages/components/src/ui/LucideIcon/vendor`. Sans ça, le test `scripts/compact-icons.test.mjs` échoue. Voir `tools/compact-icons/README.md`."
+      ]
+    },
+    {
+      "description": "Une seule PR pour toutes les icônes Lucide : elles partagent les fichiers vendor générés, deux PR séparées entrent en conflit",
+      "matchPackageNames": ["lucide-react-native", "@lucide/lab"],
+      "groupName": "Lucide",
+      "separateMultipleMinor": false,
+      "prBodyNotes": [
+        "⚠️ **Icônes `LucideIcon` à régénérer** : `npm ci --prefix tools/compact-icons && npm run generate --prefix tools/compact-icons`, puis committer `packages/components/src/ui/LucideIcon/vendor`."
+      ]
+    },
+    {
+      "description": "L'image node-ci-chromium embarque les navigateurs d'une version précise de Playwright : la monter avec @playwright/test, dans la même PR",
+      "matchPackageNames": ["@playwright/test", "playwright", "ghcr.io/captive-studio/node-ci-chromium"],
+      "groupName": "Playwright et image Chromium",
+      "prBodyNotes": [
+        "⚠️ Vérifier que la version de `@playwright/test` est celle installée dans l'image `node-ci-chromium` (`ARG PLAYWRIGHT_VERSION` dans captive-studio/captive-images)."
       ]
     }
   ]
