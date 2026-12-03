@@ -12,7 +12,7 @@ const chargementParesseuxRules = require('./rules/chargement-paresseux');
 const testRules = require('./rules/tests');
 const typageRules = require('./rules/typage');
 const directiveRules = require('./rules/directives');
-const texteNatifRules = require('./rules/texte-natif');
+const composantsNatifsRules = require('./rules/composants-natifs');
 
 /** @type {import('eslint').Linter.Config[]} */
 const config = defineConfig([
@@ -34,7 +34,7 @@ const config = defineConfig([
   testRules,
   typageRules,
   directiveRules,
-  texteNatifRules,
+  ...composantsNatifsRules,
 ]);
 
 module.exports = config;
