@@ -25,7 +25,7 @@ export const MenuPersonnalise = () => (
   <DocumentEditor title="Document.docx" menu={{ sections: ['file', 'format'], fileActions: ['pageSetup'] }} />
 );
 
-export const ExportWord = () => <DocumentEditor title="Document.docx" canExportAsWord />;
+export const Export = () => <DocumentEditor title="Document.docx" canExportAsWord canExportAsPdf />;
 
 export const EnAnglais = () => <DocumentEditor title="Document.docx" language="en" />;
 
