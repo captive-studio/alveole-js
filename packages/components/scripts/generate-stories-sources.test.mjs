@@ -17,10 +17,15 @@ test('génère les exemples des sources sans parcourir les caches ni réécrire 
     const output = path.join(root, 'src', 'Button.stories.sources.ts');
     await writeFile(input, 'export const Default = () => <button>Avant</button>;\n');
     await writeFile(path.join(root, '.jest-cache', 'Cached.stories.tsx'), 'export const Cached = () => null;\n');
+    const webInput = path.join(root, 'src', 'Editor.stories.web.tsx');
+    const webOutput = path.join(root, 'src', 'Editor.web.stories.sources.ts');
+    await writeFile(webInput, 'export const DansUnePage = () => <div>Éditeur web</div>;\n');
     const run = () => execFileSync(process.execPath, [script], { cwd: root, encoding: 'utf8' });
 
     run();
     assert.match(await readFile(output, 'utf8'), /Avant/);
+    assert.match(await readFile(webOutput, 'utf8'), /Éditeur web/);
+    assert.match(await readFile(webInput, 'utf8'), /Editor\.web\.stories\.sources/);
     assert.match(await readFile(input, 'utf8'), /export \* as Sources/);
     await assert.rejects(stat(path.join(root, '.jest-cache', 'Cached.stories.sources.ts')), { code: 'ENOENT' });
 
