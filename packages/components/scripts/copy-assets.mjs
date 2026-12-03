@@ -6,7 +6,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 const srcDir = join(root, '..', 'src');
 const distDir = join(root, '..', 'dist');
 
-const files = globSync('**/*.css', { cwd: srcDir });
+const files = globSync(['**/*.css', '**/*.svg'], { cwd: srcDir });
 
 for (const file of files) {
   const dest = join(distDir, file);
