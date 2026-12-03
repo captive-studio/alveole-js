@@ -7,7 +7,7 @@ export const documentEditorStory = {
   experimental: true,
   webOnly: true,
   description: [
-    'Éditeur Word (.docx). Passez un fichier avec `document`, sinon l’éditeur ouvre un document vierge.',
+    'Éditeur Word (.docx). Passez un fichier avec `document`, sinon l’éditeur ouvre un document vierge (exemple **AvecUnDocument**).',
     'L’interface est en français. `language="en"` l’affiche en anglais (exemple **EnAnglais**).',
     '**Menu**',
     [
@@ -18,8 +18,8 @@ export const documentEditorStory = {
     ].join('\n'),
     '**Export**',
     [
-      '- `canExportAsWord` ajoute Enregistrer (⌘/Ctrl+S) dans Fichier pour télécharger le .docx. Avec `onSave`, le fichier est passé à `onSave` au lieu d’être téléchargé.',
-      '- `canExportAsPdf` ajoute Exporter en PDF dans Fichier.',
+      '- `canDownloadAsWord` ajoute Télécharger (⌘/Ctrl+S) dans Fichier pour télécharger le .docx. Avec `onSave`, le fichier est passé à `onSave` au lieu d’être téléchargé.',
+      '- `canExportAsPdf` ajoute Exporter › PDF dans Fichier. Au clic, `onExport` reçoit le .docx et produit le PDF, côté serveur ou navigateur. Sans `onExport`, un message demande de l’implémenter.',
       '- Exemple : **Export**.',
     ].join('\n'),
   ].join('\n\n'),

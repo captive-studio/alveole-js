@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { BottomSheet } from '../BottomSheet';
 import { Button } from '../Button';
 import { DocumentEditor } from './DocumentEditor';
+import { useSampleDocument } from './DocumentEditor.demo.document';
 import { DocumentEditorLoading } from './DocumentEditorLoading.web';
 
 export { documentEditorStory as default } from './DocumentEditor.storyMeta';
@@ -21,11 +22,31 @@ export const DansUneModale = () => {
   );
 };
 
+export const AvecUnDocument = () => {
+  const document = useSampleDocument();
+
+  return document ? (
+    <DocumentEditor title="Exemple.docx" document={document} height="90dvh" />
+  ) : (
+    <DocumentEditorLoading height={240} />
+  );
+};
+
 export const MenuPersonnalise = () => (
   <DocumentEditor title="Document.docx" menu={{ sections: ['file', 'format'], fileActions: ['pageSetup'] }} />
 );
 
-export const Export = () => <DocumentEditor title="Document.docx" canExportAsWord canExportAsPdf />;
+export const Export = () => (
+  <DocumentEditor
+    title="Document.docx"
+    canDownloadAsWord
+    canExportAsPdf
+    onExport={document => {
+      // Envoyez le .docx à votre service de conversion PDF.
+      window.alert(`Export PDF de ${document.byteLength} octets`);
+    }}
+  />
+);
 
 export const EnAnglais = () => <DocumentEditor title="Document.docx" language="en" />;
 
