@@ -8,6 +8,8 @@ export type SpinnerProps = {
   size?: SpinnerSize;
   delay?: SpinnerDelay;
   style?: ViewStyle;
+  /** Annoncé par les lecteurs d'écran. */
+  accessibilityLabel?: string;
 };
 
 export const SIZE_MAP: Record<SpinnerSize, number> = { sm: 16, md: 32, lg: 64 };

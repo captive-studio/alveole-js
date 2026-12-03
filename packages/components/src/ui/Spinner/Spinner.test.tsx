@@ -26,3 +26,9 @@ describe('Spinner', () => {
     timing.mockRestore();
   });
 });
+
+it('annonce le libellé fourni aux lecteurs d’écran', async () => {
+  const { getByLabelText } = await renderNative(<Spinner accessibilityLabel="Envoi du fichier" />);
+
+  expect(getByLabelText('Envoi du fichier')).toBeTruthy();
+});
