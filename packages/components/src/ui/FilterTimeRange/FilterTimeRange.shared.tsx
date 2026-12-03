@@ -2,6 +2,7 @@ import React from 'react';
 import { Box } from '../../core/Box';
 import { Typography } from '../../core/Typography';
 import { Button } from '../Button';
+import { ButtonTaille } from '../Button/buttonVariants';
 import { DureeRelative, dureeRelative, libelleDePlage, PlageDeTemps } from '../DateRangeInput';
 import { TextInput } from '../FormControl';
 import { LucideIcon } from '../LucideIcon';
@@ -13,6 +14,8 @@ export type FilterTimeRangeProps = {
   local?: 'fr' | 'en';
   value?: PlageDeTemps;
   onChange: (plage: PlageDeTemps) => void;
+  /** Taille du déclencheur, à aligner sur les autres champs d'une barre de filtres. */
+  size?: ButtonTaille;
 };
 
 const presets: Record<'fr' | 'en', { duree: DureeRelative; label: string }[]> = {
@@ -104,7 +107,7 @@ export const ListeDesPlages = ({ title, local, value, onChoisir, onAbsolue }: Li
 };
 
 // Ouverture, bascule vers la date absolue et choix : identiques dans le Popover web et le BottomSheet natif.
-export const useFilterTimeRange = ({ value, local = 'fr', title, onChange }: FilterTimeRangeProps) => {
+export const useFilterTimeRange = ({ value, local = 'fr', title, onChange, size = 'sm' }: FilterTimeRangeProps) => {
   const [open, setOpen] = React.useState(false);
   const [absolue, setAbsolue] = React.useState(false);
 
@@ -121,7 +124,7 @@ export const useFilterTimeRange = ({ value, local = 'fr', title, onChange }: Fil
   const declencheur = (
     <Button
       variant="secondary"
-      size="sm"
+      size={size}
       title={value ? libelleDePlage(value, local) : title}
       trailing="ChevronDown"
       selected={!!value}
