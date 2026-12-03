@@ -390,8 +390,8 @@ importers:
         specifier: 2.42.1
         version: 2.42.1
       '@docx-editor.dev/react':
-        specifier: 2.41.1
-        version: 2.41.1(@docx-editor.dev/core@2.41.1(@napi-rs/canvas@1.1.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 2.42.1
+        version: 2.42.1(@docx-editor.dev/core@2.41.1(@napi-rs/canvas@1.1.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@lottiefiles/dotlottie-react':
         specifier: '*'
         version: 0.21.1(react@19.3.0)
@@ -1236,10 +1236,10 @@ packages:
   '@docx-editor.dev/i18n@2.42.1':
     resolution: {integrity: sha512-WXoRmhg0uGJasvglR8pV5pYNdWjG6PoAEmTxAAyrYJIbfEPuQ/xOzrI1KdX56ogvBec3ymqP9oqxfvanEp+nsg==}
 
-  '@docx-editor.dev/react@2.41.1':
-    resolution: {integrity: sha512-zpwPqy6tuLXN1xDqdX1Ti0eB68FWY6IgqdkkluWtlrQpgHjN9ciw+2hAPJS/yGtkJbelje8wcPF4/1b4k2KPXw==}
+  '@docx-editor.dev/react@2.42.1':
+    resolution: {integrity: sha512-hwfB63Mr7+N3i2f1YUTKkmevLRbJkXvIw14n1LGqZNGvr1R5mnzjO+dsF3Z7dHjkDac+OkM69g3qsj4+gSYH7w==}
     peerDependencies:
-      '@docx-editor.dev/core': ~2.41.0
+      '@docx-editor.dev/core': ~2.42.0
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
     peerDependenciesMeta:
@@ -9222,7 +9222,7 @@ snapshots:
 
   '@docx-editor.dev/i18n@2.42.1': {}
 
-  '@docx-editor.dev/react@2.41.1(@docx-editor.dev/core@2.41.1(@napi-rs/canvas@1.1.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@docx-editor.dev/react@2.42.1(@docx-editor.dev/core@2.41.1(@napi-rs/canvas@1.1.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@docx-editor.dev/core': 2.41.1(@napi-rs/canvas@1.1.0)
       '@docx-editor.dev/i18n': 2.42.1
