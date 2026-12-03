@@ -89,4 +89,7 @@ config.resolver.blockList = [
 // éviter le codepath "native find". Ne pas réassigner `config.watcher` en entier : cela écrasait
 // `unstable_lazySha1` et `unstable_autoSaveCache`, deux optimisations de crawl activées par défaut.
 
+// Le document d’exemple de DocumentEditor est servi comme fichier, à lire en ArrayBuffer.
+config.resolver.assetExts = [...config.resolver.assetExts, 'docx'];
+
 module.exports = config;
