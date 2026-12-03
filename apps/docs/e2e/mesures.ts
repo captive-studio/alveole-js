@@ -94,7 +94,11 @@ export const valeurCalculee = (
  * La hauteur d'un lien et la hauteur de ligne de son libellé : un lien qui garde la boîte de
  * ligne de la police héritée dépasse son libellé et le décale.
  */
+// Le premier : un lien qui ouvre un nouvel onglet porte aussi son annonce masquée.
 export const hauteurEtLigneDuLibelle = async (lien: Locator) => ({
   hauteur: `${(await lien.boundingBox())?.height}px`,
-  ligne: await lien.locator('typography').evaluate(libelle => window.getComputedStyle(libelle).lineHeight),
+  ligne: await lien
+    .locator('typography')
+    .first()
+    .evaluate(libelle => window.getComputedStyle(libelle).lineHeight),
 });
