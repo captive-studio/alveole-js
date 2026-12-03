@@ -53,8 +53,13 @@ jest.mock('@docx-editor.dev/i18n/en', () => ({ en: { langue: 'en' } }));
 const menuItems = () => {
   const { menu } = mockEditor.props;
   if (!menu) return [];
-  return menu.children.flatMap(section => [section, ...childrenOf(section)]);
+  return menu.children.flatMap(withDescendants);
 };
+
+const withDescendants = (element: MenuElement): MenuElement[] => [
+  element,
+  ...childrenOf(element).flatMap(withDescendants),
+];
 
 const childrenOf = (element: MenuElement): MenuElement[] =>
   Children.toArray(element.props.children).filter(child => isValidElement<MenuElement['props']>(child));
@@ -69,12 +74,13 @@ beforeEach(() => {
   mockEditor.save.mockReset();
 });
 
-describe('DocumentEditorSurface', () => {
-  it('masque Enregistrer, l’export Markdown, Révision et Aide par défaut', () => {
+describe('DocumentEditorSurface : menu', () => {
+  it('affiche seulement Mise en page dans Fichier, et masque Révision et Aide, par défaut', () => {
     renderWeb(<DocumentEditorSurface title="Document.docx" />);
 
-    expect(isHidden('Save')).toBe(true);
-    expect(isHidden('ExportMarkdown')).toBe(true);
+    expect(item('PageSetup')).toBeDefined();
+    expect(item('Save')).toBeUndefined();
+    expect(item('ExportPdf')).toBeUndefined();
     expect(isHidden('Review')).toBe(true);
     expect(isHidden('Help')).toBe(true);
     expect(mockEditor.props.locale).toBe('fr-FR');
@@ -84,8 +90,15 @@ describe('DocumentEditorSurface', () => {
     renderWeb(<DocumentEditorSurface canExportAsWord language="en" />);
 
     expect(item('Save')).toBeDefined();
-    expect(isHidden('Save')).toBe(false);
     expect(mockEditor.props.locale).toBe('en-US');
+  });
+
+  it('affiche Exporter en PDF avec canExportAsPdf', () => {
+    renderWeb(<DocumentEditorSurface canExportAsPdf />);
+
+    expect(item('Submenu')).toBeDefined();
+    expect(item('ExportPdf')).toBeDefined();
+    expect(item('Save')).toBeUndefined();
   });
 
   it('ajoute Enregistrer à un menu Fichier personnalisé', () => {
@@ -108,7 +121,9 @@ describe('DocumentEditorSurface', () => {
 
     expect(mockEditor.props.menu).toBe(false);
   });
+});
 
+describe('DocumentEditorSurface : enregistrement', () => {
   it('bloque Ctrl+S sans canExportAsWord', () => {
     renderWeb(<DocumentEditorSurface />);
     const editor = screen.getByTestId('docx-editor');

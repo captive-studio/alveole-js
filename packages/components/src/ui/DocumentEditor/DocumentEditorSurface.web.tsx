@@ -4,7 +4,7 @@ import { en } from '@docx-editor.dev/i18n/en';
 import { fr } from '@docx-editor.dev/i18n/fr';
 import { DocxEditor, type DocxEditorProps, type DocxEditorRef } from '@docx-editor.dev/react';
 import { useRef, useState } from 'react';
-import type { DocumentEditorMenuSection, DocumentEditorProps } from './DocumentEditor.types';
+import type { DocumentEditorMenuOptions, DocumentEditorMenuSection, DocumentEditorProps } from './DocumentEditor.types';
 import { DocumentEditorLoading } from './DocumentEditorLoading.web';
 
 import './DocumentEditorSurface.css';
@@ -12,29 +12,46 @@ import { DocumentEditorToolbar } from './DocumentEditorToolbar.web';
 
 const Menu = DocxEditor.Menu;
 
+// Icône « file_download » de l’éditeur, que le sous-menu Exporter reconstruit ne reçoit pas seul.
+const DOWNLOAD_ICON = [
+  'M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z',
+];
+
+type FileExports = { canExportAsWord: boolean; canExportAsPdf: boolean };
+
+function fileMenu(
+  fileActions: DocumentEditorMenuOptions['fileActions'],
+  { canExportAsWord, canExportAsPdf }: FileExports,
+) {
+  const showPageSetup = fileActions?.includes('pageSetup') ?? true;
+  const fileItems = [
+    canExportAsWord && <Menu.Save key="save" />,
+    canExportAsPdf && (
+      <Menu.Submenu key="export" labelKey="toolbar.export" paths={DOWNLOAD_ICON}>
+        <Menu.ExportPdf />
+      </Menu.Submenu>
+    ),
+    showPageSetup && <Menu.PageSetup key="pageSetup" />,
+  ].filter(Boolean);
+
+  return (
+    <Menu.File key="file" preset={false} hidden={fileItems.length === 0}>
+      {fileItems}
+    </Menu.File>
+  );
+}
+
 function editorMenu(
   menu: DocumentEditorProps['menu'],
   fileName: string | undefined,
-  canExportAsWord: boolean,
+  exports: FileExports,
 ): DocxEditorProps['menu'] {
   if (menu === false) return false;
 
   const { sections, fileActions } = typeof menu === 'object' ? menu : {};
   if (sections?.length === 0) return false;
 
-  const file = fileActions ? (
-    <Menu.File key="file" preset={false} hidden={!fileActions.includes('pageSetup') && !canExportAsWord}>
-      {canExportAsWord && <Menu.Save />}
-      {fileActions.includes('pageSetup') && <Menu.PageSetup />}
-    </Menu.File>
-  ) : (
-    <Menu.File key="file">
-      <Menu.Open hidden />
-      <Menu.Save hidden={!canExportAsWord} />
-      <Menu.Print hidden />
-      <Menu.ExportMarkdown hidden />
-    </Menu.File>
-  );
+  const file = fileMenu(fileActions, exports);
 
   const format = (
     <Menu.Format key="format">
@@ -112,6 +129,7 @@ export function DocumentEditorSurface({
   language = 'fr',
   document = 'blank',
   canExportAsWord = false,
+  canExportAsPdf = false,
   ...options
 }: DocumentEditorProps) {
   const themeMode = useColorMode();
@@ -139,7 +157,7 @@ export function DocumentEditorSurface({
           colorMode={colorMode ?? themeMode}
           {...EDITOR_LANGUAGES[language]}
           title=""
-          menu={editorMenu(menu, title, canExportAsWord)}
+          menu={editorMenu(menu, title, { canExportAsWord, canExportAsPdf })}
           mode="edit"
           fontNotice={false}
           renderTitleBarRight={() => <DocumentEditorToolbar />}

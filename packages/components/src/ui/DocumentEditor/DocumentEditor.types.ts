@@ -28,6 +28,8 @@ export type DocumentEditorProps = {
   colorMode?: 'light' | 'dark' | 'system';
   /** Ajoute Enregistrer (⌘/Ctrl+S) dans Fichier pour télécharger le .docx. Par défaut, false. */
   canExportAsWord?: boolean;
+  /** Ajoute Exporter en PDF dans Fichier. Par défaut, false. */
+  canExportAsPdf?: boolean;
   /** Avec `canExportAsWord`, reçoit le .docx à l’enregistrement au lieu de le télécharger. */
   onSave?: (document: ArrayBuffer) => void | Promise<void>;
 };
