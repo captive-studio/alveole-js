@@ -17,7 +17,7 @@ jobs:
     permissions:
       contents: write
     # Même conteneur que le job qui compare : un cliché pris ailleurs différerait à chaque run.
-    container: ghcr.io/captive-studio/node-ci-chromium:26.13.0@sha256:eaaae7ef828a144deca8c939bd0aecc07d406ee6f54a614cdb06ce029b3967cb
+    container: ghcr.io/captive-studio/node-ci-chromium:26.13.0@sha256:24b5c22d83afaab256801a8ff7d4f520796b44fb08fdba7091da40caf066369a
     env:
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
     steps:
