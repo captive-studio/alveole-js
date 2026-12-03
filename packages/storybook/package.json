@@ -1,6 +1,6 @@
 {
   "name": "@alveole/storybook",
-  "version": "2.0.0-alpha.45",
+  "version": "2.0.0-alpha.46",
   "description": "Catalog screens and helpers for Alveole stories and theme tokens.",
   "repository": {
     "type": "git",
