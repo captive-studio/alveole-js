@@ -13,6 +13,7 @@ export * from './DataTable';
 export * from './DateInput';
 export * from './DateRangeInput';
 export * from './Divider';
+export * from './DocumentEditor';
 export * from './DocumentViewer';
 export * from './DurationInput';
 export * from './EmptyState';

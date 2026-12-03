@@ -1,0 +1,71 @@
+/* Relie l’interface de l’éditeur au thème actif sans changer les couleurs de la page Word. */
+.alveole-document-editor .docx-editor,
+.alveole-document-editor .docx-editor.dark .docx-editor {
+  --doc-surface: var(--background-default-grey);
+  --doc-popover-bg: var(--background-default-grey);
+  --doc-card: var(--background-alt-grey);
+  --doc-bg: var(--background-alt-grey);
+  --doc-bg-subtle: var(--background-contrast-grey);
+  --doc-bg-hover: var(--background-default-grey-hover);
+  --doc-bg-input: var(--background-default-grey);
+  --doc-primary: var(--background-action-high-primary);
+  --doc-primary-hover: var(--background-action-high-primary-hover);
+  --doc-primary-light: var(--background-action-low-primary);
+  --doc-on-primary: var(--text-inverted-grey);
+  --doc-toggle-active-bg: var(--background-action-low-primary);
+  --doc-toggle-active-fg: var(--text-action-high-primary);
+  --doc-text: var(--text-default-grey);
+  --doc-popover-fg: var(--text-default-grey);
+  --doc-text-muted: var(--text-mention-grey);
+  --doc-text-subtle: var(--text-disabled-grey);
+  --doc-text-placeholder: var(--text-mention-grey);
+  --doc-border: var(--border-default-grey);
+  --doc-border-light: var(--border-default-grey);
+  --doc-border-dark: var(--border-contrast-grey);
+  --doc-border-input: var(--border-contrast-grey);
+  --doc-error: var(--text-default-error);
+  --doc-error-bg: var(--background-contrast-error);
+  --doc-focus-ring: var(--system-focus);
+}
+
+/* Ces commandes peuvent aussi apparaître dans le menu de débordement. */
+.alveole-document-editor [data-slot='review.editingMode'],
+.alveole-document-editor [data-slot='review.comments'] {
+  display: none;
+}
+
+.alveole-document-editor
+  :is(.docx-toolbar__group, .docx-toolbar__more-section):has([data-slot='format.painter'], [data-slot='format.clear']) {
+  display: none;
+}
+
+.alveole-document-editor
+  :has(> .alveole-document-editor-toolbar)
+  > .docx-toolbar:not(.alveole-document-editor-toolbar) {
+  display: none;
+}
+
+.alveole-document-editor .docx-toolbar {
+  min-block-size: 0;
+  padding-block: 8px;
+  border-radius: var(--radius-lg);
+  background-color: var(--background-contrast-grey);
+}
+
+.alveole-document-editor .docx-toolbar__colorsplit-bar {
+  position: absolute;
+  inset-block-end: 2px;
+  margin-top: 0;
+}
+
+.alveole-document-editor .docx-menubar [role='menu'] > [role='separator']:is(:first-child, :last-child) {
+  display: none;
+}
+
+/* Le sous-menu est positionné en fixed sur la fenêtre : un ancêtre transformé
+   (ScrollView de react-native-web) le décale. On l'ancre à son entrée de menu. */
+.alveole-document-editor .docx-menubar__submenu > .docx-menubar__submenu-panel {
+  position: absolute !important;
+  top: 0 !important;
+  left: 100% !important;
+}

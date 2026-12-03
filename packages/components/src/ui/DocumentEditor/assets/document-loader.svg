@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Chargement du document">
+<style>
+.line{stroke-dasharray:48;animation:draw 2.4s ease-in-out infinite}.l2{animation-delay:.15s}.l3{animation-delay:.3s}.pen{animation:float 2.4s ease-in-out infinite;transform-origin:111px 100px}.progress{stroke-dasharray:24 80;animation:load 1.4s ease-in-out infinite}@keyframes draw{0%,10%{stroke-dashoffset:48}50%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:48}}@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-6px)}}@keyframes load{from{stroke-dashoffset:24}to{stroke-dashoffset:-80}}@media(prefers-reduced-motion:reduce){.line,.pen,.progress{animation:none}}
+</style>
+<rect x="46" y="23" width="72" height="98" rx="9" fill="#64748b" opacity=".13"/>
+<path d="M43 16H86L110 40V105Q110 113 102 113H43Q35 113 35 105V24Q35 16 43 16Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<path d="M86 16V33Q86 40 93 40H110" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
+<g stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"><path d="M49 51H72M49 65H97M49 78H97M49 91H80"/></g>
+<path d="M49 51H72" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<g fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"><path class="line" d="M49 65H97"/><path class="line l2" d="M49 78H97"/><path class="line l3" d="M49 91H80"/></g>
+<g class="pen">
+  <circle cx="111" cy="100" r="19" fill="#2563eb"/>
+  <g transform="translate(98.5 87.5)" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 3a3.54 3.54 0 0 1 5 5L8 21l-5 1 1-5Z"/>
+    <path d="m14 5 5 5M4 17l4 4"/>
+  </g>
+</g>
+<path d="M40 137H120" stroke="#94a3b8" opacity=".25" stroke-width="4" stroke-linecap="round"/>
+<path class="progress" d="M40 137H120" stroke="#2563eb" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>
