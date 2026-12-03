@@ -24,7 +24,7 @@
   "dependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
     "eslint-config-expo": "58.0.4",
-    "eslint-plugin-sonarjs": "4.2.2"
+    "eslint-plugin-sonarjs": "4.2.3"
   },
   "devDependencies": {
     "eslint": "10.14.0"
