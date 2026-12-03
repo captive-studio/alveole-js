@@ -16,7 +16,7 @@ jobs:
       github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: [self-hosted]
-    container: ghcr.io/captive-studio/node-ci:26.13.0@sha256:e0bcbb2e4173c804879e01b0701f2412c451bcd8693f905b930f6fee708b5ef8
+    container: ghcr.io/captive-studio/node-ci:26.13.1@sha256:163467e0078d5512e26fdb16761e4492f0db28324f2498d361695d3091fbab3e
     permissions:
       contents: write
     steps:

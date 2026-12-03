@@ -16,7 +16,7 @@ jobs:
     name: Build and submit to TestFlight
     runs-on: [self-hosted]
     timeout-minutes: 60
-    container: ghcr.io/captive-studio/node-ci:26.13.0@sha256:e0bcbb2e4173c804879e01b0701f2412c451bcd8693f905b930f6fee708b5ef8
+    container: ghcr.io/captive-studio/node-ci:26.13.1@sha256:163467e0078d5512e26fdb16761e4492f0db28324f2498d361695d3091fbab3e
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
     steps:
