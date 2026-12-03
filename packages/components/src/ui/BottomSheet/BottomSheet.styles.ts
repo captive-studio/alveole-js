@@ -13,7 +13,8 @@ export const useStyles = makeStyles(({ spacing, text, color }) => ({
     marginTop: spacing('2W'),
   },
   contentFull: {
-    height: '100%',
+    flex: 1,
+    minHeight: 0,
   },
   header: {
     paddingLeft: spacing('2W'),
