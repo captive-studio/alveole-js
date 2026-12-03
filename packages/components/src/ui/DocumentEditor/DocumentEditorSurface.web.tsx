@@ -76,6 +76,7 @@ function editorMenu(
     <Menu.Insert key="insert" preset={false}>
       <Menu.ImageInsert />
       <Menu.Item slotId="insert.textBox" />
+      <Menu.Entry entry={{ kind: 'item', slot: 'table.insert', picker: 'tableGrid' }} />
     </Menu.Insert>
   );
 
