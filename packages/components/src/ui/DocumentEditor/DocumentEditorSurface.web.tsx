@@ -17,18 +17,30 @@ const DOWNLOAD_ICON = [
   'M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z',
 ];
 
-type FileExports = { canExportAsWord: boolean; canExportAsPdf: boolean };
+type FileExports = { canDownloadAsWord: boolean; canExportAsPdf: boolean; onExportPdf?: () => void };
+
+const DownloadIcon = () => (
+  <svg viewBox="0 -960 960 960" width={18} height={18} aria-hidden="true" focusable="false">
+    <path d={DOWNLOAD_ICON[0]} fill="currentColor" />
+  </svg>
+);
 
 function fileMenu(
   fileActions: DocumentEditorMenuOptions['fileActions'],
-  { canExportAsWord, canExportAsPdf }: FileExports,
+  { canDownloadAsWord, canExportAsPdf, onExportPdf }: FileExports,
 ) {
   const showPageSetup = fileActions?.includes('pageSetup') ?? true;
   const fileItems = [
-    canExportAsWord && <Menu.Save key="save" />,
+    canDownloadAsWord && <Menu.Save key="save" />,
     canExportAsPdf && (
       <Menu.Submenu key="export" labelKey="toolbar.export" paths={DOWNLOAD_ICON}>
-        <Menu.ExportPdf />
+        {onExportPdf ? (
+          <Menu.Row icon={<DownloadIcon />} onSelect={onExportPdf}>
+            PDF (.pdf)
+          </Menu.Row>
+        ) : (
+          <Menu.ExportPdf />
+        )}
       </Menu.Submenu>
     ),
     showPageSetup && <Menu.PageSetup key="pageSetup" />,
@@ -84,7 +96,7 @@ function editorMenu(
   };
 }
 
-// Sans canExportAsWord, le raccourci d’enregistrement de l’éditeur téléchargerait quand même le .docx.
+// Sans canDownloadAsWord, le raccourci d’enregistrement de l’éditeur téléchargerait quand même le .docx.
 function blockSaveShortcut(event: React.KeyboardEvent) {
   if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 's') {
     event.preventDefault();
@@ -92,49 +104,87 @@ function blockSaveShortcut(event: React.KeyboardEvent) {
   }
 }
 
+// « Enregistrer » télécharge le fichier : il s’appelle Télécharger. Sans onExport, l’export PDF
+// de l’éditeur échoue : son message renvoie vers onExport plutôt que vers un serveur Node.js.
 const EDITOR_LANGUAGES = {
-  fr: { i18n: fr, locale: 'fr-FR' },
-  en: { i18n: en, locale: 'en-US' },
+  fr: {
+    i18n: {
+      ...fr,
+      toolbar: {
+        ...fr.toolbar,
+        save: 'Télécharger',
+        exportPdfMissing: 'Pour exporter en PDF, passez une fonction onExport au composant DocumentEditor.',
+      },
+    },
+    locale: 'fr-FR',
+  },
+  en: {
+    i18n: {
+      ...en,
+      toolbar: {
+        ...en.toolbar,
+        save: 'Download',
+        exportPdfMissing: 'To export as PDF, pass an onExport function to the DocumentEditor component.',
+      },
+    },
+    locale: 'en-US',
+  },
 } as const;
 
-// Transmet le .docx à onSave, sans appel concurrent, et signale l’échec.
-function useDocumentSave(editor: React.RefObject<DocxEditorRef | null>, onSave: DocumentEditorProps['onSave']) {
-  const saving = useRef(false);
-  const [saveError, setSaveError] = useState(false);
+const ERROR_MESSAGES = {
+  fr: { save: 'Impossible d’enregistrer le document.', export: 'Impossible d’exporter le document.' },
+  en: { save: 'Could not save the document.', export: 'Could not export the document.' },
+} as const;
 
-  const save = async () => {
-    if (!onSave || saving.current) return;
-    saving.current = true;
-    setSaveError(false);
+type DocumentAction = (document: ArrayBuffer) => void | Promise<void>;
+
+// Passe le .docx à l’action, sans appel concurrent, et signale l’échec.
+function useDocumentAction(editor: React.RefObject<DocxEditorRef | null>, action: DocumentAction | undefined) {
+  const running = useRef(false);
+  const [failed, setFailed] = useState(false);
+
+  const run = async () => {
+    if (!action || running.current) return;
+    running.current = true;
+    setFailed(false);
 
     try {
       const bytes = await editor.current?.save();
-      if (bytes) await onSave(bytes);
+      if (bytes) await action(bytes);
     } catch {
-      setSaveError(true);
+      setFailed(true);
     } finally {
-      saving.current = false;
+      running.current = false;
     }
   };
 
-  return { save, saveError };
+  return { run: action ? () => void run() : undefined, failed };
+}
+
+function failedAction(saveFailed: boolean, exportFailed: boolean) {
+  if (saveFailed) return 'save';
+  if (exportFailed) return 'export';
+  return undefined;
 }
 
 export function DocumentEditorSurface({
   height,
   onSave,
+  onExport,
   menu,
   title,
   colorMode,
   language = 'fr',
   document = 'blank',
-  canExportAsWord = false,
+  canDownloadAsWord = false,
   canExportAsPdf = false,
   ...options
 }: DocumentEditorProps) {
   const themeMode = useColorMode();
   const editor = useRef<DocxEditorRef>(null);
-  const { save, saveError } = useDocumentSave(editor, onSave);
+  const saving = useDocumentAction(editor, onSave);
+  const exporting = useDocumentAction(editor, onExport);
+  const failure = failedAction(saving.failed, exporting.failed);
 
   return (
     <div
@@ -142,13 +192,9 @@ export function DocumentEditorSurface({
       lang={language}
       data-color-mode={colorMode}
       style={{ display: 'flex', flexDirection: 'column', minWidth: 0, width: '100%', height }}
-      onKeyDownCapture={canExportAsWord ? undefined : blockSaveShortcut}
+      onKeyDownCapture={canDownloadAsWord ? undefined : blockSaveShortcut}
     >
-      {saveError && (
-        <p role="alert">
-          {language === 'en' ? 'Could not save the document.' : 'Impossible d’enregistrer le document.'}
-        </p>
-      )}
+      {failure && <p role="alert">{ERROR_MESSAGES[language][failure]}</p>}
       <div style={{ flex: 1, minHeight: 0 }}>
         <DocxEditor
           {...options}
@@ -157,12 +203,12 @@ export function DocumentEditorSurface({
           colorMode={colorMode ?? themeMode}
           {...EDITOR_LANGUAGES[language]}
           title=""
-          menu={editorMenu(menu, title, { canExportAsWord, canExportAsPdf })}
+          menu={editorMenu(menu, title, { canDownloadAsWord, canExportAsPdf, onExportPdf: exporting.run })}
           mode="edit"
           fontNotice={false}
           renderTitleBarRight={() => <DocumentEditorToolbar />}
           loadingIndicator={<DocumentEditorLoading language={language} />}
-          onSave={onSave ? () => void save() : undefined}
+          onSave={saving.run}
         />
       </div>
     </div>

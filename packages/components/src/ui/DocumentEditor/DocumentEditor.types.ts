@@ -26,10 +26,12 @@ export type DocumentEditorProps = {
   menu?: boolean | DocumentEditorMenuOptions;
   /** Par défaut, suit le thème Alvéole actif. */
   colorMode?: 'light' | 'dark' | 'system';
-  /** Ajoute Enregistrer (⌘/Ctrl+S) dans Fichier pour télécharger le .docx. Par défaut, false. */
-  canExportAsWord?: boolean;
-  /** Ajoute Exporter en PDF dans Fichier. Par défaut, false. */
+  /** Ajoute Télécharger (⌘/Ctrl+S) dans Fichier pour télécharger le .docx. Par défaut, false. */
+  canDownloadAsWord?: boolean;
+  /** Ajoute Exporter › PDF dans Fichier. Par défaut, false. */
   canExportAsPdf?: boolean;
-  /** Avec `canExportAsWord`, reçoit le .docx à l’enregistrement au lieu de le télécharger. */
+  /** Lancée au clic sur Exporter › PDF, avec le .docx. Fait l’export PDF (côté serveur ou navigateur). */
+  onExport?: (document: ArrayBuffer) => void | Promise<void>;
+  /** Avec `canDownloadAsWord`, reçoit le .docx via Télécharger au lieu de le télécharger. */
   onSave?: (document: ArrayBuffer) => void | Promise<void>;
 };

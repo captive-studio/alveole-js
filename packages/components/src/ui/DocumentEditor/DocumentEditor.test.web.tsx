@@ -5,7 +5,7 @@ import { DocumentEditor } from './DocumentEditor.web';
 import { DocumentEditorSurface } from './DocumentEditorSurface.web';
 import { DocumentEditorToolbar } from './DocumentEditorToolbar.web';
 
-type MenuElement = ReactElement<{ children?: ReactNode; hidden?: boolean }>;
+type MenuElement = ReactElement<{ children?: ReactNode; hidden?: boolean; onSelect?: () => void }>;
 
 type EditorProps = Record<string, unknown> & {
   ref?: React.Ref<{ save: () => Promise<ArrayBuffer | null> }>;
@@ -86,23 +86,45 @@ describe('DocumentEditorSurface : menu', () => {
     expect(mockEditor.props.locale).toBe('fr-FR');
   });
 
-  it('affiche Enregistrer avec canExportAsWord', () => {
-    renderWeb(<DocumentEditorSurface canExportAsWord language="en" />);
+  it('affiche Télécharger avec canDownloadAsWord', () => {
+    renderWeb(<DocumentEditorSurface canDownloadAsWord language="en" />);
 
     expect(item('Save')).toBeDefined();
     expect(mockEditor.props.locale).toBe('en-US');
   });
 
-  it('affiche Exporter en PDF avec canExportAsPdf', () => {
+  it('sans onExport, garde l’export PDF de l’éditeur et son message renvoie vers onExport', () => {
     renderWeb(<DocumentEditorSurface canExportAsPdf />);
 
     expect(item('Submenu')).toBeDefined();
     expect(item('ExportPdf')).toBeDefined();
     expect(item('Save')).toBeUndefined();
+    expect(mockEditor.props.i18n).toMatchObject({ toolbar: { exportPdfMissing: expect.stringContaining('onExport') } });
   });
 
-  it('ajoute Enregistrer à un menu Fichier personnalisé', () => {
-    renderWeb(<DocumentEditorSurface canExportAsWord menu={{ sections: ['file'], fileActions: [] }} />);
+  it('avec onExport, lui passe le .docx au clic sur PDF', async () => {
+    const bytes = new ArrayBuffer(4);
+    const onExport = jest.fn();
+    mockEditor.save.mockResolvedValue(bytes);
+    renderWeb(<DocumentEditorSurface canExportAsPdf onExport={onExport} />);
+
+    expect(item('ExportPdf')).toBeUndefined();
+    await act(async () => item('Row')?.props.onSelect?.());
+
+    expect(onExport).toHaveBeenCalledWith(bytes);
+  });
+
+  it('signale l’échec de l’export', async () => {
+    mockEditor.save.mockRejectedValue(new Error('échec'));
+    renderWeb(<DocumentEditorSurface canExportAsPdf onExport={jest.fn()} />);
+
+    await act(async () => item('Row')?.props.onSelect?.());
+
+    expect(screen.getByRole('alert').textContent).toBe('Impossible d’exporter le document.');
+  });
+
+  it('ajoute Télécharger à un menu Fichier personnalisé', () => {
+    renderWeb(<DocumentEditorSurface canDownloadAsWord menu={{ sections: ['file'], fileActions: [] }} />);
 
     expect(item('Save')).toBeDefined();
     expect(item('PageSetup')).toBeUndefined();
@@ -124,7 +146,7 @@ describe('DocumentEditorSurface : menu', () => {
 });
 
 describe('DocumentEditorSurface : enregistrement', () => {
-  it('bloque Ctrl+S sans canExportAsWord', () => {
+  it('bloque Ctrl+S sans canDownloadAsWord', () => {
     renderWeb(<DocumentEditorSurface />);
     const editor = screen.getByTestId('docx-editor');
 
@@ -132,8 +154,8 @@ describe('DocumentEditorSurface : enregistrement', () => {
     expect(fireEvent.keyDown(editor, { key: 'a', ctrlKey: true })).toBe(true);
   });
 
-  it('laisse passer Ctrl+S avec canExportAsWord', () => {
-    renderWeb(<DocumentEditorSurface canExportAsWord />);
+  it('laisse passer Ctrl+S avec canDownloadAsWord', () => {
+    renderWeb(<DocumentEditorSurface canDownloadAsWord />);
 
     expect(fireEvent.keyDown(screen.getByTestId('docx-editor'), { key: 's', metaKey: true })).toBe(true);
   });
