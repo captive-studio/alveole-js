@@ -8,3 +8,11 @@ test("pose le lavis de survol du lien d'identite en classe Tamagui", () => {
 
   expect(container.querySelector('a-pressable')?.className).toMatch(/_b-/);
 });
+
+test('affiche le contenu central entre identite et droite', () => {
+  const { getByText } = renderWeb(
+    <Header logo={null} title="Titre" center={<span>Milieu</span>} right={<span>Droite</span>} />,
+  );
+
+  expect(getByText('Milieu').compareDocumentPosition(getByText('Droite'))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+});

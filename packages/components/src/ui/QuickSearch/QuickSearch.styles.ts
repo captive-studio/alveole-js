@@ -1,10 +1,7 @@
 import { makeStyles } from '@alveole/theme';
 
-// Les mesures d'un SidebarItem : son fond commence a 20 px du bord gauche (12 + 8), s'arrete a
-// 12 px du bord droit, et son icone est 8 px plus loin, sur 32 px de haut. Le champ ferme s'y
-// aligne, bordure de 1 px comprise.
-const MARGE_GAUCHE_ITEM = 20;
-const MARGE_DROITE_ITEM = 12;
+// Les mesures d'un SidebarItem : icone 8 px apres le bord, sur 32 px de haut, bordure de 1 px
+// comprise. Le champ n'a aucune marge : c'est a l'appelant de le placer.
 const RETRAIT_ICONE = 7;
 const HAUTEUR_ITEM = 32;
 const HAUTEUR_ITEM_MOBILE = 56;
@@ -16,9 +13,6 @@ export const useStyles = makeStyles(({ color, spacing, radius, text }) => ({
     alignItems: 'center',
     gap: spacing('1W'),
     height: HAUTEUR_ITEM,
-    marginLeft: MARGE_GAUCHE_ITEM,
-    marginRight: MARGE_DROITE_ITEM,
-    marginBottom: spacing('1W'),
     paddingHorizontal: RETRAIT_ICONE,
     borderWidth: 1,
     borderRadius: radius('lg'),
@@ -26,11 +20,11 @@ export const useStyles = makeStyles(({ color, spacing, radius, text }) => ({
     // Comme un TextInput, le champ ferme reste blanc sur un fond teinte (barre, Sidebar).
     backgroundColor: color.light.background['default-grey'],
     cursor: 'pointer',
+    // Serre par ses voisins, le champ rogne son contenu plutot que de passer dessous.
+    overflow: 'hidden',
   },
   // Sur mobile, un SidebarItem prend toute la largeur, sur 56 px, icone de 24 px a 16 px du bord.
   triggerMobile: {
-    marginLeft: 0,
-    marginRight: 0,
     height: HAUTEUR_ITEM_MOBILE,
     paddingHorizontal: 15,
     borderRadius: 10,

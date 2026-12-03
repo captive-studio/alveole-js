@@ -12,11 +12,13 @@ export type HeaderProps = {
   title?: string;
   /** Contenu libre affiché à droite (navigation, boutons, etc.). */
   right?: React.ReactNode;
+  /** Contenu centré sur toute la largeur de l'en-tête (recherche, action principale). */
+  center?: React.ReactNode;
   /** Lien vers lequel le logo et le titre redirigent. `null` pour désactiver le lien. Défaut : "/". */
   homeHref?: (Href & string) | null;
 };
 
-export const Header = ({ logo, title, right, homeHref = '/' }: HeaderProps) => {
+export const Header = ({ logo, title, right, center, homeHref = '/' }: HeaderProps) => {
   const styles = useStyles();
 
   const identity = (
@@ -29,18 +31,21 @@ export const Header = ({ logo, title, right, homeHref = '/' }: HeaderProps) => {
   return (
     <Box tag="header" style={styles.container}>
       <Box style={styles.inner}>
-        {homeHref != null ? (
-          <A
-            href={homeHref}
-            style={styles.identityLink}
-            backgroundColor={{ hover: styles.identityLinkHover.backgroundColor }}
-          >
-            {identity}
-          </A>
-        ) : (
-          identity
-        )}
-        {right != null && <Box style={styles.right}>{right}</Box>}
+        <Box style={styles.left}>
+          {homeHref != null ? (
+            <A
+              href={homeHref}
+              style={styles.identityLink}
+              backgroundColor={{ hover: styles.identityLinkHover.backgroundColor }}
+            >
+              {identity}
+            </A>
+          ) : (
+            identity
+          )}
+        </Box>
+        {center != null && <Box style={styles.center}>{center}</Box>}
+        <Box style={styles.right}>{right}</Box>
       </Box>
     </Box>
   );

@@ -1,5 +1,11 @@
-import { makeStyles } from '@alveole/theme';
+import { Grilles, makeStyles } from '@alveole/theme';
 import { Platform } from 'react-native';
+
+// react-native-web pose min-width: 0 sur chaque View : sans plancher, un côté rétrécit sous son
+// contenu et le centre passe par-dessus.
+const cote = { flexGrow: 1, flexBasis: 0, minWidth: 'max-content' } as const;
+
+const ligne = { display: 'flex', flexDirection: 'row', alignItems: 'center' } as const;
 
 export const useStyles = makeStyles(({ color, text, spacing, spacingValue, radius, isVariant }) => ({
   container: {
@@ -15,9 +21,7 @@ export const useStyles = makeStyles(({ color, text, spacing, spacingValue, radiu
     width: '100%',
   },
   inner: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
+    ...ligne,
     justifyContent: 'space-between',
     height: isVariant('mobile') ? spacingValue('8W') - spacingValue('1W') : spacingValue('8W'),
     gap: spacing('3W'),
@@ -25,9 +29,7 @@ export const useStyles = makeStyles(({ color, text, spacing, spacingValue, radiu
     paddingRight: spacing('2W'),
   },
   identity: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
+    ...ligne,
     gap: spacing('1W'),
   },
   // Le lien d'identité est cliquable sans rien qui le dise : le lavis neutre au survol lui
@@ -48,9 +50,22 @@ export const useStyles = makeStyles(({ color, text, spacing, spacingValue, radiu
     color: color.light.text['title-grey'],
     display: isVariant('mobile') ? ('none' as const) : ('flex' as const),
   },
+  // Les deux côtés se partagent l'espace à parts égales : le centre reste au milieu de
+  // l'en-tête, quelle que soit la largeur du titre ou des actions.
+  left: {
+    ...ligne,
+    ...cote,
+  },
+  center: {
+    ...ligne,
+    gap: spacing('1W'),
+    flexShrink: 1,
+    flexBasis: Grilles['8 colonnes'],
+    minWidth: 0,
+  },
   right: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
+    ...ligne,
+    justifyContent: 'flex-end',
+    ...cote,
   },
 }));
