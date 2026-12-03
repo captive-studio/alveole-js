@@ -2,13 +2,15 @@ import { Animated } from 'react-native';
 import type { SpinnerProps } from './Spinner.shared';
 import { useSpinner } from './useSpinner';
 
-export const Spinner = ({ style, ...props }: SpinnerProps) => {
+export const Spinner = ({ style, accessibilityLabel = 'Chargement', ...props }: SpinnerProps) => {
   const { styles, spin, visible, px, strokeWidth } = useSpinner(props, false);
 
   if (!visible) return null;
 
   return (
     <Animated.View
+      role="progressbar"
+      aria-label={accessibilityLabel}
       style={[
         {
           width: px,
