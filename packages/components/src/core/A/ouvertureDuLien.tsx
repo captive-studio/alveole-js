@@ -1,6 +1,7 @@
 import { Href } from 'expo-router';
 import { openBrowserAsync } from 'expo-web-browser';
-import { Platform, Text } from 'react-native';
+import { Platform } from 'react-native';
+import { Typography } from '../Typography';
 
 export type CibleDuLien = '_self' | '_blank' | '_parent' | '_top';
 
@@ -29,7 +30,7 @@ export const ouvertureDuLien = (href: Href & string, target?: CibleDuLien) => {
 
 // Lu par les lecteurs d'écran, invisible à l'écran.
 const TexteMasque = ({ children }: { children: string }) => (
-  <Text
+  <Typography
     style={{
       position: 'absolute',
       width: 1,
@@ -41,5 +42,5 @@ const TexteMasque = ({ children }: { children: string }) => (
     }}
   >
     {children}
-  </Text>
+  </Typography>
 );
