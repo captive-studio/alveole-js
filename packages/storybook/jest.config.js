@@ -26,6 +26,7 @@ const moduleNameMapper = {
   '^react-native-keyboard-controller$': '<rootDir>/__tests__/stubs/passthrough.js',
   '^@/assets/(.*)$': '<rootDir>/__tests__/stubs/asset.js',
   '\\.css$': '<rootDir>/__tests__/stubs/style.js',
+  '\\.svg$': '<rootDir>/__tests__/stubs/asset.js',
 };
 
 // `watchPlugins` vient du preset Expo mais n'est pas une option de projet : Jest la refuse

@@ -12,5 +12,5 @@
     "tsBuildInfoFile": ".tsbuildinfo",
     "types": ["jest"]
   },
-  "include": ["src"]
+  "include": ["src", "../components/src/globals.ts"]
 }
