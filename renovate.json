@@ -1,9 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "github>captive-studio/renovate-config:library",
-    "github>captive-studio/renovate-config//preset/expo"
-  ],
+  "extends": ["github>captive-studio/renovate-config:library", "github>captive-studio/renovate-config//preset/expo"],
   "packageRules": [
     {
       "matchFileNames": ["tools/compact-icons/**"],
