@@ -19,6 +19,6 @@ export type QuickSearchProps<R extends QuickSearchResult> = {
   /** Affiche quand la saisie ne donne rien ; tant que `loading`, rien n'est affiche. */
   emptyLabel?: string;
   loading?: boolean;
-  /** Le champ ferme suit un SidebarItem ; hors d'une Sidebar, l'appelant reprend ses marges. */
+  /** Le champ ferme n'a aucune marge : l'appelant le place. */
   style?: StyleProp<ViewStyle>;
 };

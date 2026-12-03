@@ -1,8 +1,10 @@
 import { useTheme } from '@alveole/theme';
+import { useState } from 'react';
 import { Box } from '../../core/Box';
 import { Typography } from '../../core/Typography';
 import { Story } from '../../type/Story';
 import { Button } from '../Button';
+import { QuickSearch } from '../QuickSearch';
 import { Header } from './Header';
 import { useStyles } from './Header.styles';
 
@@ -56,5 +58,28 @@ export const SansContenuDroite = () => <Header logo={<LogoPlaceholder />} title=
 export const MobileSimple = () => (
   <Header logo={<LogoPlaceholder />} right={<Button variant="tertiary" title="≡" size="sm" onPress={() => {}} />} />
 );
+
+export const AvecRechercheAuCentre = () => {
+  const [q, setQ] = useState('');
+  return (
+    <Header
+      logo={<LogoPlaceholder />}
+      title="Nom de l'app"
+      center={
+        <>
+          <QuickSearch
+            value={q}
+            onChangeText={setQ}
+            placeholder="Rechercher"
+            results={[]}
+            onSelect={() => {}}
+            style={{ flex: 1 }}
+          />
+          <Button variant="primary" title="Créer" leading="Plus" size="sm" onPress={() => {}} />
+        </>
+      }
+    />
+  );
+};
 
 export * as Sources from './Header.stories.sources';
