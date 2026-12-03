@@ -4,7 +4,7 @@ import ts from 'typescript';
 
 const rootDir = process.cwd();
 
-const STORIES_EXTENSIONS = ['.stories.tsx', '.stories.ts'];
+const STORIES_EXTENSIONS = ['.stories.tsx', '.stories.ts', '.stories.web.tsx'];
 
 async function findStoryFiles(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -166,7 +166,7 @@ async function main() {
 
     if (stories.length === 0) continue;
 
-    const outputPath = filePath.replace(/\.stories\.(tsx|ts)$/, '.stories.sources.ts');
+    const outputPath = filePath.replace(/\.stories(\.web)?\.tsx?$/, '$1.stories.sources.ts');
     const output = buildOutput(stories, filePath);
 
     const previous = await fs.readFile(outputPath, 'utf8').catch(error => {
