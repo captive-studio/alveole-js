@@ -65,11 +65,6 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
   if (isCanonical) {
     return { type: 'sourceFile', filePath: require.resolve(moduleName, { paths: [projectRoot] }) };
   }
-  // Le moteur DOCX ESM embarque un await au niveau du module pour HarfBuzz.
-  // Metro enveloppe les modules dans des fonctions synchrones ; utiliser l’entrée CommonJS publiée.
-  if (platform === 'web' && /^@docx-editor\.dev\/core(?:$|\/)/.test(moduleName)) {
-    return context.resolveRequest({ ...context, isESMImport: false }, moduleName, platform);
-  }
   return context.resolveRequest(context, moduleName, platform);
 };
 

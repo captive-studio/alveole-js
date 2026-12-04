@@ -2,10 +2,11 @@ import { useColorMode } from '@alveole/theme';
 import '@docx-editor.dev/core/styles/editor.css';
 import { en } from '@docx-editor.dev/i18n/en';
 import { fr } from '@docx-editor.dev/i18n/fr';
-import { DocxEditor, type DocxEditorProps, type DocxEditorRef } from '@docx-editor.dev/react';
+import type { DocxEditorProps, DocxEditorRef } from '@docx-editor.dev/react';
 import { useRef, useState } from 'react';
 import type { DocumentEditorMenuOptions, DocumentEditorMenuSection, DocumentEditorProps } from './DocumentEditor.types';
 import { DocumentEditorLoading } from './DocumentEditorLoading.web';
+import { DocxEditor } from './docxEditorReact.web';
 
 import './DocumentEditorSurface.css';
 import { DocumentEditorToolbar } from './DocumentEditorToolbar.web';
