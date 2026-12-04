@@ -20,14 +20,12 @@ export type ScreenZoneProps = {
  * directement au contenu ; une <section> sans nom accessible n'en est pas un, d'où <main>.
  */
 export const ScreenZone = ({ children, largeur }: ScreenZoneProps) => {
-  const { isVariant, spacingValue } = useTheme();
+  const { externalPadding, isVariant, spacingValue } = useTheme();
 
-  // Les marges d'une page de documentation valent le double du padding qu'`externalPadding`
-  // pose dans une application cliente : la page n'a que du texte à porter. Sur un téléphone
-  // il n'y a plus de vide à répartir, et la même bascule que le thème rend la largeur à la
-  // lecture plutôt qu'aux côtés.
+  // Sur mobile, la page suit la marge extérieure du thème, comme une application cliente.
+  // Au-delà, ses marges valent le double d'`externalPadding` : la page n'a que du texte à porter.
   const marge = isVariant('mobile')
-    ? { cote: spacingValue('3W'), haut: spacingValue('6W') }
+    ? { cote: externalPadding(), haut: spacingValue('6W') }
     : { cote: spacingValue('6W'), haut: spacingValue('12W') };
 
   return (
