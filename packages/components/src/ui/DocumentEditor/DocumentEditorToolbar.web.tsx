@@ -1,6 +1,6 @@
-import { DocxEditor } from '@docx-editor.dev/react';
 import { useCallback, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { DocxEditor } from './docxEditorReact.web';
 
 const Toolbar = DocxEditor.Toolbar;
 
