@@ -37,3 +37,9 @@ Un provider qui porte une décision propre à l'application (mise à jour forcé
 droits d'accès aux liens, balises de page). L'application le compose elle-même,
 sous la pile obligatoire.
 _Éviter_ : provider optionnel.
+
+**Marge extérieure** :
+L'espace horizontal entre le bord de l'écran et le contenu : 16 px sur mobile,
+24 px au-delà dans une application. Tout élément collé au bord de l'écran la
+respecte sur mobile, pages du catalogue comprises.
+_Éviter_ : padding externe, gouttière, marge de page.

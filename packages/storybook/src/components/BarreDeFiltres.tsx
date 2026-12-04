@@ -33,8 +33,10 @@ export const BarreDeFiltres = ({
   indicateurChoisi,
   onIndicateur,
 }: BarreDeFiltresProps) => {
-  const { isVariant, spacingValue } = useTheme();
-  const marge = isVariant('mobile') ? spacingValue('3W') : 0;
+  const { externalPadding, isVariant } = useTheme();
+  const marge = isVariant('mobile') ? externalPadding() : 0;
+  // Sur le web, externalPadding est une variable CSS : la négation passe par calc().
+  const margeNegative = typeof marge === 'number' ? -marge : `calc(-1 * ${marge})`;
   const [menuOuvert, setMenuOuvert] = React.useState<'tags' | 'indicateurs' | null>(null);
 
   const deroule = (menu: 'tags' | 'indicateurs') => ({
@@ -50,7 +52,7 @@ export const BarreDeFiltres = ({
       showsHorizontalScrollIndicator={false}
       // La zone défile jusqu'aux bords ; seuls le premier et le dernier contrôle
       // gardent la marge de ScreenZone, à l'intérieur du contenu défilant.
-      style={{ marginHorizontal: -marge, flexGrow: 0, flexShrink: 0 }}
+      style={{ marginHorizontal: margeNegative, flexGrow: 0, flexShrink: 0 }}
       contentInsetAdjustmentBehavior="never"
       contentContainerStyle={{ flexDirection: 'row', gap: 8, alignItems: 'center', paddingHorizontal: marge }}
     >

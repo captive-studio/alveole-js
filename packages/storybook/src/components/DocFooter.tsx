@@ -2,7 +2,7 @@ import { ALVEOLE_COMPONENTS_VERSION, Box, Typography } from '@alveole/components
 import { Spacings, useTheme } from '@alveole/theme';
 
 export const DocFooter = () => {
-  const { color, text } = useTheme();
+  const { color, externalPadding, text } = useTheme();
   return (
     // Repère de pied de page : sans lui, ce bloc reste hors de tout repère, seule zone de
     // la coquille que le repère principal ne couvre pas.
@@ -13,8 +13,8 @@ export const DocFooter = () => {
         borderTopColor: color.light.border['default-grey'],
         paddingTop: Spacings['3V'],
         paddingBottom: Spacings['3V'],
-        paddingLeft: Spacings['3W'],
-        paddingRight: Spacings['3W'],
+        paddingLeft: externalPadding(),
+        paddingRight: externalPadding(),
         display: 'flex',
         alignItems: 'center',
       }}
