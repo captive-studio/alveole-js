@@ -121,13 +121,13 @@ test.describe('sur un écran large', () => {
   });
 });
 
-// 48 px de chaque côté sur un téléphone, c'est un quart de la page rendu au vide.
+// Sur un téléphone, la page suit la marge extérieure du thème : 16 px de chaque côté.
 test('resserre les marges de la page sur un téléphone', async ({ page }) => {
   await ouvrirLaFicheEn(page, 375);
 
   const { enveloppe } = await miseEnPage(page);
 
-  expect(enveloppe).toEqual({ tag: 'main', gauche: '24px', droite: '24px', haut: '48px' });
+  expect(enveloppe).toEqual({ tag: 'main', gauche: '16px', droite: '16px', haut: '48px' });
 });
 
 // Tamagui v2 remet la police de l'app sur chaque vue : le lien brut d'une entrée héritait
