@@ -387,8 +387,8 @@ importers:
         specifier: 2.43.0
         version: 2.43.0(@napi-rs/canvas@1.1.0)
       '@docx-editor.dev/i18n':
-        specifier: 2.42.1
-        version: 2.42.1
+        specifier: 2.43.0
+        version: 2.43.0
       '@docx-editor.dev/react':
         specifier: 2.42.1
         version: 2.42.1(@docx-editor.dev/core@2.43.0(@napi-rs/canvas@1.1.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -1232,9 +1232,6 @@ packages:
         optional: true
       yjs:
         optional: true
-
-  '@docx-editor.dev/i18n@2.42.1':
-    resolution: {integrity: sha512-WXoRmhg0uGJasvglR8pV5pYNdWjG6PoAEmTxAAyrYJIbfEPuQ/xOzrI1KdX56ogvBec3ymqP9oqxfvanEp+nsg==}
 
   '@docx-editor.dev/i18n@2.43.0':
     resolution: {integrity: sha512-y289QqSeYr+6GzmbVfXUbl5viDTsxfeNJ9tO08vPaJZD9ORSyIVKQzYQkzLrWwhasRbkDSuISH4+oNlVoqFnTw==}
@@ -9228,14 +9225,12 @@ snapshots:
     transitivePeerDependencies:
       - '@napi-rs/canvas'
 
-  '@docx-editor.dev/i18n@2.42.1': {}
-
   '@docx-editor.dev/i18n@2.43.0': {}
 
   '@docx-editor.dev/react@2.42.1(@docx-editor.dev/core@2.43.0(@napi-rs/canvas@1.1.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@docx-editor.dev/core': 2.43.0(@napi-rs/canvas@1.1.0)
-      '@docx-editor.dev/i18n': 2.42.1
+      '@docx-editor.dev/i18n': 2.43.0
       '@radix-ui/react-select': 2.4.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       class-variance-authority: 0.7.1
       clsx: 2.1.1
