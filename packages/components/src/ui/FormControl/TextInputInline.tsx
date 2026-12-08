@@ -84,7 +84,7 @@ export const TextInputInline = React.forwardRef<TextInputElement, TextInputProps
         ref={ref}
         id={inputProps.id ?? fieldId}
         aria-required={required}
-        style={inputTextStyle(styles, { resize })}
+        style={inputTextStyle(styles, { resize, startAdornment })}
         readOnly={readOnly === true}
         editable={editable}
         onFocus={champ.handleFocus}

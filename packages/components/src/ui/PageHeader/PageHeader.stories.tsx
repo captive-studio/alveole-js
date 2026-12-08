@@ -1,4 +1,4 @@
-import { Spacings } from '@alveole/theme';
+import { Spacings, useTheme } from '@alveole/theme';
 import React from 'react';
 import { Box } from '../../core/Box';
 import { Story } from '../../type/Story';
@@ -93,6 +93,7 @@ const FiltreMenu = (props: {
 );
 
 export const WithFilters = () => {
+  const { color } = useTheme();
   const [recherche, setRecherche] = React.useState('');
   const [ouvert, setOuvert] = React.useState<string | null>(null);
   const [choix, setChoix] = React.useState<Record<string, string | undefined>>({});
@@ -111,7 +112,7 @@ export const WithFilters = () => {
                 placeholder="Rechercher"
                 startAdornment={
                   <Box style={{ paddingLeft: Spacings['1W'] }}>
-                    <LucideIcon name="Search" size="sm" />
+                    <LucideIcon name="Search" size="sm" color={color.text.inverse.muted} />
                   </Box>
                 }
               />
