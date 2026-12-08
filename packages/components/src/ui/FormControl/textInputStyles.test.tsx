@@ -57,6 +57,14 @@ it('garde la bordure de repos hors focus et hors validation', async () => {
   expect((await cadre({})).borderColor).toBe((await styles()).inputInner.borderColor);
 });
 
+// Sans ce rapprochement, la loupe d'un champ de recherche flotte loin de la saisie.
+it('rapproche la saisie d un ornement de debut', async () => {
+  const texte = async (startAdornment?: string) =>
+    StyleSheet.flatten((await renderHook(() => inputTextStyle(useStyles(), { startAdornment }))).result.current);
+  expect((await texte('loupe'))?.paddingLeft).toBe(0);
+  expect((await texte())?.paddingLeft).not.toBe(0);
+});
+
 // Sans `resize`, le champ garde le comportement de la plateforme.
 it('transmet la poignee de redimensionnement au champ', async () => {
   const texte = async (resize?: 'vertical') =>

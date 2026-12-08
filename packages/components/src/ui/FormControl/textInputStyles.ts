@@ -21,11 +21,8 @@ export type InputFrameState = FieldBorderState & {
  * meme cadre : sans ce point unique, la modale et la saisie inline divergeraient au premier
  * ajustement.
  *
- * Les deux annulations de rembourrage liees aux ornements n'ont aucun effet visible, le
- * cadre portant deja `padding: 0` et le retrait reel vivant sur le champ enfant, ou il
- * suit l'echelle de controle (`control('md').paddingInline`, 12 desktop / 16 mobile). Elles
- * sont conservees telles quelles : les retirer ne changerait rien, les corriger
- * deplacerait le texte de tous les champs a ornement. Cf. le test qui fige ce constat.
+ * Les annulations de rembourrage liees aux ornements n'ont aucun effet visible : le cadre
+ * porte deja `padding: 0`, le retrait reel vit sur le champ enfant (cf. `inputTextStyle`).
  */
 export const inputFrameStyle = (styles: Styles, state: InputFrameState) => ({
   ...styles.inputInner,
@@ -35,9 +32,17 @@ export const inputFrameStyle = (styles: Styles, state: InputFrameState) => ({
   ...(state.startAdornment ? { paddingLeft: 0 } : {}),
 });
 
-/** Le texte reste aligne a gauche : seul le champ nombre, encadre de ses pas, le centre lui-meme. */
-export const inputTextStyle = (styles: Styles, { resize }: Pick<TextInputProps, 'resize'>) =>
+/**
+ * Le texte reste aligne a gauche : seul le champ nombre, encadre de ses pas, le centre lui-meme.
+ * Derriere un ornement de debut, le retrait de controle (12 / 16 px) eloignerait la saisie de
+ * l'icone : il tombe a 0, le `gap` 1W du cadre suffisant.
+ */
+export const inputTextStyle = (
+  styles: Styles,
+  { resize, startAdornment }: Pick<TextInputProps, 'resize' | 'startAdornment'>,
+) =>
   versStyleNatif<StyleProp<TextStyle>>({
     ...styles.input,
+    ...(startAdornment ? { paddingLeft: 0 } : {}),
     ...(resize ? { resize } : {}),
   });

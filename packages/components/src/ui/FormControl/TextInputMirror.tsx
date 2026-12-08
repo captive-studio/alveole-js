@@ -42,7 +42,7 @@ export const TextInputMirror = React.forwardRef<TextInputElement, TextInputMirro
         <ReactNativeTextInput
           ref={ref}
           id={inputProps.id ?? fieldId}
-          style={inputTextStyle(styles, {})}
+          style={inputTextStyle(styles, { startAdornment })}
           readOnly
           editable={false}
           focusable={false}

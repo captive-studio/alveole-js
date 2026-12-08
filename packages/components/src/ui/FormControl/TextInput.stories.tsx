@@ -1,5 +1,8 @@
+import { Spacings, useTheme } from '@alveole/theme';
 import { useState } from 'react';
+import { Box } from '../../core/Box';
 import { Story } from '../../type';
+import { LucideIcon } from '../LucideIcon';
 import { FormControl } from './FormControl';
 import { useStyles } from './FormControl.styles';
 import { TextInput } from './TextInput';
@@ -37,6 +40,22 @@ export const MotDePasse = () => (
     <TextInput type="password" placeholder="Votre mot de passe" />
   </FormControl>
 );
+
+export const Recherche = () => {
+  const { color } = useTheme();
+  return (
+    <FormControl label="Recherche">
+      <TextInput
+        placeholder="Rechercher..."
+        startAdornment={
+          <Box style={{ paddingLeft: Spacings['1W'] }}>
+            <LucideIcon name="Search" size="sm" color={color.text.inverse.muted} />
+          </Box>
+        }
+      />
+    </FormControl>
+  );
+};
 
 export const NonModifiable = () => (
   <FormControl label="Adresse email">
