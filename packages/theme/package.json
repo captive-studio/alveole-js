@@ -26,7 +26,7 @@
     "esbuild": "0.28.2",
     "eslint": "10.14.0",
     "react": "19.3.0",
-    "react-native": "0.88.1"
+    "react-native": "0.88.2"
   },
   "peerDependencies": {
     "@tamagui/core": "^3.0.0",
