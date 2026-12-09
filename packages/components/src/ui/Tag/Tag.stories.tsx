@@ -8,6 +8,7 @@ export default {
   tags: ['ui'],
   experimental: false,
   figmaURL: 'https://www.figma.com/design/xJz8Z6vfrnZPKTtRbuT2W8/Alveole---Composants?node-id=1002-8509',
+  shortDescription: 'Étiquette descriptive, sélectionnable ou supprimable, avec icône optionnelle.',
   description:
     "Étiquette grise et descriptive. `selected` marque un tag actif, `closable` et `onClose` ajoutent une croix de suppression, et `icon` place une icône avant le libellé. Le survol fonce le libellé sans toucher la bordure ; c'est la sélection qui fonce la bordure, indépendamment du survol (ADR 0020). Le survol ne s'applique qu'aux étiquettes manipulables : une étiquette sans `closable` ni `interactive` est descriptive et reste inerte (ADR 0019). `selected` ne décrit qu'un état.",
   component: Tag,
