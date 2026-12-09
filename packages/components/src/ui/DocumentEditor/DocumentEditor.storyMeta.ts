@@ -6,6 +6,7 @@ export const documentEditorStory = {
   tags: ['ui'],
   experimental: true,
   webOnly: true,
+  shortDescription: 'Éditeur de documents Word (.docx) avec menu, téléchargement et export PDF. Web uniquement.',
   description: [
     'Éditeur Word (.docx). Passez un fichier avec `document`, sinon l’éditeur ouvre un document vierge (exemple **AvecUnDocument**).',
     'L’interface est en français. `language="en"` l’affiche en anglais (exemple **EnAnglais**).',

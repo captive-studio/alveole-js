@@ -9,6 +9,7 @@ export default {
   title: 'Section',
   tags: ['core'],
   experimental: true,
+  shortDescription: 'Conteneur de page centré, à largeur maximale (sm, md, full) et marges horizontales du thème.',
   description: [
     'Section de page : centre son contenu dans un conteneur de largeur maximale et applique la marge extérieure du thème (`externalPadding`). Composant de type Box.',
     '',
