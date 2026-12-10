@@ -72,6 +72,7 @@ export const Button = React.forwardRef<ButtonElement, ButtonProps>(function Butt
       // react-native-web : l'etat deplie se pose donc directement. `undefined` plutot que
       // `false`, pour qu'un bouton qui ne commande aucun panneau n'annonce pas qu'il en a un.
       aria-expanded={expanded || undefined}
+      aria-busy={isLoading || undefined}
       // La bague de focus vient du CSS du theme, pose sur `:focus-visible` : cet attribut est
       // la demande. Un state React branche sur `onFocus` la montrerait aussi au clic, faute
       // de modalite dans le `focused` de react-native-web.

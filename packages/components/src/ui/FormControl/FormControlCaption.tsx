@@ -18,7 +18,13 @@ export const FormControlCaption = (props: FormControlCaptionProps) => {
     : { icon: 'CircleCheck' as const, color: styles.successText.color };
 
   return (
-    <Box tag="form-control-caption" style={styles.caption}>
+    // Monte avec son message : `alert` est lu des l'insertion, une zone `polite` seule ne l'est pas toujours.
+    <Box
+      tag="form-control-caption"
+      style={styles.caption}
+      role={error ? 'alert' : 'status'}
+      accessibilityLiveRegion={error ? 'assertive' : 'polite'}
+    >
       {(error != null || success != null) && (
         <Box style={styles.captionIcon}>
           <LucideIcon name={icon} size="sm" color={color} />

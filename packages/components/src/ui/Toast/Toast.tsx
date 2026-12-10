@@ -21,8 +21,16 @@ export type ToastViewProps = {
 export function ToastView({ title, message, variant = 'default', leading, onClose }: ToastViewProps) {
   const styles = useStyles();
 
+  // Une erreur interrompt la lecture en cours, les autres variantes attendent qu'elle finisse.
+  const urgent = variant === 'error';
+
   return (
-    <Box style={styles.container}>
+    <Box
+      style={styles.container}
+      role={urgent ? 'alert' : 'status'}
+      aria-live={urgent ? 'assertive' : 'polite'}
+      accessibilityLiveRegion={urgent ? 'assertive' : 'polite'}
+    >
       <ToastType variant={variant} leading={leading} />
       <Box style={styles.contenu}>
         <Box style={styles.titleContainer}>
