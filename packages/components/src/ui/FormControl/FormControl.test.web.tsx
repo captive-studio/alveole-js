@@ -2,6 +2,7 @@ import { elementDuType } from '@/__tests__/helpers/elementDuType';
 import { renderOnDesktop, screen } from '@/__tests__/helpers/renderWeb';
 import { Typography } from '../../core/Typography';
 import { FormControl } from './FormControl';
+import { FormControlCaption } from './FormControlCaption';
 import { TextInput } from './TextInput';
 
 test('associe son libellé au contrôle qu il enveloppe', () => {
@@ -106,4 +107,16 @@ test('marque son libellé d un astérisque quand son contrôle est requis', () =
   );
 
   expect(screen.getByText('*').getAttribute('aria-hidden')).toBe('true');
+});
+
+test('annonce une erreur aux lecteurs d’écran', () => {
+  renderOnDesktop(<FormControlCaption error="Champ requis" />);
+
+  expect(screen.getByRole('alert').textContent).toContain('Champ requis');
+});
+
+test('annonce un succès poliment', () => {
+  renderOnDesktop(<FormControlCaption success="Disponible" />);
+
+  expect(screen.getByRole('status').textContent).toContain('Disponible');
 });

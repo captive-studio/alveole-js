@@ -84,3 +84,15 @@ test('ne verrouille pas un onPress synchrone', () => {
 
   expect(onPress).toHaveBeenCalledTimes(2);
 });
+
+test('se déclare occupé pendant le chargement', () => {
+  renderWeb(<Button variant="primary" title="Enregistrer" isLoading />);
+
+  expect(screen.getByRole('button').getAttribute('aria-busy')).toBe('true');
+});
+
+test('ne se déclare pas occupé au repos', () => {
+  renderWeb(<Button variant="primary" title="Enregistrer" />);
+
+  expect(screen.getByRole('button').getAttribute('aria-busy')).toBeNull();
+});
