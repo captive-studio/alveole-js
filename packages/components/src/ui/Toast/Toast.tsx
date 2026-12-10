@@ -2,8 +2,9 @@ import { Toast as TamaguiToast, type ToastItemRenderProps } from '@tamagui/toast
 import { Pressable } from 'react-native';
 import { Box } from '../../core/Box';
 import { Typography } from '../../core/Typography';
+import { hitSlopCarre } from '../Button/retourAuToucher';
 import { Leading } from '../Leading';
-import { LucideIcon } from '../LucideIcon';
+import { LucideIcon, tailleDesIcones } from '../LucideIcon';
 import { useStyles } from './Toast.styles';
 import type { ToastAPIOptions } from './ToastContext';
 import { ToastType } from './ToastType';
@@ -35,7 +36,12 @@ export function ToastView({ title, message, variant = 'default', leading, onClos
       <Box style={styles.contenu}>
         <Box style={styles.titleContainer}>
           <Typography style={styles.title}>{title}</Typography>
-          <Pressable accessibilityRole="button" accessibilityLabel="Fermer la notification" onPress={onClose}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Fermer la notification"
+            onPress={onClose}
+            hitSlop={hitSlopCarre(tailleDesIcones.md)}
+          >
             <LucideIcon name="X" size="md" />
           </Pressable>
         </Box>
