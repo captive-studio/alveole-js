@@ -1,5 +1,6 @@
 import React from 'react';
 import { Animated, Easing } from 'react-native';
+import { useMouvementReduit } from '../../core/animation/useMouvementReduit';
 import { Box, BoxProps } from '../../core/Box';
 import { Typography } from '../../core/Typography';
 import { PROGRESS_BAR_GAP, PROGRESS_BAR_HEIGHT, PROGRESS_DETERMINATE_DURATION } from './ProgressBar.constants';
@@ -18,6 +19,7 @@ export const ProgressBarDeterminate = (props: ProgressBarDeterminateProps) => {
   const styles = useStyles();
   const radiusStyle = noRadius ? styles.noRadius : undefined;
   const [animatedProgress] = React.useState(() => new Animated.Value(clamped));
+  const reduit = useMouvementReduit();
   const remaining = React.useMemo(() => Animated.subtract(1, animatedProgress), [animatedProgress]);
   const animatedGap = React.useMemo(
     () =>
@@ -30,6 +32,11 @@ export const ProgressBarDeterminate = (props: ProgressBarDeterminateProps) => {
   );
 
   React.useEffect(() => {
+    // Mouvement réduit : la barre saute à sa nouvelle valeur.
+    if (reduit) {
+      animatedProgress.setValue(clamped);
+      return;
+    }
     const anim = Animated.timing(animatedProgress, {
       toValue: clamped,
       duration: PROGRESS_DETERMINATE_DURATION,
@@ -40,7 +47,7 @@ export const ProgressBarDeterminate = (props: ProgressBarDeterminateProps) => {
     anim.start();
 
     return () => anim.stop();
-  }, [animatedProgress, clamped]);
+  }, [animatedProgress, clamped, reduit]);
 
   return (
     <Box>

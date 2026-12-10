@@ -135,10 +135,10 @@ module.exports = {
   // les baisser demande une raison explicite.
   coverageThreshold: {
     global: {
-      statements: 77,
+      statements: 79,
       branches: 72,
-      functions: 74,
-      lines: 77,
+      functions: 76,
+      lines: 80,
     },
   },
   collectCoverageFrom: [
