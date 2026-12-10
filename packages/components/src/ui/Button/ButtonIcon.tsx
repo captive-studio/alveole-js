@@ -5,7 +5,8 @@ import { IconProps, LucideIcon } from '../LucideIcon';
 import { EtatDuPointeur } from '../pointeur';
 import { useStyles } from './Button.styles';
 import { apparenceDeLIcone, EtatDuBoutonIcone, styleDuCadreDIcone, styleDuNombre } from './buttonIconStyling';
-import { ButtonTaille } from './buttonVariants';
+import { ButtonTaille, HAUTEUR_PAR_TAILLE } from './buttonVariants';
+import { hitSlopCarre } from './retourAuToucher';
 
 export type ButtonIconProps = Omit<PressableProps, 'children' | 'style' | 'accessibilityLabel'> & {
   /**
@@ -41,6 +42,7 @@ export const ButtonIcon = (props: ButtonIconProps) => {
       accessibilityRole="button"
       style={(state: EtatDuPointeur) => styleDuCadreDIcone(styles, etat, !!state.hovered)}
       disabled={disabled}
+      hitSlop={hitSlopCarre(styles[HAUTEUR_PAR_TAILLE[etat.taille]].height)}
       {...focusRingProps()}
       {...buttonProps}
     >

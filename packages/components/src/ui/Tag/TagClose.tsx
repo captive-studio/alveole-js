@@ -1,4 +1,5 @@
 import { Pressable } from 'react-native';
+import { hitSlopCarre } from '../Button/retourAuToucher';
 import { LucideIcon } from '../LucideIcon';
 import { EtatDuPointeur } from '../pointeur';
 import { useStyles } from './Tag.styles';
@@ -34,6 +35,7 @@ export const TagClose = ({ size, libelle, fonce, onSurvol, onClose }: TagClosePr
       // selectionnees, un nom generique fait annoncer six fois la meme chose.
       accessibilityLabel={libelle ? `Retirer ${libelle}` : "Retirer l'étiquette"}
       onPress={onClose}
+      hitSlop={hitSlopCarre(apparenceDeLaCroix(styles, size, false).width)}
       onHoverIn={() => onSurvol(true)}
       onHoverOut={() => onSurvol(false)}
       style={(state: EtatDuPointeur) => apparenceDeLaCroix(styles, size, !!state.hovered)}

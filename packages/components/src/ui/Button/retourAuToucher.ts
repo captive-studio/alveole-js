@@ -9,3 +9,9 @@ export const hitSlopPour = (hauteur: number): Insets | undefined => {
   const marge = Math.max(0, (CIBLE_TACTILE - hauteur) / 2);
   return marge ? { top: marge, bottom: marge } : undefined;
 };
+
+/** Même chose pour une cible carrée (icône seule) : elle est trop étroite autant que trop basse. */
+export const hitSlopCarre = (cote: number): Insets | undefined => {
+  const vertical = hitSlopPour(cote);
+  return vertical && { ...vertical, left: vertical.top, right: vertical.top };
+};
