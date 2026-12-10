@@ -1,5 +1,6 @@
 import React from 'react';
 import { Animated, Easing, Platform } from 'react-native';
+import { useMouvementReduit } from '../../core/animation/useMouvementReduit';
 import { Box, BoxProps } from '../../core/Box';
 import { PROGRESS_BAR_GAP, PROGRESS_BAR_HEIGHT, PROGRESS_DURATION } from './ProgressBar.constants';
 import { useStyles } from './ProgressBar.styles';
@@ -12,6 +13,7 @@ export const ProgressBarLoop = (props: ProgressBarLoopProps) => {
   const { noRadius, style, onLayout, ...boxProps } = props;
 
   const [progress] = React.useState(() => new Animated.Value(0));
+  const reduit = useMouvementReduit();
 
   const styles = useStyles();
   const radiusStyle = noRadius ? styles.noRadius : undefined;
@@ -33,6 +35,11 @@ export const ProgressBarLoop = (props: ProgressBarLoopProps) => {
   );
 
   React.useEffect(() => {
+    // Mouvement réduit : les deux barres s'arrêtent à mi-course au lieu de défiler.
+    if (reduit) {
+      progress.setValue(0.5);
+      return;
+    }
     const anim = Animated.loop(
       Animated.timing(progress, {
         toValue: 1,
@@ -46,7 +53,7 @@ export const ProgressBarLoop = (props: ProgressBarLoopProps) => {
     anim.start();
 
     return () => anim.stop();
-  }, [progress]);
+  }, [progress, reduit]);
 
   const handleLayout = React.useCallback(
     (event: Parameters<NonNullable<BoxProps['onLayout']>>[0]) => {

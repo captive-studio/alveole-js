@@ -1,5 +1,6 @@
 import React from 'react';
 import { Animated, Easing } from 'react-native';
+import { useMouvementReduit } from '../../core/animation/useMouvementReduit';
 import { Box, BoxProps } from '../../core/Box';
 import { PROGRESS_BAR_HEIGHT, PROGRESS_DURATION } from './ProgressBar.constants';
 import { useStyles } from './ProgressBar.styles';
@@ -12,6 +13,7 @@ export const ProgressBarIndeterminate = (props: ProgressBarIndeterminateProps) =
   const { noRadius, style, ...boxProps } = props;
 
   const [progress] = React.useState(() => new Animated.Value(0));
+  const reduit = useMouvementReduit();
 
   const styles = useStyles();
   const radiusStyle = noRadius ? styles.noRadius : undefined;
@@ -35,6 +37,11 @@ export const ProgressBarIndeterminate = (props: ProgressBarIndeterminateProps) =
   );
 
   React.useEffect(() => {
+    // Mouvement réduit : la barre s'arrête au milieu, pleine largeur, et dit encore « en cours ».
+    if (reduit) {
+      progress.setValue(0.5);
+      return;
+    }
     let anim: Animated.CompositeAnimation | null = null;
 
     const run = () => {
@@ -53,7 +60,7 @@ export const ProgressBarIndeterminate = (props: ProgressBarIndeterminateProps) =
     run();
 
     return () => anim?.stop();
-  }, [progress]);
+  }, [progress, reduit]);
 
   return (
     <Box

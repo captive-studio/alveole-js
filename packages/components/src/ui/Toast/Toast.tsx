@@ -1,5 +1,6 @@
 import { Toast as TamaguiToast, type ToastItemRenderProps } from '@tamagui/toast';
 import { Pressable } from 'react-native';
+import { useMouvementReduit } from '../../core/animation/useMouvementReduit';
 import { Box } from '../../core/Box';
 import { Typography } from '../../core/Typography';
 import { hitSlopCarre } from '../Button/retourAuToucher';
@@ -59,12 +60,20 @@ export type ToastProps = ToastItemRenderProps;
 
 const horsEcran = { opacity: 0, y: 10, scale: 0.98 };
 const animationDuToast = { enter: horsEcran, exit: horsEcran };
+// Mouvement réduit : un fondu seul, sans glissement ni zoom.
+const fonduSeul = { enter: { opacity: 0 }, exit: { opacity: 0 } };
 
 export function Toast({ toast, index }: ToastProps) {
   const styles = useStyles();
+  const reduit = useMouvementReduit();
 
   return (
-    <TamaguiToast.Item toast={toast} index={index} {...animationDuToast} style={styles.tamaguiToastContainer}>
+    <TamaguiToast.Item
+      toast={toast}
+      index={index}
+      {...(reduit ? fonduSeul : animationDuToast)}
+      style={styles.tamaguiToastContainer}
+    >
       {toast.jsx}
     </TamaguiToast.Item>
   );
