@@ -7,6 +7,7 @@ import { Typography } from '../../core/Typography';
 import { ButtonIcon } from '../Button';
 import { Divider } from '../Divider';
 import { useStyles } from './BottomSheet.styles';
+import { useEchapRetenu } from './useEchapRetenu';
 
 type BottomSheetWithPoints = {
   points: TamaguiSheetProps['snapPoints'];
@@ -22,22 +23,103 @@ export type BottomSheetProps = React.PropsWithChildren<
   {
     open: TamaguiSheetProps['open'];
     title: string;
+    /** Précision sous le titre. */
+    subtitle?: string;
     action?: React.ReactNode | undefined;
     /** Remonte le sheet avec le clavier. Réservé aux sheets portant un champ de saisie. */
     moveOnKeyboardChange?: boolean;
+    /** Pied fixe sous le contenu, en général les boutons d'action. */
+    footer?: React.ReactNode;
+    /** `false` bloque la croix, le voile, Échap et le glissement vers le bas. */
+    dismissible?: boolean;
+    /** Interne à Dialog : interrogé à chaque Échap et à chaque clic sur le voile, qu'il peut refuser. */
+    retenue?: { echap: () => boolean; clic: () => boolean };
     setOpen: (value: boolean) => void;
   } & (BottomSheetWithoutPoints | BottomSheetWithPoints)
 >;
 
-export const BottomSheet = (props: BottomSheetProps) => {
-  const { children, open, title, points, fitContent, action, moveOnKeyboardChange, setOpen } = props;
+type EnteteProps = Pick<BottomSheetProps, 'title' | 'subtitle' | 'action' | 'dismissible'> & {
+  idSousTitre: string;
+  onClose: () => void;
+};
 
+const BottomSheetHeader = ({ title, subtitle, action, dismissible, idSousTitre, onClose }: EnteteProps) => {
+  const styles = useStyles();
+  return (
+    <Box tag="sheet-header" style={styles.header}>
+      <Box>
+        <ButtonIcon
+          icon="X"
+          variant="tertiary"
+          size="md"
+          accessibilityLabel="Fermer"
+          disabled={!dismissible}
+          onPress={onClose}
+        />
+      </Box>
+
+      <Box flex={1}>
+        <Typography style={styles.title}>{title}</Typography>
+        {subtitle && (
+          <Typography id={idSousTitre} style={styles.subtitle}>
+            {subtitle}
+          </Typography>
+        )}
+      </Box>
+
+      {action && (
+        <Box mt={'auto'} mb={'auto'}>
+          {action}
+        </Box>
+      )}
+    </Box>
+  );
+};
+
+type PiedProps = { children?: React.ReactNode; bottom: number };
+
+const BottomSheetFooter = ({ children, bottom }: PiedProps) => {
+  const styles = useStyles();
+  if (!children) return null;
+  return (
+    <>
+      <Divider />
+      <Box tag="sheet-footer" style={[styles.footer, { marginBottom: bottom }]}>
+        {children}
+      </Box>
+    </>
+  );
+};
+
+type CorpsProps = Pick<BottomSheetProps, 'children' | 'fitContent' | 'footer'>;
+
+const BottomSheetBody = ({ children, fitContent, footer }: CorpsProps) => {
+  const styles = useStyles();
+  const { bottom } = useSafeAreaInsets();
+  const styleDuContenu = [styles.content, !fitContent && styles.contentFull, { paddingBottom: footer ? 0 : bottom }];
+  return (
+    <>
+      <Box pl={'2W'} pr={'2W'}>
+        <Divider />
+      </Box>
+      <Box tag="sheet-content" style={styleDuContenu}>
+        {children}
+      </Box>
+      <BottomSheetFooter bottom={bottom}>{footer}</BottomSheetFooter>
+    </>
+  );
+};
+
+export const BottomSheet = (props: BottomSheetProps) => {
+  const { children, open, title, subtitle, points, fitContent, action, footer, moveOnKeyboardChange, setOpen } = props;
+  const { dismissible = true, retenue } = props;
+
+  const idSousTitre = React.useId();
   const [position, setPosition] = React.useState(0);
+  useEchapRetenu(open, () => !dismissible || !!retenue?.echap());
 
   const styles = useStyles();
 
-  const { bottom } = useSafeAreaInsets();
-  const styleDuContenu = [styles.content, !fitContent && styles.contentFull, { paddingBottom: bottom }];
   const snapPointsMode: TamaguiSheetProps['snapPointsMode'] = fitContent ? 'fit' : 'percent';
 
   return (
@@ -50,49 +132,45 @@ export const BottomSheet = (props: BottomSheetProps) => {
         onOpenChange={setOpen}
         snapPoints={fitContent ? undefined : points}
         snapPointsMode={snapPointsMode}
-        dismissOnSnapToBottom
+        dismissOnSnapToBottom={dismissible}
+        dismissOnOverlayPress={false}
+        disableDrag={!dismissible}
         position={position}
         onPositionChange={setPosition}
         zIndex={100_000}
         {...useAnimer()('slow')}
         moveOnKeyboardChange={moveOnKeyboardChange}
       >
-        <TamaguiSheet.Overlay style={styles.overlay} />
+        <TamaguiSheet.Overlay
+          style={styles.overlay}
+          onPress={() => {
+            if (dismissible && !retenue?.clic()) setOpen(false);
+          }}
+        />
         {/* Un panneau glissant est un dialogue : sans ce rôle, son ouverture n'est pas
             annoncée et son contenu compte comme hors de tout repère de page. */}
-        <TamaguiSheet.Container role="dialog" aria-modal aria-label={title} style={styles.sheetContainer}>
+        <TamaguiSheet.Container
+          role="dialog"
+          aria-modal
+          aria-label={title}
+          aria-describedby={subtitle ? idSousTitre : undefined}
+          style={styles.sheetContainer}
+        >
           <TamaguiSheet.Background style={styles.sheetBackground} />
           <TamaguiSheet.Handle style={styles.handle} />
 
-          <Box tag="sheet-header" style={styles.header}>
-            <Box>
-              <ButtonIcon
-                icon="X"
-                variant="tertiary"
-                size="md"
-                accessibilityLabel="Fermer"
-                onPress={() => setOpen(false)}
-              />
-            </Box>
+          <BottomSheetHeader
+            title={title}
+            subtitle={subtitle}
+            action={action}
+            dismissible={dismissible}
+            idSousTitre={idSousTitre}
+            onClose={() => setOpen(false)}
+          />
 
-            <Box flex={1}>
-              <Typography style={styles.title}>{title}</Typography>
-            </Box>
-
-            {action && (
-              <Box mt={'auto'} mb={'auto'}>
-                {action}
-              </Box>
-            )}
-          </Box>
-
-          <Box pl={'2W'} pr={'2W'}>
-            <Divider />
-          </Box>
-
-          <Box tag="sheet-content" style={styleDuContenu}>
+          <BottomSheetBody fitContent={fitContent} footer={footer}>
             {children}
-          </Box>
+          </BottomSheetBody>
         </TamaguiSheet.Container>
       </TamaguiSheet>
     </Box>

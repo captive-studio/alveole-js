@@ -12,6 +12,7 @@ export * from './Counter';
 export * from './DataTable';
 export * from './DateInput';
 export * from './DateRangeInput';
+export * from './Dialog';
 export * from './Divider';
 export * from './DocumentEditor';
 export * from './DocumentViewer';

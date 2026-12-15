@@ -43,3 +43,8 @@ L'espace horizontal entre le bord de l'écran et le contenu : 16 px sur mobile,
 24 px au-delà dans une application. Tout élément collé au bord de l'écran la
 respecte sur mobile, pages du catalogue comprises.
 _Éviter_ : padding externe, gouttière, marge de page.
+
+**Modale** :
+Une fenêtre posée au-dessus de l'écran, qui bloque le reste tant qu'elle est ouverte.
+Sur mobile, elle prend la forme d'un panneau glissant. Le composant s'appelle `Dialog`.
+_Alias_ : modal, popup.
