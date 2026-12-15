@@ -38,6 +38,7 @@ export * as CounterStory from '../ui/Counter/Counter.stories';
 export * as DataTableStory from '../ui/DataTable/DataTable.stories';
 export * as DateInputStory from '../ui/DateInput/DateInput.stories';
 export * as DateRangeInputStory from '../ui/DateRangeInput/DateRangeInput.stories';
+export * as DialogStory from '../ui/Dialog/Dialog.stories';
 export * as DividerStory from '../ui/Divider/Divider.stories';
 export * as DocumentEditorStory from '../ui/DocumentEditor/DocumentEditor.stories';
 export * as DocumentViewerStory from '../ui/DocumentViewer/DocumentViewer.stories';

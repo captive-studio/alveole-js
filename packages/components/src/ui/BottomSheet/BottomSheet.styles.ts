@@ -38,4 +38,17 @@ export const useStyles = makeStyles(({ spacing, text, color }) => ({
     marginTop: 'auto',
     marginBottom: 'auto',
   },
+  subtitle: {
+    ...text['Corps de texte'].XS.Regular,
+    color: color.light.text['mention-grey'],
+    marginBottom: spacing('1W'),
+  },
+  footer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    flexShrink: 0,
+    gap: spacing('3V'),
+    padding: spacing('2W'),
+  },
 }));
