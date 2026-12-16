@@ -57,6 +57,8 @@ export const DialogPanneau = (props: DialogVueProps) => {
           // Tamagui pose 7 px de marge, qui décaleraient le corps sous le titre.
           padding={0}
           flexShrink={1}
+          // Atteignable au clavier, sans quoi un long texte sans champ ne défilerait pas.
+          tabIndex={0}
           keyboardShouldPersistTaps="handled"
         >
           <View style={styles.contenuMobile} onLayout={e => setHauteurDuContenu(e.nativeEvent.layout.height)}>

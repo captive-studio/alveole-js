@@ -82,7 +82,13 @@ export const DialogFenetre = (props: DialogVueProps) => {
         >
           <DialogEntete title={title} subtitle={subtitle} dismissible={dismissible} onClose={onClose} />
           <Divider />
-          <ScrollView keyboardShouldPersistTaps="handled" style={styles.corps} contentContainerStyle={styles.contenu}>
+          {/* Atteignable au clavier, sans quoi un long texte sans champ ne défilerait pas. */}
+          <ScrollView
+            tabIndex={0}
+            keyboardShouldPersistTaps="handled"
+            style={styles.corps}
+            contentContainerStyle={styles.contenu}
+          >
             {children}
           </ScrollView>
           {footer && (
