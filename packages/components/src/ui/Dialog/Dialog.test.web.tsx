@@ -41,11 +41,11 @@ describe.each([
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  test('ignore la croix et Échap quand la fermeture est bloquée', () => {
+  test('retire la croix et ignore Échap quand la fermeture est bloquée', () => {
     const onClose = jest.fn();
     rendre(modale({ onClose, dismissible: false }));
 
-    fireEvent.click(screen.getByRole('button', { name: 'Fermer' }));
+    expect(screen.queryByRole('button', { name: 'Fermer' })).toBeNull();
     echap();
 
     expect(onClose).not.toHaveBeenCalled();

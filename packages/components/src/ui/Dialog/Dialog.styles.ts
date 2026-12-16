@@ -12,6 +12,9 @@ export const useStyles = makeStyles(({ color, spacing, radius, text, shadows }) 
     padding: 0,
     overflow: 'hidden',
     borderRadius: radius('lg'),
+    // Tamagui pose sinon la sienne, qui reste claire en thème sombre.
+    borderWidth: 1,
+    borderColor: color.light.border['default-grey'],
     backgroundColor: color.light.background['default-grey'],
     ...shadows('lifted'),
   },
@@ -26,6 +29,8 @@ export const useStyles = makeStyles(({ color, spacing, radius, text, shadows }) 
   },
   titres: {
     flex: 1,
+    // La hauteur de la croix, pour que l'en-tête ne bouge pas quand elle disparaît.
+    minHeight: spacing('4W'),
     gap: spacing('1V'),
   },
   titre: {

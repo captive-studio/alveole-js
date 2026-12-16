@@ -143,6 +143,21 @@ for (const [forme, taille] of [
   });
 }
 
+for (const [forme, taille] of [
+  ['la fenêtre', { width: 1280, height: 720 }],
+  ['le panneau', MOBILE],
+] as const) {
+  test(`garde la hauteur de ${forme} quand la croix disparaît le temps d'un traitement`, async ({ page }) => {
+    await page.setViewportSize(taille);
+    const modale = await ouvrir(page, 'Supprimer le projet', 'Supprimer le projet ?');
+    const { height } = await boiteStable(page, 'Supprimer le projet ?');
+
+    await modale.getByRole('button', { name: 'Supprimer' }).click();
+    await expect(modale.getByRole('button', { name: 'Fermer' })).toBeHidden();
+    expect((await modale.boundingBox())!.height).toBe(height);
+  });
+}
+
 test('remonte le panneau entier au-dessus du clavier', async ({ page }) => {
   await page.setViewportSize(MOBILE);
   const modale = await ouvrir(page, 'Inviter un membre', 'Inviter un membre');
