@@ -79,6 +79,15 @@ export async function auditNavigation(page: Page): Promise<Result[]> {
   return violations;
 }
 
+// Une modale ouverte, seule : la fiche derrière elle est déjà auditée fermée.
+export async function auditModale(page: Page, titre: string): Promise<Result[]> {
+  const modale = page.getByRole('dialog', { name: titre, exact: true });
+  await modale.evaluate(element => element.setAttribute('data-modale-auditee', ''));
+  const { violations } = await violationsOnlyAxe(page).include('[data-modale-auditee]').analyze();
+
+  return violations;
+}
+
 export async function auditRoute(page: Page, route: string): Promise<Result[]> {
   await openRoute(page, route);
 

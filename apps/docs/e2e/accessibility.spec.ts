@@ -1,9 +1,11 @@
 import { type Locator, expect, test } from '@playwright/test';
-import { auditNavigation, auditRoute, blockThirdParties, openRoute } from './audit';
+import { auditModale, auditNavigation, auditRoute, blockThirdParties, openRoute } from './audit';
 import { BASELINE_PATH, NAVIGATION_KEY, compare, load } from './baseline';
 import {
   DEMONSTRATION_PREFIX,
+  FORMES_DE_MODALE,
   FROZEN_TIME,
+  MODALES,
   animatedZones,
   byDemonstration,
   revealWhole,
@@ -67,6 +69,30 @@ for (const route of auditedRoutes()) {
       await expect(demonstration).toHaveScreenshot(snapshotName(route, exemple), captureOf(demonstration));
     }
   });
+}
+
+for (const [route, modales] of Object.entries(MODALES)) {
+  for (const { suffixe, width, height } of FORMES_DE_MODALE) {
+    for (const [nom, { bouton, titre }] of Object.entries(modales)) {
+      test(`accessibilité et rendu ${route}, ${nom}${suffixe}`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await openRoute(page, route);
+        await page.getByRole('main').getByRole('button', { name: bouton, exact: true }).click();
+
+        const modale = page.getByRole('dialog', { name: titre, exact: true });
+        await expect(modale).toBeInViewport({ ratio: 1 });
+
+        // Le catalogue transparaît dans les coins arrondis : il est effacé du cliché.
+        await page.addStyleTag({ content: 'body > :not(:has([role="dialog"])) { opacity: 0 !important; }' });
+        await expect(modale).toHaveScreenshot(snapshotName(route, `${nom}${suffixe}`), {
+          timeout: SCREENSHOT_TIMEOUT,
+        });
+
+        const violations = await auditModale(page, titre);
+        expect(describeTargets(violations)).toBe('');
+      });
+    }
+  }
 }
 
 // La colonne pèse les deux tiers du DOM d'une fiche et ne change pas d'une fiche à l'autre,

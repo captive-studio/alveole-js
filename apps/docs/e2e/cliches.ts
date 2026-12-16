@@ -70,6 +70,28 @@ export function withoutSnapshot(route: string): boolean {
 // Le repère que `@alveole/storybook` pose sur chaque démonstration, suivi du nom de l'exemple.
 export const DEMONSTRATION_PREFIX = 'demonstration-';
 
+// Une modale est fermée au chargement de sa fiche : le cliché de la démonstration ne montre que
+// son bouton. L'ouvrir d'office dans la story bloquerait la fiche pour qui la lit ; c'est donc le
+// test qui clique, puis capture la modale (ALV-160). Chaque cliché nomme
+// le bouton à cliquer et le titre de la modale attendue.
+export const MODALES: Record<string, Record<string, { bouton: string; titre: string }>> = {
+  '/components/Dialog': {
+    'Default-ouverte': { bouton: 'Ouvrir la modale', titre: 'Proposition commerciale' },
+    'Sizes-sm-ouverte': { bouton: 'Petite', titre: 'Taille sm' },
+    'Sizes-lg-ouverte': { bouton: 'Grande', titre: 'Taille lg' },
+    'LongContent-ouverte': { bouton: 'Ouvrir un contenu long', titre: 'Conditions générales' },
+    'Form-ouverte': { bouton: 'Inviter un membre', titre: 'Inviter un membre' },
+    'Confirmation-ouverte': { bouton: 'Supprimer le projet', titre: 'Supprimer le projet ?' },
+    'NotDismissible-ouverte': { bouton: 'Ouvrir sans fermeture', titre: 'Choix obligatoire' },
+  },
+};
+
+// La modale change de forme sous 768 px : fenêtre centrée, puis panneau glissant.
+export const FORMES_DE_MODALE = [
+  { suffixe: '', width: 1280, height: 720 },
+  { suffixe: '-mobile', width: 390, height: 844 },
+];
+
 // Les pages restées sans cliché après une régénération : un run interrompu en laisse, et le
 // workflow refuse alors de pousser. Une fiche capturée par démonstration a son dossier, qui doit
 // contenir au moins une image ; les pages de texte n'en attendent aucune ; les autres ont leur
