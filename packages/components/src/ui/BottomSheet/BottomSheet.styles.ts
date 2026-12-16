@@ -32,6 +32,10 @@ export const useStyles = makeStyles(({ spacing, text, color }) => ({
   overlay: {
     backgroundColor: color.alpha(color.background.inverse, 0.5),
   },
+  // La hauteur de la croix, pour que l'en-tête ne bouge pas quand elle disparaît.
+  headerSansCroix: {
+    minHeight: spacing('5W'),
+  },
   title: {
     ...text['Corps de texte'].LG.Medium,
     color: color.light.text['title-grey'],

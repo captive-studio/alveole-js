@@ -30,7 +30,7 @@ export type BottomSheetProps = React.PropsWithChildren<
     moveOnKeyboardChange?: boolean;
     /** Pied fixe sous le contenu, en général les boutons d'action. */
     footer?: React.ReactNode;
-    /** `false` bloque la croix, le voile, Échap et le glissement vers le bas. */
+    /** `false` retire la croix et bloque le voile, Échap et le glissement vers le bas. */
     dismissible?: boolean;
     /** Interne à Dialog : interrogé à chaque Échap et à chaque clic sur le voile, qu'il peut refuser. */
     retenue?: { echap: () => boolean; clic: () => boolean };
@@ -46,17 +46,12 @@ type EnteteProps = Pick<BottomSheetProps, 'title' | 'subtitle' | 'action' | 'dis
 const BottomSheetHeader = ({ title, subtitle, action, dismissible, idSousTitre, onClose }: EnteteProps) => {
   const styles = useStyles();
   return (
-    <Box tag="sheet-header" style={styles.header}>
-      <Box>
-        <ButtonIcon
-          icon="X"
-          variant="tertiary"
-          size="md"
-          accessibilityLabel="Fermer"
-          disabled={!dismissible}
-          onPress={onClose}
-        />
-      </Box>
+    <Box tag="sheet-header" style={[styles.header, !dismissible && styles.headerSansCroix]}>
+      {dismissible && (
+        <Box>
+          <ButtonIcon icon="X" variant="tertiary" size="md" accessibilityLabel="Fermer" onPress={onClose} />
+        </Box>
+      )}
 
       <Box flex={1}>
         <Typography style={styles.title}>{title}</Typography>

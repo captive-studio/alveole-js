@@ -34,7 +34,7 @@ const DialogEntete = ({ title, subtitle, dismissible, onClose }: EnteteProps) =>
           </TamaguiDialog.Description>
         )}
       </Box>
-      <ButtonIcon icon="X" variant="tertiary" accessibilityLabel="Fermer" disabled={!dismissible} onPress={onClose} />
+      {dismissible && <ButtonIcon icon="X" variant="tertiary" accessibilityLabel="Fermer" onPress={onClose} />}
     </Box>
   );
 };

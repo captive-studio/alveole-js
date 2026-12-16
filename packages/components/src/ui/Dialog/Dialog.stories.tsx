@@ -162,7 +162,7 @@ export const NotDismissible = () => {
         title="Choix obligatoire"
         footer={<Button title="Continuer" variant="primary" onPress={() => setOpen(false)} />}
       >
-        <Typography>La croix, le voile et Échap ne ferment pas cette modale.</Typography>
+        <Typography>Sans croix, cette modale ne se ferme que par son bouton.</Typography>
       </Dialog>
     </Box>
   );

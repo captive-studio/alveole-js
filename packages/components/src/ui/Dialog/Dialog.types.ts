@@ -15,7 +15,7 @@ export type DialogProps = {
   footer?: React.ReactNode;
   /** Largeur de la fenêtre, sans effet sur mobile. */
   size?: DialogSize;
-  /** `false` bloque toutes les fermetures de l'utilisateur, le temps d'un traitement par exemple. */
+  /** `false` retire la croix et bloque toutes les fermetures de l'utilisateur, le temps d'un traitement par exemple. */
   dismissible?: boolean;
 };
 
