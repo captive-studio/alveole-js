@@ -71,28 +71,28 @@ for (const route of auditedRoutes()) {
   });
 }
 
-for (const [route, modales] of Object.entries(MODALES)) {
-  for (const { suffixe, width, height } of FORMES_DE_MODALE) {
-    for (const [nom, { bouton, titre }] of Object.entries(modales)) {
-      test(`accessibilité et rendu ${route}, ${nom}${suffixe}`, async ({ page }) => {
-        await page.setViewportSize({ width, height });
-        await openRoute(page, route);
-        await page.getByRole('main').getByRole('button', { name: bouton, exact: true }).click();
+const modalesOuvertes = Object.entries(MODALES).flatMap(([route, modales]) =>
+  Object.entries(modales).flatMap(([nom, modale]) =>
+    FORMES_DE_MODALE.map(({ suffixe, ...taille }) => ({ route, nom: `${nom}${suffixe}`, taille, ...modale })),
+  ),
+);
 
-        const modale = page.getByRole('dialog', { name: titre, exact: true });
-        await expect(modale).toBeInViewport({ ratio: 1 });
+for (const { route, nom, taille, bouton, titre } of modalesOuvertes) {
+  test(`accessibilité et rendu ${route}, ${nom}`, async ({ page }) => {
+    await page.setViewportSize(taille);
+    await openRoute(page, route);
+    await page.getByRole('main').getByRole('button', { name: bouton, exact: true }).click();
 
-        // Le catalogue transparaît dans les coins arrondis : il est effacé du cliché.
-        await page.addStyleTag({ content: 'body > :not(:has([role="dialog"])) { opacity: 0 !important; }' });
-        await expect(modale).toHaveScreenshot(snapshotName(route, `${nom}${suffixe}`), {
-          timeout: SCREENSHOT_TIMEOUT,
-        });
+    const modale = page.getByRole('dialog', { name: titre, exact: true });
+    await expect(modale).toBeInViewport({ ratio: 1 });
 
-        const violations = await auditModale(page, titre);
-        expect(describeTargets(violations)).toBe('');
-      });
-    }
-  }
+    // Le catalogue transparaît dans les coins arrondis : il est effacé du cliché.
+    await page.addStyleTag({ content: 'body > :not(:has([role="dialog"])) { opacity: 0 !important; }' });
+    await expect(modale).toHaveScreenshot(snapshotName(route, nom), { timeout: SCREENSHOT_TIMEOUT });
+
+    const violations = await auditModale(page, titre);
+    expect(describeTargets(violations)).toBe('');
+  });
 }
 
 // La colonne pèse les deux tiers du DOM d'une fiche et ne change pas d'une fiche à l'autre,
