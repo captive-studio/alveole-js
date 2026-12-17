@@ -102,10 +102,10 @@ export default function RootLayout() {
  * }
  * ```
  *
- * **Limitation — incompatible avec la personnalisation des couleurs.**
- * Le prop `color` du `ThemeProvider` permet de surcharger des tokens de couleur.
+ * **Limitation — incompatible avec la personnalisation du thème.**
+ * Les props `color` et `radius` du `ThemeProvider` permettent de surcharger des tokens.
  * Avec `staticCSS`, ces surcharges ne sont pas injectées et le thème custom est ignoré.
- * Si l'app passe des couleurs personnalisées, **ne pas utiliser `staticCSS`**.
+ * Si l'app passe des couleurs ou des rayons personnalisés, **ne pas utiliser `staticCSS`**.
  *
  * ```tsx
  * // ❌ Les overrides color sont silencieusement ignorés

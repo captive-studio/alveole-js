@@ -20,16 +20,19 @@ import {
 } from '../constants';
 import { controlSizesFor } from '../constants/Control';
 import { pillSizeFor } from '../constants/Pill';
-import { RadiusList } from '../constants/Radius';
+import { RadiusValues } from '../constants/Radius';
 import { alpha } from './alphaColor';
 import { toCSSVarPalette } from './cssVarPalette';
 import { toCSSVarTypography } from './cssVarTypography';
 import { deepMerge } from './deepMerge';
 import { elevationStyle } from './elevationStyle';
+import { rayonsDuTheme } from './rayonsDuTheme';
 import { sanitizeCSSKey } from './sanitizeCSSKey';
 
 export type CustomBuilder = {
   color?: DeepPartial<PaletteSource>;
+  /** Surcharge partielle des rayons, en pixels. Sans effet sur le web avec `staticCSS`. */
+  radius?: Partial<RadiusValues>;
 };
 
 export function useThemeBuilder(params: CustomBuilder): Theme & { isReady: boolean } {
@@ -75,7 +78,7 @@ export function useThemeBuilder(params: CustomBuilder): Theme & { isReady: boole
     externalPadding,
 
     // Radius
-    radius: key => (Platform.OS === 'web' ? (`var(--radius-${key})` as const) : RadiusList[key]),
+    ...rayonsDuTheme(params.radius),
 
     // Dimensions des controles : la densite suit la largeur d'ecran, comme externalPadding
     control: key => controlSizesFor(variant)[key],

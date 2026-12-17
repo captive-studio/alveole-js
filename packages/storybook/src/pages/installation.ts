@@ -137,7 +137,7 @@ import config from '../alveole.config';
 
 export default function RootLayout() {
   return (
-    <AlveoleProvider tamaguiConfig={tamaguiConfig} palette={config.palette}>
+    <AlveoleProvider tamaguiConfig={tamaguiConfig} palette={config.palette} radius={config.radius}>
       <PageMetaProvider meta={[]}>
         <Slot />
       </PageMetaProvider>
@@ -148,19 +148,21 @@ export default function RootLayout() {
     ],
   },
   {
-    titre: '6. Personnaliser les couleurs',
+    titre: '6. Personnaliser les couleurs et les rayons',
     paragraphes: [
-      'Les couleurs se surchargent dans un fichier alveole.config.ts à la racine du projet, importé par le layout et passé à AlveoleProvider via la prop palette.',
+      'Les couleurs et les rayons se surchargent dans un fichier alveole.config.ts à la racine du projet, importé par le layout et passé à AlveoleProvider via les props palette et radius.',
       'La palette est partielle : seules les clés fournies remplacent celles d’Alveole. Les valeurs viennent de préférence des nuanciers exportés par @alveole/theme (Colors.RougeGroseille, Colors.BleuCaptive…) ; la rubrique Thème › Couleurs liste les clés disponibles.',
       'La clé light cible les jetons sémantiques du thème clair (artwork, background, border, text) ; les clés de premier niveau (primary, background.button, stepper…) ciblent les couleurs propres aux composants.',
       'La clé dark porte les mêmes jetons pour le mode sombre. La prop colorMode d’AlveoleProvider choisit le mode : light (défaut), dark, ou system pour suivre l’appareil. Web uniquement : le natif n’a pas encore de mode sombre. Voir la story AlveoleProvider.',
       "Ne pas écrire de blanc en dur (#fff, #ffffff, white) sur backgroundColor ou borderColor : il ne suit pas le mode de couleur. Passer par un jeton, par exemple color.light.background['default-grey']. La règle ESLint de @alveole/eslint-config le signale.",
+      'Les rayons (sm, md, lg, full) sont eux aussi partiels : seules les clés fournies remplacent celles d’Alveole, en pixels, sur web et natif. La rubrique Thème › Variables CSS montre les valeurs par défaut.',
+      'Avec staticCSS, les surcharges de couleurs et de rayons sont ignorées sur le web : retirer cette prop pour personnaliser le thème.',
     ],
     extraits: [
       {
         langage: 'typescript',
         fichier: 'alveole.config.ts',
-        source: `import { Colors, type DeepPartial, type Palette } from '@alveole/theme';
+        source: `import { Colors, type DeepPartial, type Palette, type RadiusValues } from '@alveole/theme';
 
 const palette: DeepPartial<Palette> = {
   light: {
@@ -195,12 +197,22 @@ const palette: DeepPartial<Palette> = {
   },
 };
 
-export default { palette };`,
+const radius: Partial<RadiusValues> = {
+  md: 12,
+  lg: 16,
+};
+
+export default { palette, radius };`,
       },
       {
         langage: 'tsx',
         fichier: 'app/_layout.tsx',
-        source: `<AlveoleProvider tamaguiConfig={tamaguiConfig} palette={config.palette} colorMode="system">
+        source: `<AlveoleProvider
+  tamaguiConfig={tamaguiConfig}
+  palette={config.palette}
+  radius={config.radius}
+  colorMode="system"
+>
   <Stack />
 </AlveoleProvider>`,
       },

@@ -1,7 +1,7 @@
 import { Colors, CustomPalette, Spacings } from '../constants';
 import { Elevations } from '../constants/Elevation';
 import { FontWeightMap } from '../constants/Font';
-import { RadiusList } from '../constants/Radius';
+import { RadiusList, RadiusValues } from '../constants/Radius';
 import { CustomTypography } from '../constants/Typography';
 import { Theme } from '../type';
 import { generateFocusRingCSS } from './focusRingCSS';
@@ -13,6 +13,8 @@ import { typographyVariableLines } from './typographyVariables';
 /** Ce que la generation du CSS lit du theme : le theme par defaut n'a besoin de rien d'autre. */
 type SourceDuCSS = {
   color: Pick<Theme['color'], '_constants' | '_rawLight'> & Partial<Pick<Theme['color'], '_rawDark'>>;
+  /** Absents, les rayons d'Alveole s'appliquent. */
+  _rawRadius?: RadiusValues;
 };
 
 const buildColorVarMap = (constants: Theme['color']['_constants']): Map<string, string> => {
@@ -54,7 +56,7 @@ export const generateCSSVariables = (theme: SourceDuCSS): string => {
   });
 
   // Radius
-  Object.entries(RadiusList).forEach(([key, value]) => {
+  Object.entries(theme._rawRadius ?? RadiusList).forEach(([key, value]) => {
     lines.push(`  --radius-${key}: ${value}px;`);
   });
 
