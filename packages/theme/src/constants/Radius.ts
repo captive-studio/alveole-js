@@ -7,4 +7,6 @@ export const RadiusList = {
 
 // helpers
 export type RadiusKey = keyof typeof RadiusList;
-export type Radius = (typeof RadiusList)[RadiusKey] | `var(--radius-${RadiusKey})`;
+/** Valeurs en pixels, celles d'Alveole ou celles d'une application qui les surcharge. */
+export type RadiusValues = Record<RadiusKey, number>;
+export type Radius = number | `var(--radius-${RadiusKey})`;

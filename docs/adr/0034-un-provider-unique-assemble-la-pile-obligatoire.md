@@ -10,7 +10,7 @@ sans lesquels un composant Alveole ne fonctionne pas : `SafeAreaProvider` ›
 `ThemeProvider` › `TamaguiProvider` › `KeyboardProvider` › `Toasts`. Il prend
 la config Tamagui de l'application (`tamaguiConfig`, obligatoire, car le
 `declare module 'tamagui'` qui la type vit dans l'application), la palette
-(`palette`) et transmet `loader`, `onReady` et `staticCSS` au `ThemeProvider`.
+(`palette`) et transmet `loader`, `onReady`, `radius` et `staticCSS` au `ThemeProvider`.
 
 Le motif n'est pas d'économiser des lignes mais de tenir un ordre que la
 documentation ne savait plus transmettre : le Sheet de Tamagui v3 lit ses

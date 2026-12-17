@@ -1,4 +1,4 @@
-import { RadiusList } from '@alveole/theme';
+import { useTheme } from '@alveole/theme';
 import {
   RNTamaguiViewNonStyleProps,
   styled,
@@ -30,7 +30,8 @@ export type BoxElement = TamaguiElement;
 
 export const Box = React.forwardRef<BoxElement, BoxProps>(function Box(props, ref) {
   const { tag, style, borderRadius, mt, mb, mr, ml, m, pt, pb, pl, pr, p, gap, ...viewProps } = props;
-  const rayon = borderRadius && RadiusList[borderRadius];
+  const theme = useTheme();
+  const rayon = borderRadius && theme.radius(borderRadius);
   const radius = {
     borderBottomRightRadius: rayon,
     borderTopRightRadius: rayon,

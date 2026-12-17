@@ -1,4 +1,4 @@
-import { Colors, CustomPalette } from '../constants';
+import { Colors, CustomPalette, RadiusList } from '../constants';
 import { FOCUS_ATTRIBUTE } from '../constants/Focus';
 import { LINK_ATTRIBUTE } from '../constants/Link';
 import { generateThemeCSSParts, injectVariableCSS } from './injectVariableCSS';
@@ -76,6 +76,14 @@ describe('bague de focus', () => {
   it('emet la regle de focus avec le reste du CSS du paquet', () => {
     expect(generateThemeCSSParts().some(part => part.includes(':focus-visible'))).toBe(true);
   });
+});
+
+it('émet les rayons surchargés par l application', () => {
+  const color = { _constants: Colors, _rawLight: CustomPalette.light };
+  const css = generateThemeCSSParts({ color, _rawRadius: { ...RadiusList, md: 12 } }).join('\n');
+
+  expect(css).toContain('--radius-md: 12px;');
+  expect(css).toContain('--radius-lg: 10px;');
 });
 
 describe('injectVariableCSS', () => {

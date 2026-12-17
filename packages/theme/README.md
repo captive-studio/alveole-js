@@ -139,6 +139,10 @@ radius('lg'); // 10
 radius('full'); // 99999
 ```
 
+Sur le web, `radius` renvoie la variable CSS correspondante (`var(--radius-md)`).
+
+Pour changer ces valeurs dans une application, voir « Personnaliser les rayons ».
+
 ## Breakpoints & variante
 
 ```tsx
@@ -203,14 +207,43 @@ module.exports = { palette };
 // <ThemeProvider color={config.palette}>
 ```
 
+## Personnaliser les rayons
+
+```tsx
+<ThemeProvider radius={{ md: 12, lg: 16 }}>
+  <App />
+</ThemeProvider>
+```
+
+Les valeurs sont en pixels. Les clés absentes gardent la valeur d'Alveole. La prop existe aussi sur
+`AlveoleProvider`. Comme `color`, elle est ignorée sur le web avec `staticCSS`.
+
+> (Recommandé) Centraliser la surcharge dans `alveole.config.js`, à côté de la palette :
+
+```js
+/** @type {Partial<import('@alveole/theme').RadiusValues>} */
+const radius = {
+  md: 12,
+  lg: 16,
+};
+
+module.exports = { palette, radius };
+
+// Utiliser dans le provider :
+// <ThemeProvider color={config.palette} radius={config.radius}>
+```
+
 ## Variables CSS (web)
 
-Sur le web, `ThemeProvider` injecte automatiquement des variables CSS pour les couleurs, l'espacement et les fonts :
+Sur le web, `ThemeProvider` injecte automatiquement des variables CSS pour les couleurs, l'espacement, les rayons et les fonts :
 
 ```css
 /* Spacing */
 var(--spacing-2W)
 var(--spacing-3W)
+
+/* Radius */
+var(--radius-md)
 
 /* Colors */
 var(--color-Neutre-200)

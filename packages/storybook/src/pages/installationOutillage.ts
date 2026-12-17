@@ -8,7 +8,7 @@ export const ETAPES_D_OUTILLAGE: readonly EtapeDInstallation[] = [
   {
     titre: '7. Thème dynamique (facultatif)',
     paragraphes: [
-      'Quand les couleurs dépendent de données chargées à l’exécution (une société, un client), fusionner alveole.config avec la palette calculée grâce à deepMerge (@alveole/theme), puis passer le résultat au ThemeProvider. deepMerge ignore les valeurs absentes : une palette partielle ne remplace que ses clés.',
+      'Quand les couleurs dépendent de données chargées à l’exécution (une société, un client), fusionner alveole.config avec la palette calculée grâce à deepMerge (@alveole/theme), puis passer le résultat au ThemeProvider. deepMerge ignore les valeurs absentes : une palette partielle ne remplace que ses clés. Les rayons suivent le même principe, par la prop radius.',
     ],
     extraits: [
       {
@@ -27,7 +27,11 @@ export const ClientThemeProvider = ({
 }) => {
   const color = React.useMemo(() => deepMerge(config.palette, clientPalette), [clientPalette]);
 
-  return <ThemeProvider color={color}>{children}</ThemeProvider>;
+  return (
+    <ThemeProvider color={color} radius={config.radius}>
+      {children}
+    </ThemeProvider>
+  );
 };`,
       },
     ],
