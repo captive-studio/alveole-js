@@ -15,7 +15,7 @@ export const useStyles = makeStyles(({ color, spacing, radius, text }) => ({
     height: HAUTEUR_ITEM,
     paddingHorizontal: RETRAIT_ICONE,
     borderWidth: 1,
-    borderRadius: radius('lg'),
+    borderRadius: radius('md'),
     borderColor: color.light.border['default-grey'],
     // Comme un TextInput, le champ ferme reste blanc sur un fond teinte (barre, Sidebar).
     backgroundColor: color.light.background['default-grey'],
@@ -27,7 +27,6 @@ export const useStyles = makeStyles(({ color, spacing, radius, text }) => ({
   triggerMobile: {
     height: HAUTEUR_ITEM_MOBILE,
     paddingHorizontal: 15,
-    borderRadius: 10,
   },
   placeholder: {
     ...text['Corps de texte'].SM.Regular,
