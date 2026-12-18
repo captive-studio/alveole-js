@@ -25,7 +25,7 @@ const lanceur = ({ color, spacing, spacingValue, radius }: Theme) =>
       right: -spacingValue('1V'),
       width: 10,
       height: 10,
-      borderRadius: 5,
+      borderRadius: radius('full'),
       backgroundColor: color.light.background['action-high-error'],
       borderWidth: 2,
       borderColor: color.light.background['default-grey'],
@@ -33,7 +33,7 @@ const lanceur = ({ color, spacing, spacingValue, radius }: Theme) =>
     unreadBadge: {
       minWidth: 22,
       height: 22,
-      borderRadius: 11,
+      borderRadius: radius('full'),
       marginRight: 0,
       color: color.light.text['inverted-grey'],
       backgroundColor: color.light.background['action-high-error'],
@@ -44,11 +44,11 @@ const lanceur = ({ color, spacing, spacingValue, radius }: Theme) =>
     launcher: {
       width: 52,
       height: 52,
-      borderRadius: 26,
-      borderTopLeftRadius: 26,
-      borderTopRightRadius: 26,
-      borderBottomLeftRadius: 26,
-      borderBottomRightRadius: 26,
+      borderRadius: radius('full'),
+      borderTopLeftRadius: radius('full'),
+      borderTopRightRadius: radius('full'),
+      borderBottomLeftRadius: radius('full'),
+      borderBottomRightRadius: radius('full'),
     },
     tabPanel: { flex: 1, minHeight: 0 },
     panel: {
@@ -117,7 +117,7 @@ const cadre = ({ color, text, spacing, spacingValue, radius }: Theme) =>
     row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing('1V') },
   }) satisfies Table;
 
-const fil = ({ color, text, spacing, spacingValue }: Theme) =>
+const fil = ({ color, text, spacing, spacingValue, radius }: Theme) =>
   ({
     messages: { flex: 1 },
     conversation: { flex: 1, minHeight: 0, position: 'relative' },
@@ -156,7 +156,7 @@ const fil = ({ color, text, spacing, spacingValue }: Theme) =>
     },
     messageImages: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing('1V'), maxWidth: '100%' },
     messageImage: {
-      borderRadius: 12,
+      borderRadius: radius('lg', 2),
       overflow: 'hidden',
       borderWidth: 1,
       borderColor: color.light.border['default-grey'],
@@ -168,11 +168,11 @@ const fil = ({ color, text, spacing, spacingValue }: Theme) =>
       paddingRight: 11,
       paddingTop: spacing('1V'),
       paddingBottom: spacing('1V'),
-      borderRadius: 18,
+      borderRadius: radius('lg', 8),
       maxWidth: '100%',
     },
-    clientMessage: { borderBottomRightRadius: 4, backgroundColor: color.light.background['contrast-info'] },
-    operatorMessage: { borderBottomLeftRadius: 4, backgroundColor: color.light.background['contrast-grey'] },
+    clientMessage: { borderBottomRightRadius: radius('sm'), backgroundColor: color.light.background['contrast-info'] },
+    operatorMessage: { borderBottomLeftRadius: radius('sm'), backgroundColor: color.light.background['contrast-grey'] },
     loader: { alignItems: 'center', padding: spacing('2W') },
     body: { ...text['Corps de texte'].SM.Regular, color: color.light.text['default-grey'] },
   }) satisfies Table;

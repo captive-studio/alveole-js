@@ -19,6 +19,21 @@ module.exports = [
     },
   },
   {
+    // Un rayon en dur ignore l'échelle et sa surcharge par l'application (guide « Arrondis »).
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}', '**/*.test.*.{ts,tsx}', '**/*.stories.tsx'],
+    rules: {
+      'no-restricted-syntax': [
+        severite,
+        ...selecteursPartages,
+        {
+          selector: 'Property[key.name=/^border(\\w*)Radius$/] > Literal[raw=/^([1-9]|\\D)/]',
+          message: "Rayon en dur : utiliser radius(key) ou radius(key, ecart) d'@alveole/theme.",
+        },
+      ],
+    },
+  },
+  {
     // ADR 0027 : jsdom n'a pas de moteur de mise en page, un style calcule y vaut ce que le style
     // declare dit qu'il vaut. Un test vert n'y prouve pas le rendu.
     files: ['**/*.test.{ts,tsx}', '**/*.test.*.{ts,tsx}'],
