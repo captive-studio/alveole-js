@@ -25,8 +25,16 @@ export default {
   styleFn: useStyles,
 } satisfies Story;
 
+// Les items pressables ne menent a aucune URL : la story garde l'item courant et le donne a
+// chacun, pour qu'un clic le selectionne comme une navigation le ferait.
+const useItemCourant = (initial: string) => {
+  const [courant, setCourant] = useState(initial);
+  return (title: string) => ({ title, selected: courant === title, onPress: () => setCourant(title) });
+};
+
 export const ExampleUsage = () => {
   const controller = useSidebar();
+  const item = useItemCourant('Item 1');
 
   return (
     <Sidebar
@@ -38,14 +46,14 @@ export const ExampleUsage = () => {
       }
       footer={<SidebarItem pressable leading="LogOut" title="Se déconnecter" onPress={console.log} />}
     >
-      <SidebarItem pressable title="Item 1" onPress={console.log} />
-      <SidebarItem pressable title="Item 2" counter={3} onPress={console.log} />
-      <SidebarItem pressable title="Item 3" counter={5} counterVariant="primary" onPress={console.log} />
-      <SidebarItem pressable title="Item 4" counter={2} counterVariant="warning" onPress={console.log} />
+      <SidebarItem pressable {...item('Item 1')} />
+      <SidebarItem pressable {...item('Item 2')} counter={3} />
+      <SidebarItem pressable {...item('Item 3')} counter={5} counterVariant="primary" />
+      <SidebarItem pressable {...item('Item 4')} counter={2} counterVariant="warning" />
 
       <SidebarGroup title="Groupe">
-        <SidebarItem pressable title="Item group 1" onPress={console.log} />
-        <SidebarItem pressable title="Item group 2" onPress={console.log} />
+        <SidebarItem pressable {...item('Item group 1')} />
+        <SidebarItem pressable {...item('Item group 2')} />
       </SidebarGroup>
     </Sidebar>
   );
@@ -64,6 +72,7 @@ const LogoDOrganisation = ({ nom }: { nom: string }) => (
 
 export const AvecHeaderEtFooter = () => {
   const [orga, setOrga] = useState('Alveole');
+  const item = useItemCourant('Tableau de bord');
 
   const logo = (
     <ActionMenu
@@ -113,14 +122,14 @@ export const AvecHeaderEtFooter = () => {
 
   return (
     <Sidebar logo={logo} footer={footer}>
-      <SidebarItem pressable leading="LayoutDashboard" title="Tableau de bord" onPress={console.log} />
-      <SidebarItem pressable leading="Users" title="Utilisateurs" onPress={console.log} />
-      <SidebarItem pressable leading="FileText" title="Rapports" onPress={console.log} />
+      <SidebarItem pressable leading="LayoutDashboard" {...item('Tableau de bord')} />
+      <SidebarItem pressable leading="Users" {...item('Utilisateurs')} />
+      <SidebarItem pressable leading="FileText" {...item('Rapports')} />
 
       <SidebarDivider />
 
-      <SidebarItem pressable leading="Settings" title="Configuration" onPress={console.log} />
-      <SidebarItem pressable leading="Bell" title="Notifications" onPress={console.log} />
+      <SidebarItem pressable leading="Settings" {...item('Configuration')} />
+      <SidebarItem pressable leading="Bell" {...item('Notifications')} />
     </Sidebar>
   );
 };
