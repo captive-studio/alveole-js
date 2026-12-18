@@ -31,6 +31,7 @@ const coque = ({ color, spacing }: Theme) =>
       borderColor: color.light.border['default-grey'],
       borderBottomWidth: 1,
       backgroundColor: 'transparent',
+      position: 'relative',
       overflowX: 'scroll', // On ajoute un scroll horizontal pour les petits écrans
     },
     tabsContent: {
@@ -67,9 +68,15 @@ const onglet = ({ color, spacing, radius }: Theme) =>
       borderTopLeftRadius: radius('md'),
       borderTopRightRadius: radius('md'),
     },
-    tabsTabActive: {
-      borderBottomColor: color.light.border['default-primary'],
+    // Le souligne de l'onglet actif : un seul trait pour toute la barre, qui glisse d'un onglet
+    // a l'autre. Pose en absolu sur le bas de la liste, a l'endroit du `border-bottom`
+    // transparent de chaque onglet, qui lui garde sa place.
+    indicateur: {
+      position: 'absolute',
+      left: 0,
+      bottom: 0,
       borderBottomWidth: 2,
+      borderBottomColor: color.light.border['default-primary'],
     },
     wrapper: {
       display: 'flex',
@@ -104,6 +111,13 @@ const contenuDeLOnglet = ({ color, text }: Theme) =>
     },
     tabsLabel: {
       ...text['Corps de texte'].SM.Regular,
+    },
+    libelleSuperpose: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      alignItems: 'center',
     },
     tabsLabelActive: {
       ...text['Corps de texte'].SM.Bold,

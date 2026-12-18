@@ -4,7 +4,6 @@ import { apparenceDeLOnglet } from './Tabs.apparence';
 // pas leur contenu, qui vient du theme.
 const styles = {
   tabsTab: { a: 'base' },
-  tabsTabActive: { a: 'actif' },
   wrapper: { b: 'base' },
   wrapperHover: { b: 'survole' },
   tabIcon: { c: 'base' },
@@ -15,11 +14,12 @@ const styles = {
 
 // Le focus n'est plus une couche d'apparence : il vient de la regle CSS `:focus-visible` du
 // theme, la seule qui distingue le clavier de la souris. Empile ici, il s'affichait aussi au
-// clic. Ce qui reste a verifier, c'est que l'etat actif se pose bien par-dessus la base.
-test('empile la couche active par-dessus la base du bouton', () => {
+// clic. Le souligne actif non plus : c'est l'indicateur glissant de `Tabs`, partage par tous
+// les onglets, qui le dessine. Le bouton actif garde donc la meme apparence que les autres.
+test('laisse au bouton actif l apparence de base, le souligne etant l indicateur glissant', () => {
   const { onglet } = apparenceDeLOnglet(styles, { actif: true, survole: false });
 
-  expect(onglet).toEqual({ a: 'actif' });
+  expect(onglet).toEqual({ a: 'base' });
 });
 
 // Le survol teinte le fond de la pastille, pas le bouton qui la porte : le bouton n'a pas de

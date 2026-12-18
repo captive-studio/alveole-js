@@ -59,9 +59,11 @@ describe('StoryDetailScreen, ce que la fiche montre', () => {
     const { getByRole, queryByRole } = renderScreen(<StoryDetailScreen story={fiche} />);
 
     expect({
-      onglet: getByRole('tab', { name: 'Examples' }).textContent,
+      // Le nom accessible, pas `textContent` : l'onglet porte son libelle en deux graisses
+      // superposees pour le fondu, dont une masquee aux lecteurs d'ecran.
+      onglet: getByRole('tab', { name: 'Examples' }).getAttribute('role'),
       bouton: queryByRole('button', { name: 'Examples' }),
-    }).toEqual({ onglet: 'Examples', bouton: null });
+    }).toEqual({ onglet: 'tab', bouton: null });
   });
 });
 
