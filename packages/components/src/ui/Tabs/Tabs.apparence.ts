@@ -4,14 +4,7 @@
 // sur ses cles, pas sur un type de couche commun, sinon la table du theme et celle des tests
 // devraient se ressembler.
 type CoucheDApparence =
-  | 'tabsTab'
-  | 'tabsTabActive'
-  | 'wrapper'
-  | 'wrapperHover'
-  | 'tabIcon'
-  | 'tabIconHover'
-  | 'tabsLabel'
-  | 'tabsLabelActive';
+  'tabsTab' | 'wrapper' | 'wrapperHover' | 'tabIcon' | 'tabIconHover' | 'tabsLabel' | 'tabsLabelActive';
 
 export type EtatDeLOnglet = {
   actif: boolean;
@@ -22,10 +15,7 @@ export const apparenceDeLOnglet = <Table extends Record<CoucheDApparence, object
   styles: Table,
   { actif, survole }: EtatDeLOnglet,
 ) => ({
-  onglet: {
-    ...styles.tabsTab,
-    ...(actif ? styles.tabsTabActive : {}),
-  },
+  onglet: styles.tabsTab,
   enveloppe: {
     ...styles.wrapper,
     ...(survole ? styles.wrapperHover : {}),

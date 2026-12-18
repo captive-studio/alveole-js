@@ -21,6 +21,7 @@ const ongletSurvolable = (onHover: (value: string | null) => void) =>
           disabled={false}
           onHover={onHover}
           onInteraction={() => {}}
+          onLayout={() => {}}
         />
       </TamaguiTabs.List>
     </TamaguiTabs>,

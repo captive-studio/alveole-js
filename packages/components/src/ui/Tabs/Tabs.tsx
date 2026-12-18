@@ -6,8 +6,10 @@ import { Box, BoxProps } from '../../core/Box';
 import { Leading } from '../Leading';
 import { useStyles } from './Tabs.styles';
 import { TabsContent } from './TabsContent';
+import { TabsSouligne } from './TabsSouligne';
 import { TabsTab } from './TabsTab';
 import { useAnchorSync } from './useAnchorSync';
+import { useSouligne } from './useSouligne';
 import { useTabsState } from './useTabsState';
 
 export type TabsProps = Omit<BoxProps, 'children' | 'onChange'> & {
@@ -55,6 +57,8 @@ export const Tabs = (props: TabsProps) => {
   // contenu, celui de l'onglet courant. L'action de barre suit la meme regle.
   const ongletCourant = tabs.find(tab => tab.value === currentTab);
 
+  const { refListe, positionActive, surLayout } = useSouligne(currentTab);
+
   return (
     <Box tag="tabs-container" style={[styles.container, style]} {...boxProps}>
       <TamaguiTabs
@@ -76,7 +80,7 @@ export const Tabs = (props: TabsProps) => {
             entre les onglets. Elle doit donc montrer la bague, sans quoi la tabulation s'arrete
             la sans que rien ne l'indique - mesure en navigateur. La sortir de l'ordre de
             tabulation rendrait le composant entierement inatteignable. */}
-        <TamaguiTabs.List loop={false} style={styles.tabsList} {...focusRingProps()}>
+        <TamaguiTabs.List ref={refListe} loop={false} style={styles.tabsList} {...focusRingProps()}>
           {tabs.map(tab => (
             <TabsTab
               key={tab.value}
@@ -88,8 +92,11 @@ export const Tabs = (props: TabsProps) => {
               disabled={tabs.length < 2}
               onHover={setHoverTab}
               onInteraction={handleOnInteraction}
+              onLayout={surLayout}
             />
           ))}
+
+          <TabsSouligne position={positionActive} />
 
           {ongletCourant?.renderAction && <Box ml={'auto'}>{ongletCourant.renderAction()}</Box>}
         </TamaguiTabs.List>

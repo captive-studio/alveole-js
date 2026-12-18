@@ -1,4 +1,4 @@
-import { makeStyles } from '@alveole/theme';
+import { makeStyles, motionTransition } from '@alveole/theme';
 
 export const useStyles = makeStyles(({ color, text, radius, pill }) => ({
   counter: {
@@ -7,6 +7,9 @@ export const useStyles = makeStyles(({ color, text, radius, pill }) => ({
     paddingLeft: pill('sm').paddingInline,
     backgroundColor: color.light.background['contrast-grey'],
     borderRadius: radius('full'),
+    // Un onglet qui devient actif fait passer son compteur en `primary` : sans transition, la
+    // pastille changeait de couleur d'un coup, pendant que le souligne et le libelle glissent.
+    ...motionTransition(['background-color', 'color']),
     ...text['Corps de texte'].XS.Bold,
   },
   counterPrimary: {
