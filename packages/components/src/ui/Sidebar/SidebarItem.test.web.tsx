@@ -67,21 +67,21 @@ test("rend l'entree qui agit en element button natif", () => {
 // Le filet bleu signale la page courante dans les deux mises en page, qui le dessinaient
 // chacune de leur côté.
 test('pose le filet de la page courante dans le tiroir mobile', () => {
-  const { container } = renderOnMobile(<SidebarItem title="Accueil" href="/" />);
+  const { queryByTestId } = renderOnMobile(<SidebarItem title="Accueil" href="/" />);
 
-  expect(container.querySelector('sidebar-item-indicator')).not.toBeNull();
+  expect(queryByTestId('filet-courant')).not.toBeNull();
 });
 
 test('ne pose pas de filet sur les autres entrees', () => {
-  const { container } = renderOnDesktop(<SidebarItem title="Button" href="/components/Button" />);
+  const { queryByTestId } = renderOnDesktop(<SidebarItem title="Button" href="/components/Button" />);
 
-  expect(container.querySelector('sidebar-item-indicator')).toBeNull();
+  expect(queryByTestId('filet-courant')).toBeNull();
 });
 
 test('pose le filet de la page courante sur ordinateur', () => {
-  const { container } = renderOnDesktop(<SidebarItem title="Accueil" href="/" />);
+  const { queryByTestId } = renderOnDesktop(<SidebarItem title="Accueil" href="/" />);
 
-  expect(container.querySelector('sidebar-item-indicator')).not.toBeNull();
+  expect(queryByTestId('filet-courant')).not.toBeNull();
 });
 
 // une clause ne vit que sur la prop qui porte le repos (ADR 0031) : le fond de la page
@@ -115,4 +115,16 @@ test('affiche le compteur en variante warning', () => {
   const { getByText } = renderOnDesktop(<SidebarItem title="Alertes" href="/x" counter={2} counterVariant="warning" />);
 
   expect(getByText('2')).toBeTruthy();
+});
+
+// Un item pressable ne mene a aucune URL : c'est le parent qui dit s'il est courant.
+test('pose le filet sur l item pressable que le parent dit selectionne', () => {
+  const { queryByTestId, getByRole } = renderOnDesktop(
+    <SidebarItem pressable selected title="Tableau de bord" onPress={() => undefined} />,
+  );
+
+  expect({
+    filet: queryByTestId('filet-courant') !== null,
+    selectionne: getByRole('button', { name: 'Tableau de bord' }).getAttribute('aria-current'),
+  }).toEqual({ filet: true, selectionne: 'page' });
 });

@@ -2,7 +2,9 @@ import { useTheme } from '@alveole/theme';
 import { usePathname } from 'expo-router';
 import React from 'react';
 import { Pressable } from 'react-native';
+import { View } from 'tamagui';
 import { A, AProps } from '../../core/A';
+import { useAnimer } from '../../core/animation/animer';
 import { Box } from '../../core/Box';
 import { fondAuSurvol } from '../../core/styleTamagui/fondAuSurvol';
 import { Typography } from '../../core/Typography';
@@ -29,6 +31,11 @@ export type SidebarItemPressable = SidebarItemCompteur & {
   title: string;
   leading?: Leading;
   onPress: () => void;
+  /**
+   * Marque l'item comme courant. Un item pressable ne mene a aucune URL : sa selection ne peut
+   * pas se deduire de la route, c'est au parent de la dire.
+   */
+  selected?: boolean;
 };
 
 export type SidebarItemProps = SidebarItemNavigable | SidebarItemPressable;
@@ -42,7 +49,7 @@ const SidebarItemEnveloppe = ({
   children,
 }: React.PropsWithChildren<{ item: SidebarItemProps; isCurrentPage: boolean }>) =>
   item.pressable ? (
-    <Pressable accessibilityRole="button" onPress={item.onPress}>
+    <Pressable accessibilityRole="button" aria-current={isCurrentPage ? 'page' : undefined} onPress={item.onPress}>
       {children}
     </Pressable>
   ) : (
@@ -56,14 +63,24 @@ const SidebarItemEnveloppe = ({
 
 const useEstPageCourante = (item: SidebarItemProps) => {
   const pathname = usePathname();
-  return !item.pressable && pathname === item.href;
+  return item.pressable ? !!item.selected : pathname === item.href;
 };
 
-const IndicateurPageCourante = () => {
+// Toujours monte, pour pouvoir animer son apparition : le trait grandit depuis le centre de la
+// ligne quand elle devient courante, et se replie quand elle cesse de l'etre.
+const IndicateurPageCourante = ({ visible }: { visible: boolean }) => {
   const styles = useStyles();
+  const animer = useAnimer();
   return (
-    <Box tag="sidebar-item-indicator" style={styles.sidebarItemSelectedIndicator}>
-      <Box style={styles.sidebarItemSelectedIndicatorContent} />
+    <Box tag="sidebar-item-indicator" style={styles.sidebarItemSelectedIndicator} pointerEvents="none">
+      <View
+        style={styles.sidebarItemSelectedIndicatorContent}
+        // Le trait reste monte pour s'animer : seul cet identifiant dit, en test, s'il est affiche.
+        testID={visible ? 'filet-courant' : 'filet-masque'}
+        scaleY={visible ? 1 : 0}
+        opacity={visible ? 1 : 0}
+        {...animer('base')}
+      />
     </Box>
   );
 };
@@ -91,7 +108,7 @@ const SidebarItemDesktop = (props: SidebarItemProps) => {
   return (
     <SidebarItemEnveloppe item={props} isCurrentPage={isCurrentPage}>
       <Box style={styles.sidebarItemContainerDesktop}>
-        {isCurrentPage && <IndicateurPageCourante />}
+        <IndicateurPageCourante visible={isCurrentPage} />
         <Box
           tag="sidebar-item"
           style={{ ...styles.sidebarItemDesktop, ...forme }}
@@ -138,7 +155,7 @@ const SidebarItemMobile = (props: SidebarItemProps) => {
   return (
     <SidebarItemEnveloppe item={props} isCurrentPage={isCurrentPage}>
       <Box>
-        {isCurrentPage && <IndicateurPageCourante />}
+        <IndicateurPageCourante visible={isCurrentPage} />
         <Box tag="sidebar-item" style={{ ...styles.sidebarItemMobile, ...forme }} backgroundColor={fond}>
           <LeadingSlot
             contenu={leading}
