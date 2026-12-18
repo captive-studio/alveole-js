@@ -29,3 +29,14 @@ it('rend la variable CSS sur le web, la valeur restant dans _rawRadius', () => {
   expect(radius('md')).toBe('var(--radius-md)');
   expect(_rawRadius.md).toBe(12);
 });
+
+it('ajoute l écart au rayon en natif', () => {
+  expect(rayonsDuTheme({ md: 12 }).radius('md', 16)).toBe(28);
+});
+
+it('ajoute l écart par calc sur le web, sans calc pour un écart nul', () => {
+  Platform.OS = 'web';
+  const { radius } = rayonsDuTheme();
+
+  expect([radius('md', 16), radius('md', 0)]).toEqual(['calc(var(--radius-md) + 16px)', 'var(--radius-md)']);
+});

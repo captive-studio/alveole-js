@@ -33,7 +33,8 @@ export interface Theme {
   shadows: typeof elevationStyle;
 
   // Radius
-  radius: (key: RadiusKey) => Radius;
+  /** `ecart` : padding (+ bordure) du conteneur ; renvoie le rayon concentrique à un enfant `key`. */
+  radius: (key: RadiusKey, ecart?: number) => Radius;
   /** Rayons en pixels, surcharge comprise, utilisés par injectVariableCSS */
   _rawRadius: RadiusValues;
 

@@ -4,6 +4,7 @@ export * from './components/UIKitColumn';
 export * from './components/UIKitTopBar';
 export type * from './couleurs/catalogueDesCouleurs';
 export * from './navigation';
+export * from './pages/ArrondisPage';
 export * from './pages/FormulairesPage';
 export * from './pages/InstallationPage';
 export * from './pages/MigrationV2Page';
