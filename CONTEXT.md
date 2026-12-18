@@ -23,5 +23,7 @@ lire que la section utile à la zone touchée :
   composants : contenu de tête, contenu de fin, marge extérieure.
 - [Couleurs](docs/context/couleurs.md) : vocabulaire des couleurs du thème :
   nuance, rang, famille d'échelles, famille de tokens, token sémantique.
+- [Arrondis](docs/context/arrondis.md) : vocabulaire des coins arrondis :
+  rayon, élément arrondi, conteneur arrondi, écart, arrondis concentriques.
 - [Qualité](docs/context/qualite.md) : vocabulaire des garde-fous mesurés du
   dépôt : cliquets, violations, clichés.

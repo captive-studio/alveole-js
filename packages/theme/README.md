@@ -141,6 +141,10 @@ radius('full'); // 99999
 
 Sur le web, `radius` renvoie la variable CSS correspondante (`var(--radius-md)`).
 
+Un second argument, l'écart (padding du conteneur, plus sa bordure), donne le rayon d'un
+conteneur concentrique à son enfant : `radius('md', spacingValue('2W'))` vaut 6 + 16 en natif,
+`calc(var(--radius-md) + 16px)` sur le web. Voir le guide « Arrondis » du catalogue.
+
 Pour changer ces valeurs dans une application, voir « Personnaliser les rayons ».
 
 ## Breakpoints & variante

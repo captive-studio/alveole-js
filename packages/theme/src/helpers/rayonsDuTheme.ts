@@ -8,7 +8,11 @@ export const rayonsDuTheme = (surcharge?: Partial<RadiusValues>): Pick<Theme, 'r
   const valeurs = deepMerge<RadiusValues>(RadiusList, surcharge);
 
   return {
-    radius: key => (Platform.OS === 'web' ? (`var(--radius-${key})` as const) : valeurs[key]),
+    // ecart : padding (+ bordure) d'un conteneur, pour que son coin soit concentrique à celui de l'enfant.
+    radius: (key, ecart = 0) => {
+      if (Platform.OS !== 'web') return valeurs[key] + ecart;
+      return ecart ? (`calc(var(--radius-${key}) + ${ecart}px)` as const) : (`var(--radius-${key})` as const);
+    },
     _rawRadius: valeurs,
   };
 };
