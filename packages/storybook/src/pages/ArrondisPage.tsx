@@ -23,7 +23,7 @@ const Exemple = ({ concentrique, legende }: { concentrique: boolean; legende: st
       >
         <View
           style={{
-            height: 80,
+            height: spacingValue('8W'),
             borderRadius: radius(ENFANT),
             backgroundColor: color.light.background['default-grey'],
           }}
