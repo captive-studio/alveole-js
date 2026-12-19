@@ -1,4 +1,4 @@
-import { fireEvent, renderScreen, screen } from '../../__tests__/helpers/renderScreen';
+import { fireEvent, renderScreen, screen, waitFor } from '../../__tests__/helpers/renderScreen';
 import { StorybookModule } from '../types';
 import { StoriesScreen } from './StoriesScreen';
 
@@ -82,12 +82,14 @@ describe('StoriesScreen, ce que les menus filtrent', () => {
 
   // Le bouton porte le filtre actif plutot que son libelle generique : c'est la seule trace
   // du filtre une fois le menu referme.
-  it('affiche le tag choisi sur le bouton du menu', () => {
+  // Le menu sort en fondu : on attend la fin de sa sortie, qui le retire de la page.
+  it('affiche le tag choisi sur le bouton du menu', async () => {
     rendreLaListe();
 
     ouvrirLeMenu('Tags');
     choisirDansLeMenu('core');
 
+    await waitFor(() => expect(entreeDeMenu('Web only')).toBeUndefined());
     expect(screen.getByRole('button', { name: 'core' })).toBeTruthy();
     expect(screen.queryByText('Tags')).toBeNull();
   });
@@ -112,14 +114,14 @@ describe('StoriesScreen, ce que les menus filtrent', () => {
 
   // Les deux menus partagent un seul etat d'ouverture : en ouvrir un referme l'autre, sinon
   // deux listes deroulantes se superposeraient.
-  it('referme un menu quand on ouvre l autre', () => {
+  it('referme un menu quand on ouvre l autre', async () => {
     rendreLaListe();
 
     ouvrirLeMenu('Tags');
     ouvrirLeMenu('Indicateurs');
 
     expect(entreeDeMenu('Web only')).toBeTruthy();
-    expect(entreeDeMenu('core')).toBeUndefined();
+    await waitFor(() => expect(entreeDeMenu('core')).toBeUndefined());
   });
 });
 
