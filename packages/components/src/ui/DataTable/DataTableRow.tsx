@@ -1,3 +1,4 @@
+import { useAnimer } from '../../core/animation/animer';
 import { Box } from '../../core/Box';
 import { CheckboxContainer, CheckboxIndicator } from '../Checkbox';
 import { useStyles } from './DataTable.styles';
@@ -44,11 +45,13 @@ export const DataTableRow = <Row,>(props: DataTableRowProps<Row>) => {
     onPress,
   } = props;
   const styles = useStyles();
+  const animer = useAnimer();
 
   return (
     <Box
       tag="data-table-row"
       onPress={onPress}
+      {...animer('instant')}
       backgroundColor={{
         default: (selected ? styles.rowSelected : styles.rowBackground).backgroundColor,
         hover: onPress ? styles.rowHover.backgroundColor : undefined,
