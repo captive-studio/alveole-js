@@ -1,4 +1,4 @@
-import { makeStyles } from '@alveole/theme';
+import { makeStyles, motionTransition } from '@alveole/theme';
 import { sansEstompage } from '../../core/styleTamagui/sansEstompage';
 
 export const useStyles = makeStyles(({ text, color, spacing }) => ({
@@ -16,6 +16,8 @@ export const useStyles = makeStyles(({ text, color, spacing }) => ({
     padding: 1,
     marginTop: 'auto',
     marginBottom: 'auto',
+    // Le rail change de teinte en meme temps que la pastille glisse.
+    ...motionTransition(['background-color', 'border-color']),
   },
   switchButtonChecked: {
     backgroundColor: color.light.background['default-grey-hover'],
