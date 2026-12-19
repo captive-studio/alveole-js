@@ -71,7 +71,10 @@ export const AccordionItem = (props: AccordionItemProps) => {
       </TamaguiAccordion.Trigger>
       <TamaguiAccordion.HeightAnimator {...animer('fast')} style={{ overflow: 'hidden', position: 'relative' }}>
         <TamaguiAccordion.Content
-          {...animer('instant')}
+          {...animer('fast')}
+          // Le contenu arrive en fondu et descend un peu ; la hauteur reste celle du HeightAnimator.
+          opacity={{ default: 1, enter: 0 }}
+          y={{ default: 0, enter: -4 }}
           style={{ ...styles.accordionItemContent, padding: noPadding ? 0 : undefined }}
         >
           {children}
