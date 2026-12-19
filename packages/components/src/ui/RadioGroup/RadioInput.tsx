@@ -1,5 +1,6 @@
 import { focusRingProps } from '@alveole/theme';
 import { RadioGroup as TamaguiRadioGroup } from 'tamagui';
+import { useAnimer } from '../../core/animation/animer';
 import { useStyles } from './RadioGroup.styles';
 import { useRadioGroup } from './RadioGroupContext';
 
@@ -20,6 +21,7 @@ export const RadioInput = (props: RadioInputProps) => {
   const isSelected = checked ?? selectedValue === value;
 
   const styles = useStyles();
+  const animer = useAnimer();
 
   const itemStyles = { ...styles.itemContainer, ...(size === 'sm' ? styles.itemContainerSm : styles.itemContainerMd) };
   // Survol et appui reprenaient fond et bordure de repos pour masquer ceux de Tamagui : en v3,
@@ -41,7 +43,8 @@ export const RadioInput = (props: RadioInputProps) => {
       {...focusRingProps()}
       onPress={handleChange}
     >
-      <TamaguiRadioGroup.Indicator style={styles.itemIndicator} />
+      {/* Le point grandit depuis le centre quand le bouton est choisi. */}
+      <TamaguiRadioGroup.Indicator style={styles.itemIndicator} scale={{ default: 1, enter: 0 }} {...animer('fast')} />
     </TamaguiRadioGroup.Item>
   );
 
