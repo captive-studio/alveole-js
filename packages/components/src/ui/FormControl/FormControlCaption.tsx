@@ -1,3 +1,4 @@
+import { useAnimer } from '../../core/animation/animer';
 import { Box } from '../../core/Box';
 import { Typography } from '../../core/Typography';
 import { LucideIcon } from '../LucideIcon';
@@ -12,6 +13,7 @@ export const FormControlCaption = (props: FormControlCaptionProps) => {
   const { error, success } = props;
 
   const styles = useStyles();
+  const animer = useAnimer();
 
   const { icon, color } = error
     ? { icon: 'OctagonX' as const, color: styles.errorText.color }
@@ -24,6 +26,10 @@ export const FormControlCaption = (props: FormControlCaptionProps) => {
       style={styles.caption}
       role={error ? 'alert' : 'status'}
       accessibilityLiveRegion={error ? 'assertive' : 'polite'}
+      // Apparait en fondu et descend de quelques pixels : le message se remarque sans sauter.
+      opacity={{ default: 1, enter: 0 }}
+      y={{ default: 0, enter: -4 }}
+      {...animer('fast')}
     >
       {(error != null || success != null) && (
         <Box style={styles.captionIcon}>
