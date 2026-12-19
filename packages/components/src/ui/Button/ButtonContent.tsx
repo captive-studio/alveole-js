@@ -28,6 +28,17 @@ const Emplacement = ({ spinner, contenu, apparence }: EmplacementProps) => {
   return <LeadingSlot contenu={contenu} apparence={apparence} />;
 };
 
+/** Le voile qui fonce le bouton tant qu'il est appuye. */
+const VoilePresse = ({
+  styles,
+  presse,
+  desactive,
+}: {
+  styles: Styles;
+  presse?: boolean | null;
+  desactive?: boolean | null;
+}) => (presse && !desactive ? <Box style={styles.voilePresse} /> : null);
+
 /**
  * Le contenu du bouton : ce que le Pressable enveloppe. La coque decide de la bordure, des
  * rayons et du focus ; ce composant-ci decide de ce qui se voit dedans.
@@ -71,6 +82,7 @@ export const ButtonContent = ({ styles, etat, state, actif, props }: ButtonConte
         {title}
       </Typography>
       <Emplacement spinner={place === 'fin'} contenu={trailing} apparence={icone} />
+      <VoilePresse styles={styles} presse={state.pressed} desactive={etat.disabled} />
       {recouvreLeLibelle && (
         <Box style={styles.buttonLoader}>
           <Spinner size="sm" />

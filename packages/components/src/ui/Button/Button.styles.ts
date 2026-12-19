@@ -50,6 +50,17 @@ const commun = ({ spacing, radius }: Theme) =>
       alignItems: 'center',
       justifyContent: 'center',
     },
+    // Le voile pose au clic, par-dessus le fond de survol : Base Web (noir 8 %) et la couche
+    // d'etat de Material (12 %) font de meme. Il fonce chaque variante sans token par variante.
+    voilePresse: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      left: 0,
+      right: 0,
+      backgroundColor: 'rgba(0, 0, 0, 0.1)',
+      pointerEvents: 'none',
+    },
     /** Invisible mais toujours mesure : `display: none` ferait retrecir le bouton. */
     libelleMasque: {
       visibility: 'hidden',
