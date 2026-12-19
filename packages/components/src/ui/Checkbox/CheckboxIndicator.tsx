@@ -1,5 +1,6 @@
 import { useTheme } from '@alveole/theme';
-import { Checkbox as TamaguiCheckbox } from 'tamagui';
+import { Checkbox as TamaguiCheckbox, View } from 'tamagui';
+import { useAnimer } from '../../core/animation/animer';
 import { LucideIcon } from '../LucideIcon';
 import { useStyles } from './Checkbox.styles';
 import { CheckboxSize, CheckboxVariant, resolveCheckboxSize } from './Checkbox.utils';
@@ -17,6 +18,7 @@ export const CheckboxIndicator = (props: CheckboxIndicatorProps) => {
 
   const { color } = useTheme();
   const styles = useStyles();
+  const animer = useAnimer();
 
   const resolvedSize = resolveCheckboxSize(size, variant);
 
@@ -28,12 +30,15 @@ export const CheckboxIndicator = (props: CheckboxIndicatorProps) => {
         ...(disabled ? styles.indicatorDisabled : {}),
       }}
     >
-      <LucideIcon
-        size={resolvedSize === 'sm' ? 'xs' : 'sm'}
-        name={indeterminate ? 'Minus' : 'Check'}
-        color={disabled ? color.light.text['default-grey'] : '#FFFFFF'}
-        style={{ margin: 'auto' }}
-      />
+      {/* La coche apparait en grandissant et en fondu a chaque montage de l'indicateur. */}
+      <View margin="auto" opacity={{ default: 1, enter: 0 }} scale={{ default: 1, enter: 0.6 }} {...animer('fast')}>
+        <LucideIcon
+          size={resolvedSize === 'sm' ? 'xs' : 'sm'}
+          name={indeterminate ? 'Minus' : 'Check'}
+          color={disabled ? color.light.text['default-grey'] : '#FFFFFF'}
+          style={{ margin: 'auto' }}
+        />
+      </View>
     </TamaguiCheckbox.Indicator>
   );
 };
