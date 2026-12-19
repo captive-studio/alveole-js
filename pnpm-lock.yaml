@@ -393,14 +393,14 @@ importers:
         specifier: '*'
         version: link:../theme
       '@docx-editor.dev/core':
-        specifier: 2.43.0
-        version: 2.43.0(@napi-rs/canvas@1.1.0)
+        specifier: 2.44.0
+        version: 2.44.0(@napi-rs/canvas@1.1.0)
       '@docx-editor.dev/i18n':
         specifier: 2.43.0
         version: 2.43.0
       '@docx-editor.dev/react':
         specifier: 2.43.0
-        version: 2.43.0(@docx-editor.dev/core@2.43.0(@napi-rs/canvas@1.1.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: 2.43.0(@docx-editor.dev/core@2.44.0(@napi-rs/canvas@1.1.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@lottiefiles/dotlottie-react':
         specifier: '*'
         version: 0.22.4(react@19.3.0)
@@ -1230,8 +1230,8 @@ packages:
     resolution: {integrity: sha512-Vd/9EVDiu6PPJt9yAh6roZP6El1xHrdvIVGjyBsHR0RYwNHgL7FJPyIIW4fANJNG6FtyZfvlRPpFI4ZM/lubvw==}
     engines: {node: '>=18'}
 
-  '@docx-editor.dev/core@2.43.0':
-    resolution: {integrity: sha512-fReiW0y220o9+OV3MeMu6WNBSBpy5n2vELWqV1n6XTId81MktykzC+wHgFjSb1K2MxbyieZLaTgwKghCWj1SGg==}
+  '@docx-editor.dev/core@2.44.0':
+    resolution: {integrity: sha512-30icqU6Yw8oxnhz8zuKi8q3p44BBbEYdAPW5DmljBfC5Fh9/xgvgNkOMzJBUnbNV1V47OLupSWTGVtuCLyi/TA==}
     engines: {node: ^20.16.0 || >=22.3.0}
     peerDependencies:
       pdf-lib: ^1.17.1
@@ -1244,6 +1244,9 @@ packages:
 
   '@docx-editor.dev/i18n@2.43.0':
     resolution: {integrity: sha512-y289QqSeYr+6GzmbVfXUbl5viDTsxfeNJ9tO08vPaJZD9ORSyIVKQzYQkzLrWwhasRbkDSuISH4+oNlVoqFnTw==}
+
+  '@docx-editor.dev/i18n@2.46.0':
+    resolution: {integrity: sha512-BYTZ+3a8Md8bopqH/vV/jSVzc7riOu6dgXXwwsAYASgsuXBbJVgP6bQsfbyDU/KobYh4rCGGspIGsz0EWLAMxw==}
 
   '@docx-editor.dev/react@2.43.0':
     resolution: {integrity: sha512-ez5CyRwV5R6reo3qZM+67PKocakLEeWT9M1uraETfjQHpqKAyvCjjQEDQo33az2jTv6wS5mbgoP11DTBpeCn8w==}
@@ -9242,9 +9245,9 @@ snapshots:
 
   '@csstools/css-tokenizer@3.0.4': {}
 
-  '@docx-editor.dev/core@2.43.0(@napi-rs/canvas@1.1.0)':
+  '@docx-editor.dev/core@2.44.0(@napi-rs/canvas@1.1.0)':
     dependencies:
-      '@docx-editor.dev/i18n': 2.43.0
+      '@docx-editor.dev/i18n': 2.46.0
       bidi-js: 1.1.0
       emf-converter: 5.0.4(@napi-rs/canvas@1.1.0)
       fast-xml-parser: 5.12.1
@@ -9261,9 +9264,11 @@ snapshots:
 
   '@docx-editor.dev/i18n@2.43.0': {}
 
-  '@docx-editor.dev/react@2.43.0(@docx-editor.dev/core@2.43.0(@napi-rs/canvas@1.1.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@docx-editor.dev/i18n@2.46.0': {}
+
+  '@docx-editor.dev/react@2.43.0(@docx-editor.dev/core@2.44.0(@napi-rs/canvas@1.1.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@docx-editor.dev/core': 2.43.0(@napi-rs/canvas@1.1.0)
+      '@docx-editor.dev/core': 2.44.0(@napi-rs/canvas@1.1.0)
       '@docx-editor.dev/i18n': 2.43.0
       '@radix-ui/react-select': 2.4.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       class-variance-authority: 0.7.1
