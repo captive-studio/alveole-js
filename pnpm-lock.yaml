@@ -396,8 +396,8 @@ importers:
         specifier: 2.43.0
         version: 2.43.0(@napi-rs/canvas@1.1.0)
       '@docx-editor.dev/i18n':
-        specifier: 2.43.0
-        version: 2.43.0
+        specifier: 2.44.0
+        version: 2.44.0
       '@docx-editor.dev/react':
         specifier: 2.43.0
         version: 2.43.0(@docx-editor.dev/core@2.43.0(@napi-rs/canvas@1.1.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -1242,8 +1242,8 @@ packages:
       yjs:
         optional: true
 
-  '@docx-editor.dev/i18n@2.43.0':
-    resolution: {integrity: sha512-y289QqSeYr+6GzmbVfXUbl5viDTsxfeNJ9tO08vPaJZD9ORSyIVKQzYQkzLrWwhasRbkDSuISH4+oNlVoqFnTw==}
+  '@docx-editor.dev/i18n@2.44.0':
+    resolution: {integrity: sha512-cs8ccIGr7W8XhyL1kgRdnFdr3UgjJltF8GwSRE6z2a4vvVQ6oqiyq5MLk3QxKKV/9WWGDLrfPtUGnRxpQtrOLQ==}
 
   '@docx-editor.dev/react@2.43.0':
     resolution: {integrity: sha512-ez5CyRwV5R6reo3qZM+67PKocakLEeWT9M1uraETfjQHpqKAyvCjjQEDQo33az2jTv6wS5mbgoP11DTBpeCn8w==}
@@ -9244,7 +9244,7 @@ snapshots:
 
   '@docx-editor.dev/core@2.43.0(@napi-rs/canvas@1.1.0)':
     dependencies:
-      '@docx-editor.dev/i18n': 2.43.0
+      '@docx-editor.dev/i18n': 2.44.0
       bidi-js: 1.1.0
       emf-converter: 5.0.4(@napi-rs/canvas@1.1.0)
       fast-xml-parser: 5.12.1
@@ -9259,12 +9259,12 @@ snapshots:
     transitivePeerDependencies:
       - '@napi-rs/canvas'
 
-  '@docx-editor.dev/i18n@2.43.0': {}
+  '@docx-editor.dev/i18n@2.44.0': {}
 
   '@docx-editor.dev/react@2.43.0(@docx-editor.dev/core@2.43.0(@napi-rs/canvas@1.1.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@docx-editor.dev/core': 2.43.0(@napi-rs/canvas@1.1.0)
-      '@docx-editor.dev/i18n': 2.43.0
+      '@docx-editor.dev/i18n': 2.44.0
       '@radix-ui/react-select': 2.4.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       class-variance-authority: 0.7.1
       clsx: 2.1.1
