@@ -18,14 +18,14 @@ const Exemple = ({ concentrique, legende }: { concentrique: boolean; legende: st
         style={{
           padding: ecart,
           borderRadius: concentrique ? radius(ENFANT, ecart) : radius(ENFANT),
-          backgroundColor: color.light.background['alt-grey'],
+          backgroundColor: color.light.background['action-low-primary'],
         }}
       >
         <View
           style={{
             height: spacingValue('8W'),
             borderRadius: radius(ENFANT),
-            backgroundColor: color.light.background['default-grey'],
+            backgroundColor: color.light.background['action-high-primary'],
           }}
         />
       </View>
