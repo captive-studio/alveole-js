@@ -13,6 +13,8 @@ import type { DialogProps, DialogVueProps } from './Dialog.types';
 const NIVEAU = Platform.OS === 'web' ? undefined : 100_000;
 
 const fondu = { opacity: '1 enter:0 exit:0' } as const;
+// La fenêtre monte de 12 px en apparaissant.
+const montee = { ...fondu, y: '0 enter:12 exit:12' } as const;
 
 type EnteteProps = Pick<DialogProps, 'title' | 'subtitle' | 'dismissible' | 'onClose'>;
 
@@ -44,7 +46,8 @@ export const DialogFenetre = (props: DialogVueProps) => {
   const { open, onClose, estRetenue, estClicRetenu, title, subtitle, children, footer } = props;
   const { size = 'md', dismissible = true } = props;
   const styles = useStyles();
-  const animation = useAnimer()('base');
+  // Sortie plus brève que l'entrée.
+  const animation = useAnimer()(open ? 'enter' : 'exit');
 
   // Annuler l'événement, et non ignorer `onOpenChange` : Tamagui tiendrait sinon la modale pour
   // fermée, et n'émettrait plus rien à la fermeture suivante.
@@ -72,7 +75,7 @@ export const DialogFenetre = (props: DialogVueProps) => {
           onPress={Platform.OS === 'web' || !dismissible ? undefined : onClose}
         />
         <TamaguiDialog.Content
-          {...fondu}
+          {...montee}
           {...animation}
           onEscapeKeyDown={retenirSi(estRetenue)}
           onInteractOutside={retenirSi(estClicRetenu)}
