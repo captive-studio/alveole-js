@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { Box } from '../../core/Box';
 import { Story } from '../../type';
+import { Button } from '../Button';
 import { ChatWidget } from './ChatWidget';
 import { useStyles } from './ChatWidget.styles';
 import type {
@@ -16,7 +18,10 @@ export default {
   description:
     'Chat de support flottant : le lanceur respire, le panneau se révèle en cercle avec un halo lilas et sauge, ' +
     "puis l'en-tête et l'accueil arrivent en cascade. Animations coupées si prefers-reduced-motion. " +
-    "Les conversations, les messages et l'envoi sont fournis par l'application.",
+    "Les conversations, les messages et l'envoi sont fournis par l'application. " +
+    'À chaque message entrant (hausse des non-lus), le badge rebondit et onIncomingMessage est appelé ; ' +
+    "avec notifyIncoming, le web ajoute un bip et fait clignoter le titre de l'onglet masqué. " +
+    "En natif, la notification reste à l'application : l'envoyer depuis onIncomingMessage (expo-notifications par exemple).",
   shortDescription: 'Chat de support flottant et animé.',
   component: ChatWidget,
   styleFn: useStyles,
@@ -108,5 +113,22 @@ export const ConversationResolue = () => <Demo initialSection="messages" initial
 export const NouvelleConversation = () => <Demo initialSection="messages" initialConversationId="new" />;
 export const SansConversations = () => <Demo initialSection="messages" empty />;
 export const Ferme = () => <Demo initialOpen={false} />;
+
+// Un message du support arrive : le badge rebondit ; onglet masqué, le titre clignote et un bip sonne.
+export const MessageEntrant = () => {
+  const [unread, setUnread] = useState(0);
+  return (
+    <Box gap="2W" style={{ alignItems: 'flex-start' }}>
+      <Button variant="secondary" title="Recevoir un message" onPress={() => setUnread(n => n + 1)} />
+      <ChatWidget
+        inline
+        notifyIncoming
+        title="Support"
+        conversations={[{ ...CONVERSATIONS[0], unreadCount: unread }]}
+        onSend={async () => {}}
+      />
+    </Box>
+  );
+};
 
 export * as Sources from './ChatWidget.stories.sources';

@@ -10,12 +10,12 @@ import { useEntreeNative } from './chatMotion';
 import { useStyles } from './ChatWidget.styles';
 import type { ChatSection } from './ChatWidget.types';
 
-export function ChatUnreadBadge({ count }: { count: number }) {
+export function ChatUnreadBadge({ count, bounce = false }: { count: number; bounce?: boolean }) {
   const styles = useStyles();
   if (count === 0) return null;
   const plural = count > 1 ? 's' : '';
   return (
-    <Box style={styles.badgePosition} pointerEvents="none">
+    <Box className={bounce ? 'alveole-chat-badge-bounce' : undefined} style={styles.badgePosition} pointerEvents="none">
       <Badge
         variant="error"
         size="sm"

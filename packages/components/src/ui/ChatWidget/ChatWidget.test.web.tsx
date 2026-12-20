@@ -1,4 +1,4 @@
-import { fireEvent, renderWeb, screen, waitFor } from '@/__tests__/helpers/renderWeb';
+import { act, fireEvent, renderWeb, screen, waitFor } from '@/__tests__/helpers/renderWeb';
 import React from 'react';
 import { ChatWidget } from './ChatWidget';
 
@@ -71,4 +71,50 @@ test("conserve le texte et affiche l'erreur quand l'envoi échoue", async () => 
   await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('Envoi impossible'));
   expect(onSend).toHaveBeenCalledWith('Bonjour', undefined);
   expect(screen.getByDisplayValue('Bonjour')).toBeTruthy();
+});
+
+describe('message entrant', () => {
+  const avec = (unreadCount: number) => [{ ...conversations[0], unreadCount }];
+
+  test("prévient l'application à chaque hausse, pas au montage ni à la baisse", () => {
+    const onIncoming = jest.fn();
+    const { rerender } = renderWeb(
+      <ChatWidget conversations={avec(2)} onSend={jest.fn()} onIncomingMessage={onIncoming} />,
+    );
+    expect(onIncoming).not.toHaveBeenCalled();
+
+    rerender(<ChatWidget conversations={avec(3)} onSend={jest.fn()} onIncomingMessage={onIncoming} />);
+    rerender(<ChatWidget conversations={avec(1)} onSend={jest.fn()} onIncomingMessage={onIncoming} />);
+
+    expect(onIncoming).toHaveBeenCalledTimes(1);
+    expect(onIncoming).toHaveBeenCalledWith(3);
+  });
+
+  test("fait clignoter le titre de l'onglet masqué puis le rétablit au retour", () => {
+    jest.useFakeTimers();
+    document.title = 'Mon app';
+    const hidden = jest.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+    const { rerender } = renderWeb(<ChatWidget notifyIncoming conversations={avec(0)} onSend={jest.fn()} />);
+
+    rerender(<ChatWidget notifyIncoming conversations={avec(1)} onSend={jest.fn()} />);
+    expect(document.title).toBe('(1) Nouveau message');
+    act(() => jest.advanceTimersByTime(1000));
+    expect(document.title).toBe('Mon app');
+
+    hidden.mockReturnValue(false);
+    act(() => document.dispatchEvent(new Event('visibilitychange')));
+    act(() => jest.advanceTimersByTime(3000));
+    expect(document.title).toBe('Mon app');
+    hidden.mockRestore();
+    jest.useRealTimers();
+  });
+
+  test('sans notifyIncoming, le titre ne change pas', () => {
+    document.title = 'Mon app';
+    const hidden = jest.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+    const { rerender } = renderWeb(<ChatWidget conversations={avec(0)} onSend={jest.fn()} />);
+    rerender(<ChatWidget conversations={avec(2)} onSend={jest.fn()} />);
+    expect(document.title).toBe('Mon app');
+    hidden.mockRestore();
+  });
 });
