@@ -4,6 +4,7 @@ import { Box } from '../../core/Box';
 import { ButtonIcon } from '../Button';
 import { ChatConversation } from './ChatConversation';
 import { ChatConversationList } from './ChatConversationList';
+import { useIncomingAlert } from './chatIncoming';
 import { useChatMotion, useEntreeNative } from './chatMotion';
 import { ChatHeader, ChatHome, ChatNavigation, ChatUnreadBadge } from './ChatParts';
 import { useStyles } from './ChatWidget.styles';
@@ -137,6 +138,11 @@ export function ChatWidget(props: ChatWidgetProps) {
   const title = props.title ?? 'Support';
   const unreadCount = (props.conversations ?? []).reduce((sum, item) => sum + item.unreadCount, 0);
   const { open, setOpen } = state;
+  const bumps = useIncomingAlert(unreadCount, {
+    open,
+    notify: props.notifyIncoming ?? false,
+    onIncoming: props.onIncomingMessage,
+  });
 
   return (
     <Box style={[styles.anchor, props.inline && styles.inline, { maxWidth: dimensions.width - 32 }]}>
@@ -151,7 +157,7 @@ export function ChatWidget(props: ChatWidgetProps) {
           accessibilityLabel={open ? 'Réduire le chat' : `Discuter avec ${title}`}
           onPress={() => setOpen(!open)}
         />
-        <ChatUnreadBadge count={unreadCount} />
+        <ChatUnreadBadge key={bumps} count={unreadCount} bounce={bumps > 0} />
       </Box>
     </Box>
   );

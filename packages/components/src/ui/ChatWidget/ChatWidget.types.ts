@@ -56,4 +56,8 @@ export type ChatWidgetProps = {
   initialConversationId?: ChatActiveConversation;
   /** Place le widget dans le flux au lieu de le fixer en bas à droite. */
   inline?: boolean;
+  /** Appelé quand le total des non-lus augmente (message entrant), sur toutes les plateformes. */
+  onIncomingMessage?: (unreadCount: number) => void;
+  /** Web : un bip et le titre de l'onglet masqué qui clignote à chaque message entrant. */
+  notifyIncoming?: boolean;
 };

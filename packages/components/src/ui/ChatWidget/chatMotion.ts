@@ -70,8 +70,12 @@ export const CHAT_MOTION_CSS = `
 @keyframes alveole-chat-breathe { 0% { box-shadow: 0 0 0 0 rgba(147, 134, 197, .55); } 70%, 100% { box-shadow: 0 0 0 14px rgba(147, 134, 197, 0); } }
 @keyframes alveole-chat-ripple { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(6); } }
 
+/* Badge : rebond à chaque message entrant (remonté par sa clé). */
+.alveole-chat-badge-bounce { animation: alveole-chat-bounce .5s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes alveole-chat-bounce { 0% { transform: scale(.4); } 60% { transform: scale(1.25); } 100% { transform: none; } }
+
 @media (prefers-reduced-motion: reduce) {
-  .alveole-chat-panel, .alveole-chat-aurora, .alveole-chat-header, .alveole-chat-cascade > *,
+  .alveole-chat-badge-bounce, .alveole-chat-panel, .alveole-chat-aurora, .alveole-chat-header, .alveole-chat-cascade > *,
   .alveole-chat-launcher svg, .alveole-chat-launcher::after { animation: none !important; }
   .alveole-chat-aurora { opacity: .7; }
 }
