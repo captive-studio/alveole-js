@@ -28,7 +28,8 @@ export const Metabase = (props: MetabaseProps) => {
   const title = props.title ?? 'Tableau de bord Metabase';
   const isSourceFormat = 'source' in props && props.source;
   const token = 'token' in props ? props.token : undefined;
-  const instanceUrl = 'instanceUrl' in props ? props.instanceUrl : undefined;
+  // L'URL d'instance s'accepte avec ou sans slash final.
+  const instanceUrl = 'instanceUrl' in props ? props.instanceUrl.replace(/\/+$/, '') : undefined;
 
   useMetabaseEmbed(instanceUrl);
 

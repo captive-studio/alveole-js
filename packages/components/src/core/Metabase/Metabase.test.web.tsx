@@ -29,3 +29,9 @@ test("pose la configuration d'embed invite sur window pour l'instance Metabase",
     instanceUrl: 'https://metabase.exemple.test',
   });
 });
+
+test("accepte une URL d'instance terminée par un slash", () => {
+  renderWeb(<Metabase token="jeton" instanceUrl="https://metabase.exemple.test/" />);
+
+  expect(document.querySelector('script[src="https://metabase.exemple.test/app/embed.js"]')).toBeTruthy();
+});
