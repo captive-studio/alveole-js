@@ -5,7 +5,7 @@ import { Box } from '../../core/Box';
 import { useFieldId } from '../FormControl/FieldId';
 import { useStyles as useSelectStyles } from './Select.styles';
 import type { SelectOption, SelectProps, SelectRef } from './Select.types';
-import { useMenuHorsModale } from './useMenuHorsModale';
+import { useMenuEnPortail } from './useMenuEnPortail';
 import { useSelectWebField } from './useSelectWebField';
 
 type Group = GroupBase<SelectOption>;
@@ -18,7 +18,7 @@ export const Select = React.forwardRef<SelectRef, SelectProps>(function Select(p
   // L'id vient du FormControl, dont l'étiquette désigne ainsi le champ (ADR 0026).
   const fieldId = useFieldId();
   // Hors FormControl, aucune étiquette ne désigne le champ : le titre du sheet le nomme, comme en natif.
-  const champ = useMenuHorsModale({
+  const champ = useMenuEnPortail({
     ...fieldProps,
     inputId: fieldId,
     'aria-label': fieldId ? undefined : props.sheetTitle,

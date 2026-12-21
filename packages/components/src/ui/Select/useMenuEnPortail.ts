@@ -5,14 +5,17 @@ import type { SelectOption } from './Select.types';
 
 type ChampProps = ReactSelectProps<SelectOption, boolean, GroupBase<SelectOption>>;
 
+// Au-dessus du contenu de la page (barre latérale à 1 000), sous les modales.
+export const AU_DESSUS_DE_LA_PAGE = 10_000;
 // Au-dessus de la modale, que Tamagui pose à 100 000.
-const AU_DESSUS_DE_LA_MODALE = 200_000;
+export const AU_DESSUS_DE_LA_MODALE = 200_000;
 
 /**
- * Dans une modale, le corps qui défile couperait le menu : il est alors rendu dans `body`. Hors
- * modale, le champ est rendu tel quel.
+ * Le menu est rendu dans `body` : un parent qui coupe ce qui déborde (carte, corps de modale qui
+ * défile) le tronquerait sinon. react-select le recale sur le champ quand la page défile.
+ * Dans une modale, le menu passe au-dessus d'elle et s'y signale pour Échap.
  */
-export const useMenuHorsModale = (champ: ChampProps): ChampProps => {
+export const useMenuEnPortail = (champ: ChampProps): ChampProps => {
   const modale = React.useContext(ContexteModale);
   const id = React.useId();
   const fermeture = React.useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -27,9 +30,9 @@ export const useMenuHorsModale = (champ: ChampProps): ChampProps => {
     [id, signalerMenu],
   );
 
-  if (!modale || typeof document === 'undefined') return champ;
+  if (typeof document === 'undefined') return champ;
 
-  return {
+  const portail: ChampProps = {
     ...champ,
     menuPortalTarget: document.body,
     menuPosition: 'fixed',
@@ -37,6 +40,15 @@ export const useMenuHorsModale = (champ: ChampProps): ChampProps => {
     menuShouldScrollIntoView: false,
     styles: {
       ...champ.styles,
+      menuPortal: base => ({ ...base, zIndex: AU_DESSUS_DE_LA_PAGE }),
+    },
+  };
+  if (!modale) return portail;
+
+  return {
+    ...portail,
+    styles: {
+      ...portail.styles,
       // La modale éteint les clics du reste de la page, dont `body`.
       menuPortal: base => ({ ...base, zIndex: AU_DESSUS_DE_LA_MODALE, pointerEvents: 'auto' }),
     },
