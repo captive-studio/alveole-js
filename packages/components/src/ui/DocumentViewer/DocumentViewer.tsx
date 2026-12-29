@@ -1,5 +1,6 @@
 import type React from 'react';
 import { Box } from '../../core/Box';
+import { Spinner } from '../Spinner';
 import { useStyles } from './DocumentViewer.styles';
 import { type DocumentViewerProps, type DocumentViewerRotation } from './DocumentViewer.types';
 import { DocumentViewerImage } from './DocumentViewerImage';
@@ -91,8 +92,13 @@ const ContenuDuDocument = (props: ContenuDuDocumentProps) => {
       }}
     >
       <Box flex={1}>
-        {type === 'image' && <DocumentViewerImage source={source} rotation={rotation} height={height} />}
-        {type === 'pdf' && (
+        {!source && (
+          <Box flex={1} justify="center" alignItems="center">
+            <Spinner delay="short" />
+          </Box>
+        )}
+        {source && type === 'image' && <DocumentViewerImage source={source} rotation={rotation} height={height} />}
+        {source && type === 'pdf' && (
           <DocumentViewerPDF
             source={source}
             page={page}
