@@ -5,35 +5,24 @@ test.beforeEach(async ({ page }) => {
   await blockThirdParties(page);
 });
 
-// Tamagui v2 ne pose plus `position: relative` sur chaque vue : le panneau des enfants, rendu
-// après la barre d'outils, ne couvrait plus le bouton de page suivante qui déborde sous lui, et
-// ce bouton se dessinait par-dessus le contenu enfant.
-test('garde le contenu enfant au-dessus de la barre d outils qui déborde', async ({ page }) => {
+test('regroupe les commandes dans un menu lorsque le visualiseur est étroit', async ({ page }) => {
   await openRoute(page, '/components/DocumentViewer');
   const exemple = page.getByRole('main').locator('document-viewer-wrapper').filter({ hasText: 'Contenu enfant' });
-  // La story prend toute la largeur disponible : à cette taille la barre peut tenir
-  // sans déborder. On contraint le cadre pour reproduire le chevauchement à protéger.
   await exemple.evaluate(element => {
     element.style.width = '400px';
   });
-  await exemple.locator('document-viewer-toolbar').scrollIntoViewIfNeeded();
-  const bouton = await exemple.getByRole('button', { name: 'Page suivante' }).boundingBox();
-  const panneau = await exemple.locator('document-viewer-children').boundingBox();
-  expect(bouton).not.toBeNull();
-  expect(panneau).not.toBeNull();
-  const point = { x: bouton!.x + bouton!.width / 2, y: bouton!.y + bouton!.height / 2 };
-  // Le point sondé doit réellement être dans la zone de chevauchement.
-  expect(point.x).toBeGreaterThan(panneau!.x);
-  expect(point.x).toBeLessThan(panneau!.x + panneau!.width);
-  expect(point.y).toBeGreaterThan(panneau!.y);
-  expect(point.y).toBeLessThan(panneau!.y + panneau!.height);
 
-  const auDessus = await exemple.evaluate(
-    (_racine, { x, y }) => document.elementFromPoint(x, y)?.closest('document-viewer-children')?.tagName ?? null,
-    point,
-  );
+  const barre = exemple.locator('document-viewer-toolbar');
+  const menu = barre.getByRole('button', { name: 'Actions du document' });
+  await expect(menu).toBeVisible();
+  await expect(barre.locator('document-viewer-toolbar-actions')).toHaveCount(0);
 
-  expect(auDessus).toBe('DOCUMENT-VIEWER-CHILDREN');
+  await menu.click();
+  const rotation = page.getByRole('button', { name: 'Pivoter vers la gauche', exact: true });
+  await expect(rotation).toBeVisible();
+  await rotation.click();
+  await expect(rotation).toBeHidden();
+  await expect(exemple.locator('document-viewer-children')).toBeVisible();
 });
 
 const cadrePdf = (page: Page) =>
