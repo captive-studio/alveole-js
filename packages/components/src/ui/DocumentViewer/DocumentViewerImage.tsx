@@ -1,7 +1,9 @@
+import { Platform } from 'react-native';
 import { Box, BoxProps } from '../../core/Box';
 import { Image } from '../../core/Image';
 import { useStyles } from './DocumentViewer.styles';
 import { DocumentViewerRotation } from './DocumentViewer.types';
+import { DocumentViewerZoom } from './DocumentViewerZoom';
 import { useZoomMolette } from './useZoomMolette';
 
 export type DocumentViewerImageProps = {
@@ -25,7 +27,7 @@ export const DocumentViewerImage = (props: DocumentViewerImageProps) => {
       height={height}
       ref={poserLeCadre}
       onPointerMove={zoom.onDeplacement}
-      style={styles.viewerImageContent}
+      style={[styles.viewerImageContent, { position: 'relative' }]}
     >
       <Box width={'100%'} height={'100%'} p={'1V'}>
         <Box width={'100%'} height={'100%'} style={{ transform: [{ rotate: `${rotation}deg` }] }}>
@@ -38,6 +40,7 @@ export const DocumentViewerImage = (props: DocumentViewerImageProps) => {
           </Box>
         </Box>
       </Box>
+      {Platform.OS === 'web' && <DocumentViewerZoom zoom={zoom} />}
     </Box>
   );
 };

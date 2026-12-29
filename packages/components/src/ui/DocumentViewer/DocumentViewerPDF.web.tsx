@@ -4,6 +4,7 @@ import { Typography } from '../../core/Typography';
 import type { PDFDocumentProxyLike } from './chargementDePdfJs';
 import { useStyles } from './DocumentViewer.styles';
 import { DocumentViewerRotation } from './DocumentViewer.types';
+import { DocumentViewerZoom } from './DocumentViewerZoom';
 import { useDocumentPdfCharge } from './useDocumentPdfCharge';
 import { useEtatReinitialiseParCle } from './useEtatReinitialiseParCle';
 import { useRenduDePage } from './useRenduDePage';
@@ -77,6 +78,7 @@ const ZonePdf = ({
           </Box>
         )}
       </Box>
+      {!hasError && tailleRendue.width > 0 && <DocumentViewerZoom zoom={zoom} />}
     </Box>
   );
 };
