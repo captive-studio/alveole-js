@@ -19,7 +19,8 @@ export const zoomSuivant = (zoom: number, deltaY: number) =>
 export const useZoomMolette = () => {
   // Un ref par callback : le cadre est un etat, pose une fois monte, que l'effet suit.
   const [cadre, poserLeCadre] = React.useState<unknown>(null);
-  const [echelle, setEchelle] = React.useState(1);
+  const [echelle, setEchelle] = React.useState(ZOOM_MIN);
+  const [afficherRaccourci, setAfficherRaccourci] = React.useState(false);
   const [position, setPosition] = React.useState({ x: 50, y: 50 });
 
   const suivrePointeur = React.useCallback((event: EvenementPointeur) => {
@@ -32,9 +33,18 @@ export const useZoomMolette = () => {
   React.useEffect(() => {
     if (typeof Element === 'undefined' || !(cadre instanceof Element)) return;
 
+    let minuterie: ReturnType<typeof setTimeout>;
     const onWheel = (event: Event) => {
-      if (!(event instanceof WheelEvent) || !(event.ctrlKey || event.metaKey)) return;
+      if (!(event instanceof WheelEvent) || event.deltaY === 0) return;
 
+      clearTimeout(minuterie);
+      if (!event.ctrlKey && !event.metaKey) {
+        setAfficherRaccourci(true);
+        minuterie = setTimeout(() => setAfficherRaccourci(false), 1800);
+        return;
+      }
+
+      setAfficherRaccourci(false);
       event.preventDefault();
       suivrePointeur({ currentTarget: cadre, nativeEvent: event });
       setEchelle(zoom => zoomSuivant(zoom, event.deltaY));
@@ -44,6 +54,7 @@ export const useZoomMolette = () => {
     cadre.addEventListener('wheel', onWheel, { passive: false });
     cadre.addEventListener('dblclick', onDoubleClic);
     return () => {
+      clearTimeout(minuterie);
       cadre.removeEventListener('wheel', onWheel);
       cadre.removeEventListener('dblclick', onDoubleClic);
     };
@@ -52,6 +63,13 @@ export const useZoomMolette = () => {
   return {
     poserLeCadre,
     echelle,
+    afficherRaccourci,
+    ajusterZoom: (deltaY: number) => {
+      setAfficherRaccourci(false);
+      setPosition({ x: 50, y: 50 });
+      setEchelle(zoom => zoomSuivant(zoom, deltaY));
+    },
+    reinitialiserZoom: () => setEchelle(ZOOM_MIN),
     /** La position du pointeur, en pourcentage du cadre. */
     position,
     origine: `${position.x}% ${position.y}%`,
