@@ -18,7 +18,7 @@ test('regroupe les commandes dans un menu lorsque le visualiseur est étroit', a
   await expect(barre.locator('document-viewer-toolbar-actions')).toHaveCount(0);
 
   await menu.click();
-  const rotation = page.getByRole('button', { name: 'Pivoter vers la gauche', exact: true });
+  const rotation = page.locator('action-menu-content').getByRole('button', { name: 'Pivoter vers la gauche' });
   await expect(rotation).toBeVisible();
   await rotation.click();
   await expect(rotation).toBeHidden();
