@@ -93,7 +93,7 @@ const ContenuDuDocument = (props: ContenuDuDocumentProps) => {
     >
       <Box flex={1}>
         {!source && (
-          <Box flex={1} justify="center" alignItems="center">
+          <Box flex={1} style={{ justifyContent: 'center', alignItems: 'center' }}>
             <Spinner delay="short" />
           </Box>
         )}

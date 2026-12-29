@@ -43,6 +43,17 @@ const barreDOutils = ({ text, color, spacing, radius }: Theme) =>
       userSelect: 'none',
       fontVariant: 'tabular-nums',
     },
+    toolbarDivider: {
+      width: 1,
+      height: '50%',
+      backgroundColor: color.light.border['default-grey'],
+      marginTop: 'auto',
+      marginBottom: 'auto',
+    },
+  }) satisfies Table;
+
+const controlesDuZoom = ({ text, color, spacing, radius }: Theme) =>
+  ({
     zoomControls: {
       position: 'absolute',
       bottom: spacing('1W'),
@@ -58,7 +69,7 @@ const barreDOutils = ({ text, color, spacing, radius }: Theme) =>
     },
     zoomHint: {
       position: 'absolute',
-      top: spacing('025'),
+      top: spacing('0,5V'),
       left: spacing('1W'),
       right: spacing('1W'),
       padding: spacing('1W'),
@@ -71,13 +82,6 @@ const barreDOutils = ({ text, color, spacing, radius }: Theme) =>
       ...text['Corps de texte'].SM.Regular,
       color: color.light.text['default-grey'],
       textAlign: 'center',
-    },
-    toolbarDivider: {
-      width: 1,
-      height: '50%',
-      backgroundColor: color.light.border['default-grey'],
-      marginTop: 'auto',
-      marginBottom: 'auto',
     },
   }) satisfies Table;
 
@@ -191,6 +195,7 @@ const apercuPdf = ({ text, color }: Theme) =>
 
 export const useStyles = makeStyles(theme => ({
   ...barreDOutils(theme),
+  ...controlesDuZoom(theme),
   ...cadre(theme),
   ...apercuImage(),
   ...apercuPdf(theme),
