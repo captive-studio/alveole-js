@@ -25,6 +25,7 @@ const barreDOutils = ({ text, color, spacing, radius }: Theme) =>
     toolbarAction: {
       display: 'flex',
       flexDirection: 'row',
+      flexShrink: 0,
       gap: spacing('1W'),
       justifyContent: 'flex-end',
     },
