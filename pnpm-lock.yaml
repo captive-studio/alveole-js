@@ -529,8 +529,8 @@ importers:
         specifier: 58.0.10
         version: 58.0.10(02160c916af67523fb17086ef6051211)
       expo-in-app-updates:
-        specifier: 0.13.0
-        version: 0.13.0(c8ac98170e1f6f2b5ca46d44ee3299fe)
+        specifier: 0.14.0
+        version: 0.14.0(c8ac98170e1f6f2b5ca46d44ee3299fe)
       expo-linear-gradient:
         specifier: 58.0.4
         version: 58.0.4(c8ac98170e1f6f2b5ca46d44ee3299fe)
@@ -5365,8 +5365,8 @@ packages:
       react-native-web:
         optional: true
 
-  expo-in-app-updates@0.13.0:
-    resolution: {integrity: sha512-AhPQxLr1D6/ggfVNvbJNfw20qbzei55ddY7VosKEDnAtLYED780vyVP+ApFQMJeW0qYLJ63WH4KjBpw7OlrziQ==}
+  expo-in-app-updates@0.14.0:
+    resolution: {integrity: sha512-xuydmLulu4avTB0/I+aCs5Tnh/kKdJyZGwnP8jmr5+IwcV49xtw+I66BbNlZfc2Al8dRKkrj5kUBzil+C5btmA==}
     peerDependencies:
       expo: '*'
       react: '*'
@@ -16421,7 +16421,7 @@ snapshots:
       - react-native-webview
       - react-native-worklets
 
-  expo-in-app-updates@0.13.0(c8ac98170e1f6f2b5ca46d44ee3299fe):
+  expo-in-app-updates@0.14.0(c8ac98170e1f6f2b5ca46d44ee3299fe):
     dependencies:
       expo: 58.0.26(1a5eae18a4e2dc07b054ef9c27edde17)
       react: 19.3.0
