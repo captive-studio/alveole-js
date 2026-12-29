@@ -8,7 +8,8 @@ export const isDocumentViewerRotation = (value: number): value is DocumentViewer
 export type DocumentViewerProps = BoxProps & {
   type: 'image' | 'pdf';
   title: string;
-  source: string;
+  /** En attendant la source, le cadre affiche un indicateur de chargement. */
+  source?: string;
   height?: BoxProps['height'];
   ChildrenProps?: Omit<BoxProps, 'children'>;
   pdfErrorLabel?: string;
