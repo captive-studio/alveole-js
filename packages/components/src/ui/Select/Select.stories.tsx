@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box } from '../../core/Box';
 import { Story } from '../../type';
+import { Card } from '../Card';
 import { FormControl } from '../FormControl';
 import { Select } from './Select';
 import { useStyles } from './Select.styles';
@@ -94,6 +95,12 @@ const ADDRESS_SUGGESTIONS: SelectOption[] = [
   { label: '3 rue Robespierre, 75011 Paris', value: 'place-1' },
   { label: '10 avenue de la République, 75011 Paris', value: 'place-2' },
   { label: '5 boulevard Voltaire, 75011 Paris', value: 'place-3' },
+];
+
+const BRANCH_OPTIONS: SelectOption[] = [
+  { label: 'main', value: 'main' },
+  { label: 'master', value: 'master' },
+  { label: 'develop', value: 'develop' },
 ];
 
 const LONG_OPTIONS: SelectOption[] = Array.from({ length: 60 }, (_, index) => ({
@@ -322,6 +329,21 @@ export const Address = () => {
         />
       </FormControl>
     </Box>
+  );
+};
+
+/**
+ * Dans une carte, qui coupe ce qui déborde : la liste est rendue au-dessus de la page et en
+ * dépasse, sans modale.
+ */
+export const InCard = () => {
+  const [value, setValue] = useState<string | null>('main');
+  return (
+    <Card>
+      <FormControl label="Branche">
+        <Select options={BRANCH_OPTIONS} value={value} onChange={setValue} />
+      </FormControl>
+    </Card>
   );
 };
 
