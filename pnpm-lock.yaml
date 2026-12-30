@@ -393,14 +393,14 @@ importers:
         specifier: '*'
         version: link:../theme
       '@docx-editor.dev/core':
-        specifier: 2.45.1
-        version: 2.45.1(@napi-rs/canvas@1.1.0)
+        specifier: 2.46.0
+        version: 2.46.0(@napi-rs/canvas@1.1.0)
       '@docx-editor.dev/i18n':
         specifier: 2.45.1
         version: 2.45.1
       '@docx-editor.dev/react':
         specifier: 2.45.1
-        version: 2.45.1(@docx-editor.dev/core@2.45.1(@napi-rs/canvas@1.1.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: 2.45.1(@docx-editor.dev/core@2.46.0(@napi-rs/canvas@1.1.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@lottiefiles/dotlottie-react':
         specifier: '*'
         version: 0.22.4(react@19.3.0)
@@ -1230,8 +1230,8 @@ packages:
     resolution: {integrity: sha512-Vd/9EVDiu6PPJt9yAh6roZP6El1xHrdvIVGjyBsHR0RYwNHgL7FJPyIIW4fANJNG6FtyZfvlRPpFI4ZM/lubvw==}
     engines: {node: '>=18'}
 
-  '@docx-editor.dev/core@2.45.1':
-    resolution: {integrity: sha512-okY6ikRNOT2sIEQiEd9PN/g0grPVBKfoTrB6+i1FdFg6IEsnMQ7eDmftuAXOnk8gui6bNHgoRr1/13+JfGK2sA==}
+  '@docx-editor.dev/core@2.46.0':
+    resolution: {integrity: sha512-g4+Sx7uLhDcktzqGAVq48/0SvoOOBPrlOqngTKdZXR+E6y/16/9qQDKgkVdik0UogM0Dk3Y4i4qO9A5YLsVvKA==}
     engines: {node: ^20.16.0 || >=22.3.0}
     peerDependencies:
       pdf-lib: ^1.17.1
@@ -1244,6 +1244,9 @@ packages:
 
   '@docx-editor.dev/i18n@2.45.1':
     resolution: {integrity: sha512-rlYb1lKyqsUiSF89djchyhJFGVm3v9HXR7M6mbvPkqwTMM2zDnCA0kVvZK0yaVHttzAmCeB2FWgBMEIjMn8/UQ==}
+
+  '@docx-editor.dev/i18n@2.46.0':
+    resolution: {integrity: sha512-BYTZ+3a8Md8bopqH/vV/jSVzc7riOu6dgXXwwsAYASgsuXBbJVgP6bQsfbyDU/KobYh4rCGGspIGsz0EWLAMxw==}
 
   '@docx-editor.dev/react@2.45.1':
     resolution: {integrity: sha512-YtfdnHzyi/NIf5d5xHUkUCqA38ETd7cPHcJ9a+lN13oUkso/LUdifoT/4NqOoZ4vI8jKi2GtNL/00+/ZdrWQUw==}
@@ -5049,8 +5052,8 @@ packages:
   electron-to-chromium@1.5.477:
     resolution: {integrity: sha512-PN++F4zWZoVDGWinxMnSCpVqKhqFOJfLXxdU8bYJKudAEsHL/XKVITOKWVbfMt1r276Mi9RDLU9VHx9uKJ4RMQ==}
 
-  emf-converter@5.0.4:
-    resolution: {integrity: sha512-rVUpTNQU94SPp5oIwy9guKD51vYse1oM0aUl3fCpiAq60FVk9Hrdnbp/6Qk0u3enhkjLHeuaeeY1BPwqNYpi9g==}
+  emf-converter@5.0.14:
+    resolution: {integrity: sha512-M9qVwlO+KuZySJcManVPwwaiKbWuMFTIAAV5QrmcFfgJrHEnaWfAhUmQjidTqTeQBaFn3joqyJiukeKzrxu8gA==}
     hasBin: true
     peerDependencies:
       '@napi-rs/canvas': ^1.0.9
@@ -5586,6 +5589,9 @@ packages:
 
   fflate@0.8.3:
     resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
+
+  fflate@0.8.4:
+    resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
 
   file-entry-cache@11.1.5:
     resolution: {integrity: sha512-+PFTHITI08JIGhnNpGNI8T8inUpgZfk3GNEqfT9R2zZV2iFXg3CvqzSl/uEhs7TSGujYRELEANyDvS8Fj7+S7Q==}
@@ -7401,14 +7407,20 @@ packages:
   prosemirror-model@1.25.13:
     resolution: {integrity: sha512-MlDMWGjYXaYOeCiO17jcybntCOzPnN+97U0809ke2QsgPtxW3n5/sD6ZKyJONUgMw1iP93ohZTjeKjnRJ7L6kQ==}
 
+  prosemirror-model@1.26.0:
+    resolution: {integrity: sha512-nCbqZZj862Szny6XpxDHRObBxENtGAX598t0bOecSJA0HznoeQ3fDRJAWZ2HYzdydexnnYgJBVBk9h9qLPCz1Q==}
+
   prosemirror-state@1.4.4:
     resolution: {integrity: sha512-6jiYHH2CIGbCfnxdHbXZ12gySFY/fz/ulZE333G6bPqIZ4F+TXo9ifiR86nAHpWnfoNjOb3o5ESi7J8Uz1jXHw==}
 
   prosemirror-transform@1.12.7:
     resolution: {integrity: sha512-/e87cbxcM5WJOJrL1IrM9gJqO3EK8LdQoPvs+r4ss1lRO5t5QeqkU0SlmDvcitCSDUbm8s/MxbBB6ds4pY6Xlg==}
 
-  prosemirror-view@1.44.0:
-    resolution: {integrity: sha512-Ga7889C0DYI1AI0zzgXBNVElPRLh6B2+K87XLjza90Bm/02XyEGXUr0gnla+Oefv7krvo3VIUDwM+YHKU9xGxg==}
+  prosemirror-transform@1.14.0:
+    resolution: {integrity: sha512-jlK8a3GCPkk7KsFPR6I5FhSXL7PuwcIskvXXEFYf6GirCaXh7DIfkEO+fVgHSBRLVIIjuEOP7aZjeu/REJNYOA==}
+
+  prosemirror-view@1.46.0:
+    resolution: {integrity: sha512-roml193dTwXi1JHxLjCWSxqrA1WEquhCE3czpXbOYwDOl0GKFXRBOZUq88tB/FxaVodDPukMF5BV62yjjnVisA==}
 
   publint@0.3.25:
     resolution: {integrity: sha512-WMMbn/d7JqRlfXQL/JUI4n5skC8cJ5WVr8/wT5mmiYWkUdENkZr1I5rgs2+dQPVRgoJd+JRYtB46MTsuDylw9g==}
@@ -9211,28 +9223,30 @@ snapshots:
 
   '@csstools/css-tokenizer@3.0.4': {}
 
-  '@docx-editor.dev/core@2.45.1(@napi-rs/canvas@1.1.0)':
+  '@docx-editor.dev/core@2.46.0(@napi-rs/canvas@1.1.0)':
     dependencies:
-      '@docx-editor.dev/i18n': 2.45.1
+      '@docx-editor.dev/i18n': 2.46.0
       bidi-js: 1.1.0
-      emf-converter: 5.0.4(@napi-rs/canvas@1.1.0)
+      emf-converter: 5.0.14(@napi-rs/canvas@1.1.0)
       fast-xml-parser: 5.12.1
-      fflate: 0.8.3
+      fflate: 0.8.4
       harfbuzzjs: 1.6.4
       prosemirror-commands: 1.7.2
       prosemirror-keymap: 1.2.3
       prosemirror-model: 1.25.13
       prosemirror-state: 1.4.4
-      prosemirror-view: 1.44.0
+      prosemirror-view: 1.46.0
       utif2: 4.1.0
     transitivePeerDependencies:
       - '@napi-rs/canvas'
 
   '@docx-editor.dev/i18n@2.45.1': {}
 
-  '@docx-editor.dev/react@2.45.1(@docx-editor.dev/core@2.45.1(@napi-rs/canvas@1.1.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@docx-editor.dev/i18n@2.46.0': {}
+
+  '@docx-editor.dev/react@2.45.1(@docx-editor.dev/core@2.46.0(@napi-rs/canvas@1.1.0))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@docx-editor.dev/core': 2.45.1(@napi-rs/canvas@1.1.0)
+      '@docx-editor.dev/core': 2.46.0(@napi-rs/canvas@1.1.0)
       '@docx-editor.dev/i18n': 2.45.1
       '@radix-ui/react-select': 2.4.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       class-variance-authority: 0.7.1
@@ -15742,7 +15756,7 @@ snapshots:
 
   electron-to-chromium@1.5.477: {}
 
-  emf-converter@5.0.4(@napi-rs/canvas@1.1.0):
+  emf-converter@5.0.14(@napi-rs/canvas@1.1.0):
     optionalDependencies:
       '@napi-rs/canvas': 1.1.0
 
@@ -17004,6 +17018,8 @@ snapshots:
   fetch-nodeshim@0.4.12: {}
 
   fflate@0.8.3: {}
+
+  fflate@0.8.4: {}
 
   file-entry-cache@11.1.5:
     dependencies:
@@ -19612,21 +19628,29 @@ snapshots:
     dependencies:
       orderedmap: 2.1.1
 
+  prosemirror-model@1.26.0:
+    dependencies:
+      orderedmap: 2.1.1
+
   prosemirror-state@1.4.4:
     dependencies:
       prosemirror-model: 1.25.13
       prosemirror-transform: 1.12.7
-      prosemirror-view: 1.44.0
+      prosemirror-view: 1.46.0
 
   prosemirror-transform@1.12.7:
     dependencies:
       prosemirror-model: 1.25.13
 
-  prosemirror-view@1.44.0:
+  prosemirror-transform@1.14.0:
+    dependencies:
+      prosemirror-model: 1.26.0
+
+  prosemirror-view@1.46.0:
     dependencies:
       prosemirror-model: 1.25.13
       prosemirror-state: 1.4.4
-      prosemirror-transform: 1.12.7
+      prosemirror-transform: 1.14.0
 
   publint@0.3.25:
     dependencies:
